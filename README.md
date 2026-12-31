@@ -1,6 +1,6 @@
-# Simulador ERP de programación de la producción
+# Programación de la Producción - Simulador ERP
 
-Simulación educativa para prácticas de aula de Formación Profesional, módulo 0163, Programación de la Producción.
+Versión beta, en construcción. Simulación educativa para prácticas de aula de Formación Profesional, módulo 0163, Programación de la Producción.
 
 Los pedidos, clientes, precios y resultados son ficticios. No está elaborada ni avalada por las empresas representadas.
 

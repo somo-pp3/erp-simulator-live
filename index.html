@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Planta Mecánica ERP</title>
+<title>Programación de la Producción - Simulador ERP</title>
 <meta name="claude:search" content="Simulador ERP para el módulo 0163, Programación de la Producción. Incluye MRP, compras, órdenes de fabricación, carga de máquinas, mantenimiento con MTBF, MTTR y OEE, control de recepción, expedición e informe con calificación, para dos empresas con datos ficticios y tres niveles. Contiene una demostración guiada, el explosionado de la lista de materiales y la vista de la planta en 3D.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <!-- Sin tipografias de fuera: en el aula puede no haber internet, y una hoja
@@ -50,7 +50,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;z-index:10;
  display:flex;gap:10px;align-items:center}
 .logo .m{flex:none;width:30px;height:30px;color:#fff}
 .logo .m svg{width:100%;height:100%;display:block}
-.logo .lg{flex:none;height:36px;color:#fff} .logo .lg.bajo{height:21px} .logo .lg svg{height:100%;width:auto;display:block}
+.logo .lg{flex:none;height:36px;color:#fff} .logo .lg.bajo{height:21px} .logo .lg.alto{height:44px} .logo .lg svg{height:100%;width:auto;display:block}
 .logo .n span{display:block;font-weight:500;letter-spacing:.02em;font-size:var(--l2);
  opacity:.85;margin-top:1px}
 .reloj{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -747,9 +747,9 @@ textarea{width:100%;font-family:var(--mono);font-size:var(--l2);padding:10px;bor
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* =====================================================  segunda capa visual */
-:root[data-emp="kos"]{--azul:#7A3E12;--barra:#2B1B12}
-@media (prefers-color-scheme:dark){:root[data-emp="kos"]:not([data-theme="light"]){--azul:#E8A36B;--barra:#1A110B}}
-:root[data-emp="kos"][data-theme="dark"]{--azul:#E8A36B;--barra:#1A110B}
+:root[data-emp="kos"]{--azul:#0B2C85;--barra:#00184F}
+@media (prefers-color-scheme:dark){:root[data-emp="kos"]:not([data-theme="light"]){--azul:#9DB4F5;--barra:#0A1230}}
+:root[data-emp="kos"][data-theme="dark"]{--azul:#9DB4F5;--barra:#0A1230}
 :root[data-emp="talde"]{--azul:#0C6272;--barra:#08303A}
 @media (prefers-color-scheme:dark){:root[data-emp="talde"]:not([data-theme="light"]){--azul:#62BCCB;--barra:#071C22}}
 :root[data-emp="talde"][data-theme="dark"]{--azul:#62BCCB;--barra:#071C22}
@@ -821,8 +821,8 @@ body.port .marco.solo{max-width:1180px;padding-block:clamp(26px,7vh,76px) 26px;m
 .pemp .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--ce);font-size:var(--l4)}
 .pemp[data-id=atp]{--ce:#00469D} .pemp[data-id=talde]{--ce:#0C6272}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pemp[data-id=atp]{--ce:#7DB0F5} :root:not([data-theme="light"]) .pemp[data-id=talde]{--ce:#62BCCB}}
-:root[data-theme="dark"] .pemp[data-id=atp]{--ce:#7DB0F5} :root[data-theme="dark"] .pemp[data-id=talde]{--ce:#62BCCB} .pemp[data-id=kos]{--ce:#7A3E12} :root[data-theme="dark"] .pemp[data-id=kos]{--ce:#E8A36B}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pemp[data-id=kos]{--ce:#E8A36B}}
+:root[data-theme="dark"] .pemp[data-id=atp]{--ce:#7DB0F5} :root[data-theme="dark"] .pemp[data-id=talde]{--ce:#62BCCB} .pemp[data-id=kos]{--ce:#C4000A} :root[data-theme="dark"] .pemp[data-id=kos]{--ce:#FF8F87}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pemp[data-id=kos]{--ce:#FF8F87}}
 .pfil{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}
 .pfil .izq{display:grid;gap:12px} .pfil label.alum,.pfil .cartera{background:var(--lienzo);border:0;margin:0}
 .pnivs{display:grid;gap:12px}
@@ -881,6 +881,7 @@ body.port .marco.solo{max-width:1180px;padding-block:clamp(26px,7vh,76px) 26px;m
 .dctl input{flex:1;min-width:130px;accent-color:var(--azul);height:28px}
 .dficha{border:1px solid var(--linea);border-radius:8px;background:var(--celda);padding:10px 14px;margin:0 0 12px;font-size:var(--l3);line-height:1.45} .dficha p{margin:0}
 .nodo[data-art]{cursor:pointer} .nodo.elegida{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul)}
+@media (max-width:560px){.estructura{--sang:9px;grid-template-columns:minmax(0,1fr)} .nodo{flex-wrap:wrap} .nodo .txt{flex:1 1 150px} .nodo .cif{flex:1 1 100%;min-width:0}}
 @media (max-width:560px){.desp .rt[data-art='m:com'],.desp .rt[data-art='m:alt']{display:none} .desp .rt small{display:none} .desp .rt{padding:2px 7px}}
 @media print{.desp,.dctl{display:none}}
 /* --- vista de planta sin columna derecha al lado: la nave manda --- */
@@ -930,6 +931,17 @@ body.guiado{padding-bottom:340px} body.guiado .guia{display:none}
 @media print{#auto{display:none}}
 /* --- sistemas de almacenaje --- */
 .pemp{border-top:7px solid var(--ce)}
+.beta{display:inline-block;background:#F2BC1B;color:#1B2430;font-weight:700;font-size:var(--l3);line-height:1.3;padding:2px 9px;border-radius:4px}
+.pcab .enobra{font-size:var(--l4)} .enobra .beta{margin-right:6px}
+.pemp.cerrada,.pemp.cerrada:hover{cursor:default;transform:none;border-top-style:dashed} .pemp.cerrada .tp{opacity:.85}
+.plogo{display:flex;align-items:center;height:92px;color:var(--ce)} .plogo svg{display:block;max-width:100%;height:62px} .pemp[data-id=talde] .plogo svg{height:32px} .pemp[data-id=kos] .plogo{color:#001C5E} .pemp[data-id=kos] .plogo svg{height:92px}
+.plar{color:var(--suave);font-size:var(--l3)}
+.pcab.prin{max-width:none;position:relative} .pcab.prin h1 span{display:inline-block} .pcab.prin h1{max-width:17em;font-size:clamp(32px,4.4vw,52px)} .centro{position:absolute;right:0;top:0;width:160px;height:auto}
+@media (max-width:1000px){.centro{position:static;display:block;width:150px;margin:0 0 22px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pemp[data-id=kos] .plogo{color:#fff}} :root[data-theme="dark"] .pemp[data-id=kos] .plogo{color:#fff}
+.pemp .pron{margin-top:auto;padding:9px 12px;border-radius:6px;background:color-mix(in srgb,var(--ce) 12%,var(--lienzo));color:var(--tinta)} .pemp .pron b{display:block;color:var(--ce)}
+#beta{border:0;border-top:7px solid #F2BC1B;border-radius:8px;padding:22px 24px;max-width:min(460px,calc(100vw - 32px));background:var(--lienzo);color:var(--tinta);box-shadow:0 18px 50px rgba(0,0,0,.35)} #beta::backdrop{background:rgba(10,20,32,.6)}
+#beta h2{font-size:var(--l6);margin:10px 0 8px;line-height:1.2} #beta p{margin:0 0 10px;font-size:var(--l4);line-height:1.5} #beta form{text-align:right;margin-top:14px}
 .conmet{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:0 14px;align-items:start;grid-template-rows:auto auto 1fr} .conmet>*{grid-column:1;min-width:0} .conmet>.metp{grid-column:2;grid-row:1 / span 3}
 .metp{border:1px solid var(--azul);border-radius:8px;overflow:hidden;margin:0 0 16px;background:var(--lienzo);scroll-margin-top:135px} .metp h4{margin:0;padding:9px 14px;background:color-mix(in srgb,var(--azul) 9%,transparent);border-bottom:1px solid var(--linea);font-size:var(--l4);display:flex;align-items:center} .metp .cierra{margin-left:auto;font:inherit;font-size:var(--l2);font-weight:400;color:var(--suave);background:none;border:1px solid var(--linea);border-radius:6px;padding:4px 10px;cursor:pointer}
 .mint{padding:12px 14px} .mint p{margin:0 0 10px;font-size:var(--l3)} .mint small{display:block;color:var(--suave);font-size:var(--l2)} .mint .aviso{margin:10px 0} .mint .barrabot{margin:12px 0 0;flex-wrap:wrap} .mint .pliega{margin:6px 0 0}
@@ -995,7 +1007,7 @@ body.guiado{padding-bottom:340px} body.guiado .guia{display:none}
 @media (prefers-reduced-motion:reduce){.entra,.cambia,tr.halla{animation:none} .gb,.prog i,.crit i,.mb em,.semanas i{transition:none}}
 @media print{#pal,.motivo,.tcaso{display:none}}
 
-/* --- KOSTALDE: gestion del mantenimiento --- */
+/* --- Petrovasc: gestion del mantenimiento --- */
 .kt,.ch{--k:var(--suave);font-weight:700;border-radius:4px;background:color-mix(in srgb,var(--k) 15%,var(--lienzo));color:var(--k)} .kt{font-size:var(--l2);padding:2px 8px;white-space:nowrap}
 .k-corr{--k:var(--rojo)} .k-prev{--k:#1F6FB2} .k-pred{--k:var(--morado)} .k-pro{--k:var(--verde)} .k-reg{--k:var(--tinta)} .k-avi{--k:var(--nara)} :root[data-theme=dark] .k-prev{--k:#7DB0F5} @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .k-prev{--k:#7DB0F5}}
 .ch{display:inline-grid;place-items:center;width:22px;height:22px;font-size:var(--l2);border:1.5px solid var(--k)} .ch.fin{background:var(--k);color:var(--lienzo)}
@@ -1081,6 +1093,7 @@ img { max-width: 100%; }
   <button class="bblanco" id="avanzar">Cerrar semana &rsaquo;</button>
  </div>
 </div><div class="semanas" id="semanas"></div></div>
+<dialog id="beta" aria-labelledby="betat"><span class="beta">Versión beta</span><h2 id="betat">Herramienta educativa en construcción</h2><p>El simulador está en desarrollo. Puede contener errores y su contenido puede cambiar.</p><p>Los pedidos, precios, clientes y resultados son ficticios. El ejercicio se guarda solo en este navegador, por lo que conviene copiar el código de entrega al terminar.</p><form method="dialog"><button class="ppal" autofocus>Entendido</button></form></dialog>
 <dialog id="pal" aria-label="Búsqueda"><input id="palx" type="text" role="combobox" aria-expanded="true" aria-controls="pall" autocomplete="off" spellcheck="false" placeholder="Pedido, orden, artículo o módulo"><ul id="pall" role="listbox"></ul><p><kbd>Ctrl</kbd> <kbd>K</kbd> buscar, <kbd>1</kbd> a <kbd>0</kbd> módulos, <kbd>Mayús</kbd> <kbd>S</kbd> cerrar la semana</p></dialog>
 <div id="auto" hidden></div>
 <div id="parte" role="dialog" aria-modal="true" aria-labelledby="ptit" hidden></div>
@@ -1125,9 +1138,11 @@ const ATP_EMPRESA = {nom:'ATP Aero', logo:ATP_LOGO, raz:'ATP Aero',
                  largo:'Componentes de motor de aviación',
                  aviso:'Simulación educativa, datos ficticios'};
 /* logotipo completo donde lo hay; si no, simbolo y nombre */
-const logoSVG = l => '<svg viewBox="0 0 ' + l.w + ' ' + l.h + '" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + l.d + '"/></svg>';
+const logoSVG = l => '<svg viewBox="0 0 ' + l.w + ' ' + l.h + '" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="' + l.d + '"/>' + (l.r ? '<path fill="#F40000" d="' + l.r + '"/>' : '') + '</svg>';
+/* logotipo del centro, facilitado por el profesor: blanco, para fondo oscuro */
+const CENTRO_LOGO = '<img class="centro" width="187" height="116" alt="Somorrostro, centro de formación" src="data:image/png;base64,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">';
 const cabLogo = () => EMPRESA.logo
- ? '<span class="lg' + (EMPRESA.logo.bajo ? ' bajo' : '') + '" role="img" aria-label="' + EMPRESA.nom + '">' + logoSVG(EMPRESA.logo) + '</span><span class="n"><span>' + EMPRESA.largo + '</span><span>' + EMPRESA.aviso + '</span></span>'
+ ? '<span class="lg' + (EMPRESA.logo.bajo ? ' bajo' : EMPRESA.logo.alto ? ' alto' : '') + '" role="img" aria-label="' + EMPRESA.nom + '">' + logoSVG(EMPRESA.logo) + '</span><span class="n"><span>' + EMPRESA.largo + '</span><span>' + EMPRESA.aviso + '</span></span>'
  : '<span class="m">' + MARCA + '</span><span class="n">' + EMPRESA.nom + '<span>' + EMPRESA.largo + ', empresa ficticia</span></span>';
 
 const ATP_DIB = {
@@ -1720,7 +1735,8 @@ function previa(e) {
 function cargaEmpresa(id, ej) {
  let e = EMPRESAS[id] || EMPRESAS.atp;
  if (e.id === 'atp' && ej && ej.stock && ej.stock['ALM-07'] === undefined) e = previa(e);
- if (e.id === 'talde' && ej && ej.stock && ej.stock['BIC-29'] === undefined) e = EMPRESAS_PREVIAS.talde;
+ /* el ejercicio guardado termina con el catálogo con el que empezó: el que tiene sus mismos artículos */
+ if (e.id === 'talde' && ej && ej.stock) e = [e].concat(EMPRESAS_PREVIAS.talde).find(q => Object.keys(q.art).every(k => k in ej.stock) && Object.keys(ej.stock).every(k => k in q.art)) || e;
  if (e.id === 'talde') CARTERAS.talde = e.carteras;
  EMP = e; EMPRESA = e.emp; MARCA = e.marca; DIB = e.dib; ART = e.art; BOM = e.bom;
  MAQ = e.maq; PROV = e.prov; PEDIDOS = e.peds; CORREOS = e.correos; NIVELES = e.niveles;
@@ -1897,7 +1913,10 @@ function tasaCompra(oc) {
 }
 /* el centro crítico de cada empresa: el primero del taller, por donde pasa
    casi todo y donde se programa la avería */
-const MAQ1 = () => Object.keys(MAQ)[0];
+const MAQ1 = () => Object.keys(MAQ).find(m => MAQ[m].cuello) || Object.keys(MAQ)[0];
+/* lo que hay que preparar en el centro: el artículo o, si lo indica, su molde o su color */
+const utilDe = a => (ART[a] || {}).util || a;
+const ahorroDe = (ant, a, cant) => N_().prep && ant && utilDe(ant) === utilDe(a) ? Math.min(N_().prep, Math.max(0, plazoDe(a, cant) - 1)) : 0;
 
 /* Horas de máquina de una orden y semanas que ocupa. Un artículo sin tiempo
    unitario se queda con el plazo de catálogo de siempre. */
@@ -2244,7 +2263,7 @@ function lanzaOf(of) {
     est\u00e1 la lecci\u00f3n: el orden de lanzamiento vale tanto como las fechas. */
  const mq = S.maq[of.maq] || {};
  /* el plazo ya lleva dentro la preparaci\u00f3n; encadenar la misma pieza la ahorra */
- const ahorro = (N_().prep && mq.ultimo === of.art) ? N_().prep : 0;
+ const ahorro = ahorroDe(mq.ultimo, of.art, of.cant);
  of.ahorro = ahorro;
  of.estado = 'En curso'; of.lanza = S.sem;
  of.dur = Math.max(1, plazoDe(of.art, of.cant) - ahorro);
@@ -2252,7 +2271,7 @@ function lanzaOf(of) {
  mq.ultimo = of.art;
  if (N_().taller) S.maq[of.maq].libre = of.llega;
  anota(S.sem, of.id + ' lanzada en ' + (N_().taller ? of.maq : 'taller')
-   + (ahorro ? '. Misma pieza que la orden anterior, sin cambio de utillaje: ' + ahorro
+   + (ahorro ? '. ' + ((MAQ[of.maq] || {}).igual || 'Misma pieza que la orden anterior') + ', sin ' + ((MAQ[of.maq] || {}).cambio || 'cambio de utillaje') + ': ' + ahorro
                + ' semana menos' : '')
    + '. Termina en la semana ' + of.llega + '.', ahorro ? 'bien' : '');
  return null;
@@ -2326,7 +2345,7 @@ function colaMaquina(m1) {
   if (mq.averiada > S.sem) return;        /* averiada: no hay nada que elegir */
   if (mq.libre > S.sem) return;           /* ya hay una dentro: tampoco */
   const a = esp[0], b = esp[1];
-  const da = Math.max(1, plazoDe(a.art, a.cant)), db = Math.max(1, plazoDe(b.art, b.cant));
+  const dur = (x, ant) => Math.max(1, plazoDe(x.art, x.cant) - ahorroDe(ant, x.art, x.cant)), da = dur(a, mq.ultimo), db = dur(b, mq.ultimo), dab = dur(b, a.art), dba = dur(a, b.art);
   const coste = (x, y, dx, dy) => Math.max(0, S.sem + dx + dy - y.prevista);
   const linea = (x, y, dx, dy) => {
    const t = S.sem + dx + dy, re = coste(x, y, dx, dy);
@@ -2336,7 +2355,7 @@ function colaMaquina(m1) {
      + (re ? ', <b>' + re + ' semana' + (re > 1 ? 's' : '') + ' de retraso</b>.'
            : ', dentro de plazo.') + '</li>';
   };
-  const ca = coste(a, b, da, db), cb = coste(b, a, db, da);
+  const ca = coste(a, b, da, dab), cb = coste(b, a, db, dba);
   /* decir 'no hay opcion buena' cuando una cuesta 1 semana y la otra 5 seria
      mentira, y el alumno lo ve en los numeros. La frase sigue a la cuenta */
   const cierre = (ca === cb)
@@ -2697,7 +2716,7 @@ function bloqueIndicadores() {
  h += '<div class="barrabot"><button class="sec2" data-ac="voee">'
    + (S.verOee ? 'Ocultar el cálculo' : 'Mostrar el cálculo') + '</button></div>';
  h += '<p class="nota"><b>Interpretación del rendimiento.</b> En este simulador una orden ocupa el centro por semanas completas'
-   + (N_().prep ? ', y la primera corresponde al cambio de utillaje. Las órdenes consecutivas de la misma pieza evitan esa pérdida.' : '. Un lote de 48 h ocupa dos semanas, equivalentes a 80 h.')
+   + (N_().prep ? ', y la primera corresponde al cambio de utillaje. Las órdenes consecutivas ' + (EMP.variantes ? 'con el mismo molde o el mismo color' : 'de la misma pieza') + ' evitan esa pérdida.' : '. Un lote de 48 h ocupa dos semanas, equivalentes a 80 h.')
    + ' La inactividad por falta de trabajo no reduce el OEE: corresponde a la carga del centro, que se consulta en la vista de planta.</p>';
  h += '<h3 class="sec">Partes de parada</h3><p class="nota">Las averías cortas se reparan dentro de la semana y no modifican las fechas, pero se incluyen en el MTBF y el MTTR. Su frecuencia aumenta con las semanas trabajadas sin revisión.</p>' + partesParada();
  return h;
@@ -3204,7 +3223,7 @@ function circuitoMini() {
   ['compras', 'prov', 'Proveedores', cam.length, cam.length === 1 ? 'orden en camino'
      : '\u00f3rdenes en camino', uds ? ud(uds) + ' ud. de material' : 'nada pedido'],
   ['almacen', 'alma', 'Almac\u00e9n', refs, refs === 1 ? 'referencia con existencias'
-     : 'referencias con existencias', ud(S.stock[FINAL_()] || 0) + ' ud. de ' + FINAL_()],
+     : 'referencias con existencias', EMP.variantes && ARTS().some(esBici) ? ud(ARTS().filter(esBici).reduce((t, a) => t + S.stock[a], 0)) + ' bicicletas terminadas' : ud(S.stock[FINAL_()] || 0) + ' ud. de ' + FINAL_()],
   ['fabricacion', 'tall', 'Taller', cur.length, cur.length === 1 ? 'orden en curso'
      : '\u00f3rdenes en curso', esp ? esp + ' esperando' : 'nada en espera'],
   ['pedidos', 'clie', 'Clientes', pend, pend === 1 ? 'pedido pendiente' : 'pedidos pendientes',
@@ -3572,6 +3591,8 @@ const LECCION = {
  'Disponibilidad del centro CM-1':'El taller comunica que la máquina está disponible. La orden debe lanzarse en cuanto se reciba la forja.',
  'Control de recepción de la forja':'Calidad recuerda que una forja sin certificado queda bloqueada en almacén y no puede consumirse.',
  'Material de partida de la brida BRI-80':'La oficina técnica indica que cada barra proporciona una brida y que su plazo de entrega es de dos semanas.',
+ 'Tela de carbono TEL-70':'La oficina técnica indica que cada cuadro de talla M requiere cinco pliegos de tela y que su plazo de entrega es de dos semanas.',
+ 'Disponibilidad del molde':'El taller comunica que el molde está montado y recuerda que el cambio de talla requiere tiempo de preparación.',
  'Disponibilidad del torno':'El taller comunica que el torno está disponible y recuerda que el cambio de pieza requiere tiempo de preparación.'};
 const autoLlega = c => { const p = S.peds.find(x => x.num === c.pregunta.ped), v = p && previsiones()[p.num]; return !!(p && (p.servido || (v && v.sem !== null && v.sem <= p.sem))); };
 const FASES_A = ['Introducción', 'Correo', 'Pedido', 'Lista de materiales', 'MRP', 'Compras', 'Esperar material', 'Fabricación', 'Almacén', 'Expedición', 'Informe', 'Resumen'];
@@ -3692,7 +3713,10 @@ const SISTEMAS = {
 const UBICA = {
  atp:{'FOR-12':['drivein', 'materia prima pesada, una sola referencia y sin caducidad'], 'TOR-M8':['automatico', 'cajas pequeñas de consumo diario; el transelevador reduce los recorridos y los errores'], 'REC-TB':['dinamico', 'el polvo cerámico tiene caducidad y debe consumirse primero el más antiguo'],
   'ALN-07':['convencional', 'requiere acceso directo a cualquier lote'], 'ALM-07':['moviles', 'pieza ya mecanizada, de alto valor'], 'DIS-40':['convencional', 'pocos palés y acceso directo a cada uno'], 'ALB-25':['moviles', 'mucho valor y poca rotación'], 'TBP-100':['expedicion', 'el rotor terminado se sitúa en la zona de expedición']},
- talde:{'BIC-29':['expedicion', 'la bicicleta terminada se embala y se sitúa en la zona de expedición'], 'CUA-29':['convencional', 'pieza voluminosa y delicada: no admite peso encima'], 'GRU-25':['moviles', 'mucho valor y manipulación con precaución por la batería'], 'SUS-15':['automatico', 'componente en caja, con número de serie'], 'RUE-29':['convencional', 'cajas voluminosas y ligeras, con acceso directo'], 'KIT-12':['dinamico', 'se consume en el orden de llegada'], 'TOR-M5':['automatico', 'cajas pequeñas de consumo diario'],
+ talde:{'BIC-MV':['expedicion', 'la bicicleta terminada se embala y se sitúa en la zona de expedición'], 'BIC-LV':['expedicion', 'la bicicleta terminada se embala y se sitúa en la zona de expedición'], 'BIC-LN':['expedicion', 'la bicicleta terminada se embala y se sitúa en la zona de expedición'],
+  'CUP-MV':['convencional', 'pieza voluminosa y delicada: no admite peso encima'], 'CUP-LV':['convencional', 'pieza voluminosa y delicada: no admite peso encima'], 'CUP-MN':['convencional', 'pieza voluminosa y delicada: no admite peso encima'], 'CUP-LN':['convencional', 'pieza voluminosa y delicada: no admite peso encima'],
+  'CUB-M':['moviles', 'mucho valor y poca rotación: espera su turno de pintura'], 'CUB-L':['moviles', 'mucho valor y poca rotación: espera su turno de pintura'], 'JTC-M':['bloque', 'bandejas apilables que se consumen enseguida'], 'JTC-L':['bloque', 'bandejas apilables que se consumen enseguida'],
+  'TEL-70':['dinamico', 'tiene caducidad: se consume primero la más antigua, y en la realidad se conserva en congelador'], 'PIN-V':['automatico', 'envases pequeños de consumo diario'], 'PIN-N':['automatico', 'envases pequeños de consumo diario'], 'ROD-30':['automatico', 'pieza pequeña, en caja'], 'BIC-29':['expedicion', 'la bicicleta terminada se embala y se sitúa en la zona de expedición'], 'CUA-29':['convencional', 'pieza voluminosa y delicada: no admite peso encima'], 'GRU-25':['moviles', 'mucho valor y manipulación con precaución por la batería'], 'SUS-15':['automatico', 'componente en caja, con número de serie'], 'RUE-29':['convencional', 'cajas voluminosas y ligeras, con acceso directo'], 'KIT-12':['dinamico', 'se consume en el orden de llegada'], 'TOR-M5':['automatico', 'cajas pequeñas de consumo diario'],
   'RED-100':['drivein', 'barra en cantidad, sin caducidad y de una sola referencia'], 'PLA-70':['bloque', 'las placas se apilan sin deterioro y no requieren estantería'], 'BRI-80':['dinamico', 'se expide en el orden de fabricación'], 'RED-BR':['moviles', 'material de alto coste y bajo consumo'],
   'RED-60':['convencional', 'pocos palés y acceso directo'], 'CAR-12':['convencional', 'pocos palés y acceso directo'], 'EJE-45':['automatico', 'pieza pequeña, en caja'], 'CAS-30':['automatico', 'pieza pequeña, en caja']}};
 const ubica = a => ((UBICA[S.emp] || {})[a] || ['convencional', ''])[0];
@@ -3723,9 +3747,16 @@ const COMPARA = () => '<details class="pliega"><summary>Comparación de los seis
 
 /* ---- el explosionado de la lista de materiales ---- */
 /* productos que no son hijo de nadie: en ATP uno, en ARBEA cuatro */
+const esBici = a => a.startsWith('BIC-');
+/* con varias bicicletas la estructura se muestra de una en una; el resto de los catálogos, entera */
+let raizB = null;
+const raices = () => { const F = finales(); return EMP.variantes && F.length > 1 ? [F.includes(raizB) ? raizB : F[0]] : F; };
+const deRaiz = () => { const r = new Set(), v = a => { if (r.has(a)) return; r.add(a); (BOM[a] || []).forEach(h => v(h[0])); }; raices().forEach(v); return ARTS().filter(a => r.has(a)); };
 function finales() { const A = ARTS(), hijos = new Set(A.flatMap(a => (BOM[a] || []).map(h => h[0]))); return A.filter(a => BOM[a] && !hijos.has(a)).sort((a, b) => (b === FINAL_()) - (a === FINAL_())); }
 let despN = 2, despV = 0;
-const NIVD = () => S.emp === 'talde' ? ['Bicicleta montada', ART['BIC-29'] && ARTS().includes('BIC-29') ? 'Componentes' : 'Piezas del catálogo', 'Con su material'] : ARTS().includes('ALB-25') ? ['Montado', 'Nivel 1', 'Nivel 2'].concat(ARTS().includes('ALM-07') ? ['Nivel 3'] : []) : ['Montado', 'Nivel 1'];
+/* fases del cuadro en ARBEA. Según lo que se muestre, la vista empieza en la bicicleta, en el cuadro pintado o en el cuadro en bruto */
+const FASEC = ['Bicicleta montada', 'Componentes', 'Cuadro en bruto', 'Telas cortadas', 'Tela'], faseIni = () => { const r = raices()[0]; return esBici(r) ? 0 : r.startsWith('CUP-') ? 1 : 2; };
+const NIVD = () => EMP.variantes ? ['Bicicleta montada', 'Cuadro pintado', 'Cuadro en bruto'].slice(faseIni(), faseIni() + 1).concat(FASEC.slice(faseIni() + 1)) : S.emp === 'talde' ? ['Bicicleta montada', ART['BIC-29'] && ARTS().includes('BIC-29') ? 'Componentes' : 'Piezas del catálogo', 'Con su material'] : ARTS().includes('ALB-25') ? ['Montado', 'Nivel 1', 'Nivel 2'].concat(ARTS().includes('ALM-07') ? ['Nivel 3'] : []) : ['Montado', 'Nivel 1'];
 /* el proceso de un álabe: en bruto, mecanizado y recubierto, con el paso animado de uno a otro */
 let despP = false, despQ = 0;
 const NIVP = ['En bruto', 'Mecanizado', 'Recubierto'], ROTP = [['p:punta', 'Plataforma de la punta'], ['p:perfil', 'Perfil'], ['p:raiz', 'Raíz'], ['p:her', 'Fresa de punta esférica']];
@@ -3733,19 +3764,20 @@ const conProc = () => S.emp === 'atp' && ARTS().includes('ALM-07'), enProc = () 
 /* en ATP hay un nivel anterior, el -1: el rotor dentro del motor */
 const conMotor = () => S.emp === 'atp';
 const ROTM = [['m:fan', 'Soplante'], ['m:com', 'Compresor'], ['m:cam', 'Cámara de combustión'], ['m:alt', 'Turbina de alta presión']];
-const padreDe = a => { for (const p in BOM) { const h = BOM[p].find(q => q[0] === a); if (h && ARTS().includes(p)) return [p, h[1]]; } return null; };
+const padreDe = a => { for (const p in BOM) { const h = BOM[p].find(q => q[0] === a); if (h && deRaiz().includes(p)) return [p, h[1]]; } return null; };
 let necD = {}, despT = false;
 /* unidades pedidas sueltas, como recambio, que se suman a las del conjunto */
-const masRec = (N, a, p, c) => { const x = Math.round((N[a] || 0) - (N[p] || 0) * c); return x > 0 ? ' + ' + ud(x) + (x === 1 ? ' recambio' : ' recambios') : ''; };
+const masRec = (N, a, p, c) => { const otros = ARTS().reduce((t, q) => t + (q === p ? 0 : (BOM[q] || []).filter(h => h[0] === a).reduce((s, h) => s + (N[q] || 0) * h[1], 0)), 0), x = Math.round((N[a] || 0) - (N[p] || 0) * c - otros);
+ return (otros > 0 ? ' + ' + ud(otros) + ' para otros' : '') + (x > 0 ? ' + ' + ud(x) + (EMP.variantes ? x === 1 ? ' suelto' : ' sueltos' : x === 1 ? ' recambio' : ' recambios') : ''); };
 function despiece(nec) {
  necD = nec; if (!graficos() || falla3d) return '';
  if (enProc()) return procesoAl();
  const N = NIVD(); despN = Math.max(conMotor() ? -1 : 0, Math.min(despN, N.length - 1)); const bt = (t, i) => '<button type="button" class="sec2' + (i === despN ? ' on' : '') + '" data-ac="dniv" data-id="' + i + '" aria-pressed="' + (i === despN) + '">' + t + '</button>';
- const L = ARTS().filter(a => a !== 'TBP-100' && a !== 'BIC-29');
+ const L = (EMP.variantes ? deRaiz() : ARTS()).filter(a => a !== 'TBP-100' && !esBici(a));
  return '<div class="desp est" id="desp"><div class="rots">' + L.map(a => { const n = nec[a] || 0, f = Math.max(0, n - (S.stock[a] || 0)), p = padreDe(a);
     return '<button type="button" class="rt ' + (!n ? '' : f ? 'falta' : 'ok') + '" data-ac="pz" data-id="' + a + '" data-art="' + a + '" style="opacity:0"><b>' + a + (p && p[1] > 1 ? ' × ' + p[1] : '') + '</b><small>' + (n ? ud(n) + (a === 'REC-TB' ? ' kg' : ' ud.') : 'sin necesidad') + '</small></button>'; }).join('')
   + (conMotor() ? ROTM.map(q => '<span class="rt mt" data-art="' + q[0] + '" style="opacity:0"><b>' + q[1] + '</b></span>').join('') + '<button type="button" class="rt mr" data-ac="dmot" data-art="m:rot" style="opacity:0"><b>' + (ARTS().includes('TBP-100') ? 'Rotor TBP-100' : 'Disco DIS-40') + '</b><small>Turbina de baja presión</small></button>' : '')
-  + '</div><p class="espera" id="despera">Preparando el conjunto</p></div><div class="dctl"><div class="seg" role="group" aria-label="Nivel que se abre">' + (conMotor() ? bt('En el motor', -1) : '') + N.map(bt).join('') + '</div>' + (conProc() ? '<button type="button" class="sec2" data-ac="dproc">Proceso del álabe</button>' : '') + (S.emp === 'talde' && ARTS().includes('BIC-29') ? '<button type="button" class="sec2' + (despT ? ' on' : '') + '" data-ac="dtin" aria-pressed="' + despT + '">Fabricado y comprado</button>' : '') + '<input type="range" id="drng" min="' + (conMotor() ? -100 : 0) + '" max="' + (N.length - 1) * 100 + '" value="' + Math.round(despV * 100) + '" aria-label="Separar o juntar las piezas"><button type="button" class="sec2 mini" data-ac="dfre">Recolocar</button>' + (document.fullscreenEnabled ? '<button type="button" class="sec2 mini" data-ac="dfull">Pantalla completa</button>' : '') + '</div><div class="dficha" id="dficha" aria-live="polite">' + fichaPz(S.pzSel) + '</div>';
+  + '</div><p class="espera" id="despera">Preparando el conjunto</p></div><div class="dctl"><div class="seg" role="group" aria-label="Nivel que se abre">' + (conMotor() ? bt('En el motor', -1) : '') + N.map(bt).join('') + '</div>' + (conProc() ? '<button type="button" class="sec2" data-ac="dproc">Proceso del álabe</button>' : '') + (S.emp === 'talde' && deRaiz().some(esBici) ? '<button type="button" class="sec2' + (despT ? ' on' : '') + '" data-ac="dtin" aria-pressed="' + despT + '">Fabricado y comprado</button>' : '') + '<input type="range" id="drng" min="' + (conMotor() ? -100 : 0) + '" max="' + (N.length - 1) * 100 + '" value="' + Math.round(despV * 100) + '" aria-label="Separar o juntar las piezas"><button type="button" class="sec2 mini" data-ac="dfre">Recolocar</button>' + (document.fullscreenEnabled ? '<button type="button" class="sec2 mini" data-ac="dfull">Pantalla completa</button>' : '') + '</div><div class="dficha" id="dficha" aria-live="polite">' + fichaPz(S.pzSel) + '</div>';
 }
 function procesoAl() {
  return '<div class="desp est" id="desp"><div class="rots">' + ROTP.map(q => '<span class="rt mt" data-art="' + q[0] + '" style="opacity:0"><b>' + q[1] + '</b></span>').join('') + '</div><p class="espera" id="despera">Preparando el álabe</p></div><div class="dctl"><button type="button" class="sec2" data-ac="dproc">Volver al rotor</button><div class="seg" role="group" aria-label="Estado del álabe">'
@@ -3761,7 +3793,7 @@ function fichaPz(a) {
  if (enProc()) return fichaProc();
  if (despN < 0 && conMotor()) return '<p><b>' + (ARTS().includes('TBP-100') ? 'Posición del rotor TBP-100.' : 'Posición del disco DIS-40, que forma parte del rotor de turbina de baja presión.') + '</b> El aire entra por la soplante, se comprime, se mezcla con el combustible en la cámara de combustión y mueve las turbinas. La turbina de baja presión acciona la soplante mediante el eje interior. El rotor aparece en naranja: al seleccionarlo se separa del motor.</p><p>Motor genérico seccionado, incluido como contexto. No forma parte de la lista de materiales.</p>';
  if (!a || !ART[a]) return '<p>El conjunto puede girarse arrastrando. Al seleccionar una pieza, o su línea en la lista, se muestra su procedencia. '
-  + (S.emp === 'talde' ? '' + (ARTS().includes('BIC-29') ? 'Las cuatro piezas del taller aparecen al pie, <b>ampliadas</b>. El resto se compra.' + (despT ? ' <b>Naranja</b>: se fabrica en ARBEA. <b>Azul</b>: se compra.' : '') : 'La bicicleta sirve de contexto. Solo pertenecen a este ejercicio las piezas con rótulo, representadas <b>ampliadas</b>.') : 'Cada nivel que se abre corresponde a un nivel de la explosión del MRP.')
+  + (EMP.variantes ? (faseIni() ? 'Los niveles muestran las fases del cuadro, de la última a la primera.' : 'El cuadro se fabrica; el resto se compra. Los niveles siguientes muestran las fases del cuadro, de la última a la primera.' + (despT ? ' <b>Naranja</b>: se fabrica en ARBEA. <b>Azul</b>: se compra.' : '')) : S.emp === 'talde' ? '' + (ARTS().includes('BIC-29') ? 'Las cuatro piezas del taller aparecen al pie, <b>ampliadas</b>. El resto se compra.' + (despT ? ' <b>Naranja</b>: se fabrica en ARBEA. <b>Azul</b>: se compra.' : '') : 'La bicicleta sirve de contexto. Solo pertenecen a este ejercicio las piezas con rótulo, representadas <b>ampliadas</b>.') : 'Cada nivel que se abre corresponde a un nivel de la explosión del MRP.')
   + ' Borde naranja: material insuficiente. Borde verde: necesidad cubierta con las existencias.</p>';
  const n = necD[a] || 0, hay = S.stock[a] || 0, p = padreDe(a), u = a === 'REC-TB' ? ' kg' : ' ud.', h = (BOM[a] || []).map(q => ud(q[1]) + ' de ' + q[0]).join(' y ');
  return '<p><b>' + a + ', ' + ART[a].nom + '.</b> ' + (ART[a].tipo === 'fab' ? 'Se fabrica en ' + ART[a].maq + (h ? ' con ' + h : '') : 'Se compra') + ', plazo ' + ART[a].plazo + ' sem.</p><p>'
@@ -3773,8 +3805,8 @@ function eligePz(a, llama) {
  document.querySelectorAll('.nodo[data-art]').forEach(q => q.classList.toggle('elegida', q.dataset.art === a));
  if (llama && typeof Despiece3D !== 'undefined' && $('#desp canvas')) {
   /* si la pieza sale en un nivel que esta cerrado, se abre */
-  const nv = S.emp === 'talde' ? (a === FINAL_() && ART['BIC-29'] && a === 'BIC-29' ? 0 : BOM[a] || (BOM['BIC-29'] || []).some(q => q[0] === a) ? 1 : 2) : ({'ALB-25':1, 'DIS-40':NIVD().length > 2 ? 1 : 0, 'ALN-07':NIVD().length - 1}[a] || Math.min(2, NIVD().length - 1));
-  if (a && a !== 'TBP-100' && (despN < nv || (a === 'ALB-25' && despN !== 1) || (a !== 'ALN-07' && despN > 2))) nivelD(nv); Despiece3D.marca(a); }
+  const nv = EMP.variantes ? Math.max(0, (esBici(a) ? 0 : a.startsWith('CUB-') || a.startsWith('PIN-') ? 2 : a.startsWith('JTC-') ? 3 : a === 'TEL-70' ? 4 : 1) - faseIni()) : S.emp === 'talde' ? (a === FINAL_() && ART['BIC-29'] && a === 'BIC-29' ? 0 : BOM[a] || (BOM['BIC-29'] || []).some(q => q[0] === a) ? 1 : 2) : ({'ALB-25':1, 'DIS-40':NIVD().length > 2 ? 1 : 0, 'ALN-07':NIVD().length - 1}[a] || Math.min(2, NIVD().length - 1));
+  if (a && a !== 'TBP-100' && (despN < nv || (EMP.variantes && despN !== nv) || (a === 'ALB-25' && despN !== 1) || (a !== 'ALN-07' && despN > 2))) nivelD(nv); Despiece3D.marca(a); }
 }
 function marcaNivel() { document.querySelectorAll('.dctl .seg button').forEach(q => { const y = +q.dataset.id === nivA(); q.classList.toggle('on', y); q.setAttribute('aria-pressed', y); }); const F = $('#dficha'); if (F) F.innerHTML = fichaPz(S.pzSel); }
 function nivelD(n) { if (enProc()) despQ = n; else despN = n; marcaNivel(); Despiece3D.abre(n, matchMedia('(prefers-reduced-motion:reduce)').matches); }
@@ -3786,9 +3818,9 @@ function cargaDesp() { return cargaD || (cargaD = carga3d().then(() => trae('atp
 function arrancaDesp() {
  const D = $('#desp'); if (!D) return;
  cargaDesp().then(() => { if (!D.isConnected || !S || vista !== 'bom') return;
-  Despiece3D.pon(D, D.querySelector('.rots'), {emp:S.emp, logo:EMPRESA.logo, arts:ARTS(), nivel:nivA(), proc:enProc(), quieto:matchMedia('(prefers-reduced-motion:reduce)').matches, sel:enProc() ? null : S.pzSel, pulsa:a => { if (!enProc()) eligePz(a); }, baja:() => nivelD(0),
+  Despiece3D.pon(D, D.querySelector('.rots'), {emp:S.emp, logo:EMPRESA.logo, arts:EMP.variantes ? deRaiz() : ARTS(), nivel:nivA(), proc:enProc(), quieto:matchMedia('(prefers-reduced-motion:reduce)').matches, sel:enProc() ? null : S.pzSel, pulsa:a => { if (!enProc()) eligePz(a); }, baja:() => nivelD(0),
    avanza:e => { despV = e; rotHer(e); const r = $('#drng'); if (r && document.activeElement !== r) r.value = Math.round(e * 100); }});
-  Despiece3D.tinta(despT && ARTS().includes('BIC-29')); despV = Despiece3D.estado.exp; const q = $('#despera'); if (q) q.remove(); })
+  Despiece3D.tinta(despT && deRaiz().some(esBici)); despV = Despiece3D.estado.exp; const q = $('#despera'); if (q) q.remove(); })
  .catch(e => { console.error(e); const q = $('#despera'); if (q) q.textContent = 'No se ha podido cargar el explosionado. La lista inferior contiene los mismos datos.'; });
 }
 document.addEventListener('input', e => { if (e.target.id !== 'drng' || typeof Despiece3D === 'undefined') return; const v = e.target.value / 100; despV = v; if (enProc()) { despQ = Math.round(v); rotHer(v); } else despN = Math.round(v);
@@ -3968,6 +4000,21 @@ function arrancaPlanta() {
    caja3(x + .2, y + .55, .16, .16, AL(1.0), P.est); caja3(x + 1.95, y + .55, .16, .16, AL(1.0), P.est);
    for (let q = 0; q < 3; q++) caja3(x + .3 + q * .62, y + .92, .42, .3, AL(.48), c);
    alto = AL(1.0); hum = [x + 1.1, y + 1.1];
+  } else if (forma === 'corte') {
+   caja3(x + .15, y + .6, 2.0, .95, AL(.40), P.est2);
+   caja3(x + .3, y + .72, 1.6, .7, AL(.46), c);
+   caja3(x + 1.05, y + .55, .22, 1.05, AL(.78), P.est);
+   alto = AL(.78); hum = [x + 1.1, y + 1.1];
+  } else if (forma === 'autoclave') {
+   caja3(x + .1, y + .55, 1.65, 1.0, AL(.86), c);
+   caja3(x + 1.72, y + .48, .16, 1.14, AL(.96), P.est);
+   caja3(x + 1.88, y + .85, .42, .42, AL(.34), P.est2);
+   alto = AL(.96); hum = [x + 1.0, y + 1.05];
+  } else if (forma === 'pintura') {
+   caja3(x + .15, y + .4, 1.3, 1.25, AL(.98), c);
+   caja3(x + 1.5, y + .55, .7, .95, AL(.80), P.est);
+   caja3(x + .55, y + .8, .3, .3, AL(1.18), P.est2);
+   alto = AL(1.18); hum = [x + .8, y + 1.0];
   } else if (forma === 'torno') {
    caja3(x + .2, y + .65, 1.9, .8, AL(.46), P.est2);
    caja3(x + .2, y + .55, .8, 1.0, AL(.95), c);
@@ -3979,7 +4026,7 @@ function arrancaPlanta() {
    caja3(x + 1.95, y + .8, .62, .5, AL(.34), P.est);
    alto = AL(1.05); hum = [x + 1.3, y + 1.3];
   }
-  if (e.cl === 'curso' && forma !== 'montaje') {
+  if (e.cl === 'curso' && !['montaje', 'corte', 'autoclave', 'pintura'].includes(forma)) {
    const f = (paso + i * 17) % 34;
    if (f < 14) {
     g.fillStyle = f < 5 ? mez(P.nara, '#FFFFFF', .55) : P.nara;
@@ -4133,7 +4180,7 @@ planta: () => {
 
  const alm = ARTS().filter(a => S.stock[a] > 0).map(a => lin(a, '<b>' + ud(S.stock[a])
    + '</b> ' + a + '<small>' + ART[a].nom + '</small>',
-   a === FINAL_() ? 'ok' : '')).join('');
+   a === FINAL_() || esBici(a) ? 'ok' : '')).join('');
 
  const cur = S.of.filter(o => o.estado === 'En curso').map(o => lin(o.art,
    '<b>' + ud(o.cant) + '</b> ' + o.art + '<small>' + o.id
@@ -4219,7 +4266,7 @@ bom: () => {
      + (coef ? '<i>' + ud(nec[padre] || 0) + ' \u00d7 ' + ud(coef) + masRec(nec, a, padre, coef) + ' =</i> ' : '')
      + '<b>' + ud(n0) + '</b> ud.<small>almac\u00e9n ' + ud(hay)
      + (falta ? ' - faltan ' + ud(falta) : ' - cubierto') + '</small></span>';
-  return '<div class="nodo' + (S.pzSel === a ? ' elegida' : '') + '" data-art="' + a + '" tabindex="0" role="button" aria-label="Ver ' + a + ' en el explosionado" style="margin-left:' + (niv * 26) + 'px;--i:' + (k++) + '"><span class="pieza">' + (DIB[a] || '') + '</span><span class="txt"><b>' + a + '</b>'
+  return '<div class="nodo' + (S.pzSel === a ? ' elegida' : '') + '" data-art="' + a + '" tabindex="0" role="button" aria-label="Ver ' + a + ' en el explosionado" style="margin-left:calc(var(--sang,26px)*' + niv + ');--i:' + (k++) + '"><span class="pieza">' + (DIB[a] || '') + '</span><span class="txt"><b>' + a + '</b>'
    + (coef ? ' <span class="chip gris">\u00d7 ' + coef + '</span>' : '')
    + '<small>' + ART[a].nom + ' - '
    + (ART[a].tipo === 'fab' ? 'se fabrica en ' + ART[a].maq : 'se compra, '
@@ -4235,11 +4282,12 @@ bom: () => {
      'Corresponden a <b>' + pend.length + ' pedido' + (pend.length > 1 ? 's' : '') + '</b> en cartera sin servir: ' + pend.map(p => p.num + ' (' + ud(p.cant) + ' ud., sem. ' + p.sem + ')')
        .join(', ') + '. Las cantidades se reducen a medida que se sirven los pedidos.')
   : av('ok', 'Sin pedidos pendientes de servir', 'Al no haber pedidos pendientes, solo se muestra la estructura del producto.');
+ if (raices().length < finales().length) h += '<div class="dctl"><div class="seg" role="group" aria-label="Producto que se muestra">' + finales().map(f => '<button type="button" class="sec2' + (raices()[0] === f ? ' on' : '') + '" data-ac="raiz" data-id="' + f + '" aria-pressed="' + (raices()[0] === f) + '">' + f + '</button>').join('') + '</div></div>';
  h += despiece(nec, pend);
- h += '<div class="estructura">' + finales().map(f => nodo(f, 0, 0, null) + baja(f, 1)).join('') + '</div>';
+ h += '<div class="estructura">' + raices().map(f => nodo(f, 0, 0, null) + baja(f, 1)).join('') + '</div>';
  h += FINAL_() === 'TBP-100'
    ? '<p class="nota">El coeficiente <b>× 72</b> de los álabes hace que un pedido de veinte rotores requiera 1.440 piezas y 1.440 kg de recubrimiento. Un error de una unidad en el conjunto superior supone un error de 72 en los álabes.</p>'
-   : S.emp === 'talde' ? '<p class="nota">' + (!ART['BIC-29'] ? 'La estructura tiene un solo nivel: <b>una barra o una placa por pieza</b>. La planificación depende principalmente de la secuencia de las piezas en cada máquina.' : FINAL_() !== 'BIC-29' ? 'La brida es una de las piezas propias de la bicicleta. En este nivel se vende como recambio: <b>una barra por pieza</b>.' : 'Cada bicicleta lleva cuatro piezas fabricadas y seis componentes comprados. Las piezas fabricadas tienen además <b>demanda independiente</b>, la de los recambios, que se suma a la <b>demanda dependiente</b> de las bicicletas.') + '</p>'
+   : S.emp === 'talde' ? '<p class="nota">' + (EMP.variantes ? FINAL_() === 'CUB-M' ? 'El cuadro en bruto tiene dos niveles por debajo: <b>las telas cortadas</b>, que se preparan en la mesa de corte, y <b>la tela de carbono</b>, que se compra. Cada cuadro de talla M requiere cinco pliegos.' : 'De la bicicleta solo se fabrica el cuadro, en tres fases: <b>telas cortadas, cuadro en bruto y cuadro pintado</b>. Las demás referencias se compran. Los componentes comunes suman las necesidades de todas las bicicletas, y los cuadros que se venden sueltos añaden su <b>demanda independiente</b> a la <b>demanda dependiente</b> de las bicicletas.' : !ART['BIC-29'] ? 'La estructura tiene un solo nivel: <b>una barra o una placa por pieza</b>. La planificación depende principalmente de la secuencia de las piezas en cada máquina.' : FINAL_() !== 'BIC-29' ? 'La brida es una de las piezas propias de la bicicleta. En este nivel se vende como recambio: <b>una barra por pieza</b>.' : 'Cada bicicleta lleva cuatro piezas fabricadas y seis componentes comprados. Las piezas fabricadas tienen además <b>demanda independiente</b>, la de los recambios, que se suma a la <b>demanda dependiente</b> de las bicicletas.') + '</p>'
    : '<p class="nota">Cada disco lleva <b>una forja</b> y <b>24 tornillos</b>. La forja se compra con un plazo de 3 semanas. Las existencias de tornillos cubren la necesidad, por lo que el MRP no propone su compra.</p>';
  return h;
 },
@@ -4371,19 +4419,19 @@ modelos: () => {
       + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
 
  /* el ejemplo de cada empresa sale de su catalogo y de su primer pedido */
- const tal = S.emp === 'talde', pd = tal ? PEDIDOS[0] : {num:'PV-0041', cli:'Aeromotores del Norte', art:'TBP-100', cant:20, sem:17}, mp = tal ? BOM[pd.art][0] : null;
+ const tal = S.emp === 'talde', pd = tal ? PEDIDOS[0] : {num:'PV-0041', cli:'Aeromotores del Norte', art:'TBP-100', cant:20, sem:17}, mp = tal ? (BOM[pd.art].find(q => ART[q[0]].tipo === 'com') || BOM[pd.art][0]) : null;
  if (V === 'cli') {
   h += '<div class="doc"><div class="dcab"><div><b>' + mk(1) + ' ' + (EMPRESA.raz || EMPRESA.largo) + '</b><small>Polígono industrial, nave 4</small><small>NIF A-00000000</small></div><div class="dnum"><span>' + mk(2) + ' Albarán de entrega</span><b>ALB-' + pd.num.slice(3) + '</b><small>Fecha de entrega: semana ' + pd.sem + '</small></div></div><div class="ddest"><div><span>' + mk(3) + ' Cliente</span>' + pd.cli + ', S.A.<small>NIF B-00000000</small></div><div><span>' + mk(4) + ' Dirección de entrega</span>Muelle 2, pol. ind. Sur<small>Puede no coincidir con el domicilio fiscal</small></div><div><span>' + mk(5) + ' Pedido del cliente</span>' + pd.num + '</div></div>'
    + tabla([['Código'],['Descripción'],['Lote'],['Cant.','n'],['Ud.','c']],
       ['<tr><td class="cod">' + pd.art + '</td><td>' + ART[pd.art].nom + '</td><td class="cod">L' + String(pd.sem).padStart(2, '0') + '-' + pd.num.slice(3) + ' ' + mk(6) + '</td><td class="n">' + ud(pd.cant) + '</td><td class="c">ud.</td></tr>'])
-   + '<div class="dpie"><div><span>' + mk(7) + ' Bultos y peso</span>' + (tal ? '1 palé, 132 kg brutos' : '4 palés, 860 kg brutos') + '</div><div><span>Transportista</span>Transportes Aizkorri, matrícula 0000 XXX</div><div class="firma"><span>' + mk(8) + ' Recibí conforme</span>Fecha, nombre, firma y sello</div></div></div>';
+   + '<div class="dpie"><div><span>' + mk(7) + ' Bultos y peso</span>' + (EMP.variantes ? '20 cajas, 540 kg brutos' : tal ? '1 palé, 132 kg brutos' : '4 palés, 860 kg brutos') + '</div><div><span>Transportista</span>Transportes Aizkorri, matrícula 0000 XXX</div><div class="firma"><span>' + mk(8) + ' Recibí conforme</span>Fecha, nombre, firma y sello</div></div></div>';
   h += '<h3 class="sec">Descripción de los campos</h3><ol class="dnotas"><li>' + mk(1) + '<b>Emisor.</b> Razón social, NIF y domicilio de quien entrega.</li><li>' + mk(2) + '<b>Número y fecha.</b> La numeración es correlativa y la fecha corresponde a la entrega. Permiten localizar el documento.</li><li>' + mk(3) + '<b>Destinatario.</b> Cliente al que se emite la factura.</li><li>' + mk(4) + '<b>Dirección de entrega.</b> Puede ser distinta del domicilio fiscal, por ejemplo cuando se factura a la sede central y se descarga en la planta.</li><li>' + mk(5) + '<b>Referencia al pedido.</b> Relaciona la entrega con el pedido del cliente y permite comprobar el material recibido.</li><li>' + mk(6) + '<b>Lote.</b> Permite la trazabilidad. La referencia identifica el artículo y el lote identifica la remesa concreta.</li><li>' + mk(7) + '<b>Bultos y peso.</b> Datos que comprueba el transportista y que se verifican en el muelle antes de abrir la mercancía.</li><li>' + mk(8) + '<b>Conformidad.</b> El albarán firmado y sellado acredita la entrega, por lo que debe archivarse.</li></ol>';
   h += '<p class="nota">Un albarán puede ir <b>valorado</b>, con precios e importes, o sin valorar. Se emite sin valorar cuando el personal de descarga no debe conocer los precios.</p>';
  } else if (V === 'prov') {
   h += '<div class="doc"><div class="dcab"><div><b>Proveedor, S.L.</b><small>NIF B-00000000</small></div><div class="dnum"><span>' + mk(1) + ' Albarán del proveedor</span><b>A/2026-1184</b><small>Numeración del proveedor</small></div></div><div class="ddest"><div><span>Destinatario</span>' + (EMPRESA.raz || EMPRESA.largo) + '</div><div><span>' + mk(2) + ' Pedido</span>OC-0001</div><div><span>' + mk(3) + ' Lote del proveedor</span>' + (tal ? 'R' : 'F') + '-2026-77</div></div>'
    + tabla([['Código'],['Descripción'],['Pedido','n'],['Servido','n'],['Ud.','c']],
       ['<tr><td class="cod">' + (tal ? mp[0] : 'FOR-12') + '</td><td>' + (tal ? ART[mp[0]].nom : 'Forja de disco en bruto') + '</td><td class="n">' + (tal ? ud(pd.cant * mp[1]) : 10) + '</td><td class="n">' + (tal ? ud(pd.cant * mp[1]) : 10) + ' ' + mk(4) + '</td><td class="c">ud.</td></tr>'])
-   + '<div class="dpie"><div><span>Bultos</span>' + (tal ? '4 haces' : '2 jaulas') + '</div><div class="firma"><span>' + mk(5) + ' Recibido</span>Firma, con reserva si no se ha revisado</div></div></div>';
+   + '<div class="dpie"><div><span>Bultos</span>' + (EMP.variantes ? '2 palés' : tal ? '4 haces' : '2 jaulas') + '</div><div class="firma"><span>' + mk(5) + ' Recibido</span>Firma, con reserva si no se ha revisado</div></div></div>';
   h += '<h3 class="sec">Comprobaciones en la recepción</h3><ol class="dnotas"><li>' + mk(1) + '<b>Documento externo.</b> La numeración es la del proveedor. El almacén registra la entrada con su propia numeración.</li><li>' + mk(2) + '<b>Comprobación.</b> El albarán se compara con la <b>orden de compra</b>: referencia, cantidad y plazo. Las diferencias se anotan en el propio albarán antes de firmarlo.</li><li>' + mk(3) + '<b>Lote del proveedor.</b> Corresponde a la trazabilidad hacia atrás: ante un lote defectuoso, permite identificar la procedencia del material.</li><li>' + mk(4) + '<b>Pedido frente a servido.</b> Las entregas parciales son habituales y deben registrarse como tales, indicando la cantidad pendiente.</li><li>' + mk(5) + '<b>Firmar con reserva.</b> En el muelle solo se comprueba el número de bultos. Se firma haciendo constar que el material queda <i>pendiente de revisión</i>, ya que la conformidad de calidad se determina en el control de recepción.</li></ol>';
   if (N_().calidad) h += av('inf', 'Relación con el control de recepción',
     'La firma en el muelle acredita la recepción de los bultos. La aceptación del lote se decide mediante <b>muestreo</b>, por lo que un lote recibido puede rechazarse en la misma semana.');
@@ -4433,11 +4481,11 @@ modelos: () => {
    + tabla([['Fase','c'],['Operación'],['Centro','c'],['Preparación','c'],
             ['T. unitario','n'],['Control','c']],
       ops.map((a, i) => '<tr><td class="c cod">' + ((i + 1) * 10) + '</td><td>'
-        + (ART[a].tipo === 'fab' && a === fin && !tal ? 'Montaje de ' : 'Obtener ') + a
-        + ' <small class="peq">' + ART[a].nom + '</small></td><td class="c cod">' + (ART[a].maq || '—') + '</td><td class="c">' + (N_().prep ? N_().prep + ' sem.' : '—') + '</td><td class="n">' + (ART[a].h ? hUd(ART[a].h) + ' h/ud.' : '—') + '</td><td class="c">' + (i === ops.length - 1 ? 'Final' : 'Autocontrol') + '</td></tr>'))
+        + (ART[a].tipo === 'fab' && a === fin && (!tal || (MAQ[ART[a].maq] || {}).forma === 'montaje') ? 'Montaje de ' : 'Obtener ') + a
+        + ' <small class="peq">' + ART[a].nom + '</small></td><td class="c cod">' + (ART[a].maq || '—') + '</td><td class="c">' + (N_().prep && plazoDe(a, 1) > 1 ? N_().prep + ' sem.' : '—') + '</td><td class="n">' + (ART[a].h ? hUd(ART[a].h) + ' h/ud.' : '—') + '</td><td class="c">' + (i === ops.length - 1 ? 'Final' : 'Autocontrol') + '</td></tr>'))
    + '<div class="dpie"><div><span>' + mk(2) + ' Fases</span>Numeradas 10, 20, 30</div><div><span>' + mk(3) + ' Tiempos</span>Preparación y unitario</div><div><span>Utillaje</span>Según fase</div></div></div>';
   h += '<h3 class="sec">Descripción de los campos</h3><ol class="dnotas"><li>' + mk(1) + '<b>Relación con la lista de materiales.</b> La lista indica <b>los componentes</b> y la ruta, <b>las operaciones y su secuencia</b>. La ruta es imprescindible para programar, ya que determina la máquina y el tiempo de ocupación.</li><li>' + mk(2) + '<b>Numeración de las fases.</b> Se numeran de diez en diez para poder intercalar una operación nueva (por ejemplo, la 15 entre la 10 y la 20) sin modificar las demás.</li><li>' + mk(3) + '<b>Preparación y tiempo unitario.</b> La <b>preparación</b> se realiza una vez por lote y el <b>tiempo unitario</b> se aplica a cada pieza. Los lotes grandes reducen la preparación por unidad y las órdenes consecutivas de la misma pieza la evitan.'
-   + (N_().prep ? ' En esta empresa la preparación supone <b>' + N_().prep + ' semana</b> por cambio de pieza, que se evita con órdenes consecutivas de la misma referencia.'
+   + (N_().prep ? ' En esta empresa la preparación supone <b>' + N_().prep + ' semana</b> por ' + (EMP.variantes ? 'cambio de molde o de color, que se evita con órdenes consecutivas de la misma talla en moldeo y del mismo color en pintura.' : 'cambio de pieza, que se evita con órdenes consecutivas de la misma referencia.')
      : ' En esta empresa la preparación <b>no se considera</b>, ya que cada centro procesa una sola referencia. En ARBEA sí se tiene en cuenta y constituye el contenido principal.') + '</li><li><b>Unidades de tiempo.</b> En una hoja de ruta real estos tiempos se expresan en <b>minutos</b>. El simulador trabaja por semanas, por lo que la preparación se mide en semanas y el tiempo unitario, en horas.</li></ol>';
  }
  return h;
@@ -4593,7 +4641,7 @@ function casosPista() {
   pon('orden', 'Secuencia de lanzamiento', 'En ' + co.maq + ' hay varias órdenes en espera. ¿Con qué criterio debe elegirse la primera?', 'fabricacion', 'th:Máquina',
    'Módulo Órdenes de fabricación, órdenes de ' + co.maq + ' con material disponible.',
    '<p>El primer criterio es la fecha de entrega de los pedidos que cubre cada orden.'
-   + (N_().prep ? ' El segundo es el cambio de pieza: las órdenes consecutivas de la misma referencia evitan la preparación.' + (u ? ' La última referencia procesada en ' + co.maq + ' fue ' + u + '.' : '') : '') + '</p>' + (colaMaquina(co.maq) || ''));
+   + (N_().prep ? ' El segundo es el ' + (MAQ[co.maq].cambio || 'cambio de pieza') + ': las órdenes consecutivas ' + (ART[co.art].util ? 'con ' + (MAQ[co.maq].cambio === 'cambio de color' ? 'el mismo color' : 'el mismo molde') : 'de la misma referencia') + ' evitan la preparación.' + (u ? ' La última referencia procesada en ' + co.maq + ' fue ' + u + (ART[u] && ART[u].util ? ' (' + ART[u].util + ')' : '') + '.' : '') : '') + '</p>' + (colaMaquina(co.maq) || ''));
  } else if (li.length) pon('lanzar', 'Orden disponible para lanzar', '¿Qué orden puede iniciarse en la semana en curso?', 'fabricacion', '[data-ac=lof][data-id="' + li[0].id + '"]',
   'Módulo Órdenes de fabricación, orden con todo el material' + (N_().taller ? ' y la máquina disponible' : '') + '.',
   '<b>' + li[0].id + '</b> dispone de todo el material' + (N_().taller ? ' y ' + li[0].maq + ' está disponible' : '') + '. El plazo de fabricación comienza a contar con el lanzamiento.');
@@ -4901,7 +4949,9 @@ function consejo() {
 }
 
 /*@plan*/
-/* ======================  ARBEA, bicicletas electricas de carbono  ========
+/* ==================  ARBEA, catalogo anterior con piezas mecanizadas  =======
+   Solo se conserva para terminar los ejercicios que se empezaron con el. El
+   catalogo vigente esta en arbea.js.
    Mecaniza cuatro piezas propias, compra el resto y monta la bicicleta. Vende
    bicicletas y tambien recambios, de modo que la misma pieza tiene demanda
    dependiente (la de las bicicletas) y demanda independiente (la de los
@@ -5063,11 +5113,175 @@ const ARB_DIB = Object.assign({}, TAL_DIB, {
  'RUE-29':arbD('<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="3"/><path d="M24 21V10M24 27v11M21 24H10M27 24h11M26 22l8-8M22 26l-8 8M26 26l8 8M22 22l-8-8"/>'),
  'KIT-12':arbD('<circle cx="16" cy="30" r="9"/><circle cx="16" cy="30" r="3"/><circle cx="37" cy="33" r="5"/><path d="M16 21l20 7M17 39l19-1"/><path d="M8 11h8l4-3h10M26 14c4-3 9-3 14-1"/>'),
  'TOR-M5':arbD('<path d="M15 8h18l3 6-3 6H15l-3-6zM20 20v20l4 3 4-3V20M20 26h8M20 31h8M20 36h8"/>')});
-EMPRESAS_PREVIAS.talde = EMPRESAS.talde;
+EMPRESAS_PREVIAS.talde = [EMPRESAS.talde];
 EMPRESAS.talde = {id:'talde', emp:Object.assign({}, TAL_EMPRESA, {largo:'Bicicletas eléctricas de carbono'}), marca:TAL_MARCA, dib:ARB_DIB, art:ARB_ART, bom:ARB_BOM,
  maq:ARB_MAQ, prov:ARB_PROV, peds:ARB_PEDIDOS, correos:ARB_CORREOS, niveles:ARB_NIVELES, gente:TAL_GENTE, contacto:ARB_CONTACTO, carteras:ARB_CARTERAS,
  temario:EMPRESAS.talde.temario, gs1:'4310', sector:'Bicicleta eléctrica', tipo:'Mecanizado y montaje por lotes',
  intro:'Fabricación de bicicletas eléctricas con cuadro de fibra de carbono. El taller mecaniza cuatro piezas, compra el resto de los componentes y monta el conjunto; las mismas piezas se venden como recambio. El contenido principal es la <b>secuenciación</b> de las órdenes en las máquinas, coordinada con el <b>montaje</b>.'};
+/* ======================  ARBEA, bicicletas electricas de carbono  ========
+   Fabrica solo el cuadro: corta la fibra, moldea y cura, pinta y monta. El resto
+   de la bicicleta se compra. Hay dos tallas (M y L) y dos colores (verde y negro):
+   la talla fija el molde y el color, la limpieza de la cabina, de modo que la
+   mejor secuencia de un centro puede no serlo para el otro. Los cuadros pintados
+   se venden tambien sueltos, con demanda independiente.
+   util: lo que hay que cambiar en el centro. Dos articulos con el mismo util se
+   encadenan sin preparacion. Precios, plazos y tiempos son datos de ejemplo. */
+const CBN_TALLA = {M:'talla M', L:'talla L'}, CBN_COLOR = {V:'verde', N:'negro'};
+const CBN_ART = {}, CBN_BOM = {};
+for (const [t, c] of [['M', 'V'], ['L', 'V'], ['L', 'N']]) CBN_ART['BIC-' + t + c] = {nom:'Bicicleta eléctrica de carbono, ' + CBN_TALLA[t] + ', ' + (c === 'V' ? 'verde' : 'negra'), tipo:'fab', plazo:1, ini:0, precio:null, maq:'MO-4', util:'linea'};
+for (const [t, c] of [['M', 'V'], ['L', 'V'], ['M', 'N'], ['L', 'N']]) CBN_ART['CUP-' + t + c] = {nom:'Cuadro de carbono pintado, ' + CBN_TALLA[t] + ', ' + CBN_COLOR[c], tipo:'fab', plazo:2, ini:0, precio:null, maq:'PI-3', util:'color ' + CBN_COLOR[c]};
+for (const t of ['M', 'L']) CBN_ART['CUB-' + t] = {nom:'Cuadro de carbono en bruto, ' + CBN_TALLA[t], tipo:'fab', plazo:2, ini:0, precio:null, maq:'MC-2', util:'molde de ' + CBN_TALLA[t]};
+for (const t of ['M', 'L']) CBN_ART['JTC-' + t] = {nom:'Juego de telas de carbono cortadas, ' + CBN_TALLA[t], tipo:'fab', plazo:1, ini:0, precio:null, maq:'CF-1', util:'mesa'};
+Object.assign(CBN_ART, {
+ 'TEL-70':{nom:'Tela de carbono preimpregnada (pliego de 1 m²)', tipo:'com', plazo:2, ini:60, precio:46},
+ 'PIN-V':{nom:'Pintura verde y barniz (juego por cuadro)', tipo:'com', plazo:1, ini:0, precio:28},
+ 'PIN-N':{nom:'Pintura negra y barniz (juego por cuadro)', tipo:'com', plazo:1, ini:0, precio:26},
+ 'GRU-25':{nom:'Grupo eléctrico, motor y batería', tipo:'com', plazo:3, ini:0, precio:520},
+ 'SUS-15':{nom:'Horquilla y amortiguador', tipo:'com', plazo:3, ini:0, precio:310},
+ 'RUE-29':{nom:'Juego de ruedas', tipo:'com', plazo:2, ini:0, precio:380},
+ 'KIT-12':{nom:'Transmisión, frenos, manillar y sillín', tipo:'com', plazo:2, ini:0, precio:290},
+ 'ROD-30':{nom:'Rodamientos, ejes y casquillos (juego)', tipo:'com', plazo:2, ini:0, precio:74},
+ 'TOR-M5':{nom:'Tornillería M5 y M6 de titanio', tipo:'com', plazo:1, ini:900, precio:.9, lote:500}});
+for (const a in CBN_ART) { const v = a.slice(4);
+ if (a.startsWith('BIC-')) CBN_BOM[a] = [['CUP-' + v, 1], ['GRU-25', 1], ['SUS-15', 1], ['RUE-29', 1], ['KIT-12', 1], ['ROD-30', 1], ['TOR-M5', 30]];
+ if (a.startsWith('CUP-')) CBN_BOM[a] = [['CUB-' + v[0], 1], ['PIN-' + v[1], 1]];
+ if (a.startsWith('CUB-')) CBN_BOM[a] = [['JTC-' + v, 1]];
+ if (a.startsWith('JTC-')) CBN_BOM[a] = [['TEL-70', v === 'M' ? 5 : 6]]; }
+/* cuello: el centro con mas carga. En el se produce la averia y se recomienda el
+   preventivo. cambio e igual: como se nombra la preparacion en cada centro */
+const CBN_MAQ = {
+ 'CF-1':{nom:'Mesa de corte de fibra', forma:'corte',
+  proceso:'La tela de carbono llega en rollo, <b>preimpregnada</b> de resina. La mesa la extiende, la sujeta por vacío y la corta con una cuchilla según el patrón de cada pieza. El resultado es el <b>juego de telas cortadas</b> de un cuadro: JTC-M o JTC-L.|El programa de corte coloca los patrones para reducir el desperdicio y numera cada tela, porque el orden y la dirección de las fibras determinan la resistencia del cuadro.|El cambio de talla solo exige cargar otro programa, <b>sin tiempo de preparación</b>. La tela se conserva en congelador y tiene caducidad: conviene consumir primero la más antigua.'},
+ 'MC-2':{nom:'Moldeo y curado en autoclave', forma:'autoclave', cuello:true, cambio:'cambio de molde', igual:'Mismo molde que la orden anterior',
+  proceso:'Las telas se colocan a mano dentro del molde, en el orden y la dirección previstos. El molde se cierra en una bolsa de vacío y se introduce en el <b>autoclave</b>, un horno a presión que cura la resina. Al desmoldar se obtiene el cuadro en bruto: CUB-M o CUB-L.|Es el centro con mayor carga: por él pasan todos los cuadros, los de las bicicletas y los que se venden sueltos.|Cada talla tiene su molde. El <b>cambio de molde</b> supone una semana de preparación, que se evita al lanzar de forma consecutiva órdenes de la misma talla.'},
+ 'PI-3':{nom:'Cabina de pintura y horno', forma:'pintura', cambio:'cambio de color', igual:'Mismo color que la orden anterior',
+  proceso:'El cuadro en bruto se lija, se limpia y se pinta en una cabina con el aire filtrado. Después se aplica el barniz y se seca en el horno contiguo. El resultado es el cuadro pintado, CUP, en verde o en negro.|El <b>cambio de color</b> obliga a limpiar la cabina, las mangueras y las pistolas, con una semana de preparación. Las órdenes consecutivas del mismo color la evitan, aunque sean de distinta talla.|La secuencia que conviene en pintura, por colores, puede no coincidir con la que conviene en moldeo, por tallas.'},
+ 'MO-4':{nom:'Línea de montaje de bicicletas', forma:'montaje',
+  proceso:'En la línea se montan las bicicletas en cuatro puestos: cuadro y motor, transmisión, suspensión y ruedas, y control final. Cada una reúne el cuadro pintado en la fábrica y seis referencias compradas.|La orden solo puede lanzarse con <b>todos los componentes</b> en almacén. La falta de una sola referencia detiene el montaje completo. El paso de una talla a otra no requiere preparación.|La <b>fibra de carbono</b> no admite aprietes excesivos: los tornillos se aprietan con llave dinamométrica, al par indicado en cada unión, y con pasta de montaje en las zonas de amarre.'}};
+const CBN_PROV = {
+ 'TEL-70':[{id:'Composites Urdaibai', f:1.00, k:1.00, p:2, nota:'Homologado, transporte refrigerado'},
+           {id:'Fibras Lautada', f:0.70, k:0.86, p:2, nota:'Precio inferior, calidad irregular'},
+           {id:'Tejidos Anboto', f:1.00, k:1.18, p:1, nota:'Una semana menos y mayor precio'}],
+ 'PIN-V':[{id:'Pinturas Gorbea', f:1.00, k:1.00, p:1, nota:'Proveedor único'}],
+ 'PIN-N':[{id:'Pinturas Gorbea', f:1.00, k:1.00, p:1, nota:'Proveedor único'}],
+ 'GRU-25':ARB_PROV['GRU-25'], 'SUS-15':ARB_PROV['SUS-15'], 'RUE-29':ARB_PROV['RUE-29'], 'KIT-12':ARB_PROV['KIT-12'], 'TOR-M5':ARB_PROV['TOR-M5'],
+ 'ROD-30':[{id:'Rodamientos Txindoki', f:1.00, k:1.00, p:2, nota:'Proveedor único'}]};
+const CBN_PEDIDOS = [
+ {num:'OT-2201', cli:'Bicicletas Zubia', art:'BIC-MV', cant:25, sem:12},
+ {num:'OT-2202', cli:'Ciclos Deba', art:'CUP-LV', cant:30, sem:11},
+ {num:'OT-2203', cli:'Taller Aralar', art:'CUP-MN', cant:35, sem:8},
+ {num:'OT-2204', cli:'Rutas Ibaizabal', art:'BIC-LN', cant:20, sem:17},
+ {num:'OT-2205', cli:'Bicicletas Zubia', art:'BIC-LV', cant:15, sem:16}];
+const CBN_PEDIDOS_INI = [
+ {num:'OT-2201', cli:'Bicicletas Zubia', art:'BIC-MV', cant:15, sem:9},
+ {num:'OT-2202', cli:'Ciclos Deba', art:'CUP-LV', cant:15, sem:6},
+ {num:'OT-2203', cli:'Taller Aralar', art:'CUP-MV', cant:20, sem:11},
+ {num:'OT-2204', cli:'Rutas Ibaizabal', art:'BIC-LV', cant:25, sem:13}];
+/* Carteras elegidas entre varios miles de combinaciones: con el robot de las
+   pruebas dan una calificacion y un retraso parecidos en cada nivel. */
+const CBN_CARTERAS = {
+ inicial:{A:{},
+  B:{peds:[[10,9],[20,8],[25,8],[25,10]],  extra:[30,16]},
+  C:{peds:[[15,10],[20,7],[40,11],[25,11]], extra:[30,16]},
+  D:{peds:[[20,8],[15,6],[35,8],[20,10]],  extra:[25,15]}},
+ avanzado:{A:{ave:6, ade:5},
+  B:{peds:[[20,9],[20,9],[30,14],[15,13],[15,14]], extra:[15,18], ave:6, ade:5},
+  C:{peds:[[20,9],[25,6],[35,8],[20,15],[25,16]],  extra:[25,20], ave:8, ade:5},
+  D:{peds:[[10,9],[30,10],[15,14],[20,13],[10,13]], extra:[15,17], ave:8, ade:5}}};
+const CBN_CONTACTO = Object.assign({}, ARB_CONTACTO, {'Tejidos Anboto':'Garazi Uriarte - Tejidos Anboto', 'Pinturas Gorbea':'Aitor Lekue - Pinturas Gorbea', 'Rodamientos Txindoki':'Elene Garmendia - Rodamientos Txindoki'});
+const CBN_PROVEEDORES = 'Información para la elección de proveedor antes de confirmar las propuestas del MRP:<br><br><b>Tela de carbono</b>: Composites Urdaibai entrega en dos semanas. Tejidos Anboto entrega en una, con un precio un 18 % superior. Fibras Lautada es un 14 % más barato, pero suele servir de menos y su calidad es irregular.<br><b>Grupo eléctrico</b>: Tracción Ayala ahorra una semana con un precio un 12 % superior.<br><b>Suspensión</b>: Amortiguación Zadorra es un 8 % más barato y tarda una semana más.';
+const CBN_EXTRA = (art, cant, sem) => ({tipo:'pedido', de:'Hodei Zubillaga - Taller Aralar', asunto:'Nuevo pedido de cuadros, OT-2207',
+ ped:{num:'OT-2207', cli:'Taller Aralar', art, cant, sem},
+ cuerpo:'Buenos días:<br><br>Necesitamos <b>@CANT@ cuadros ' + art + '</b>, ' + CBN_TALLA[art[4]] + ' y color ' + CBN_COLOR[art[5]] + ', para la <b>semana @SEM@</b>. Si resulta posible fabricarlos junto con otra serie de la misma talla o del mismo color, no hay inconveniente por nuestra parte.<br><br><b>Nota de administración:</b> la orden está dada de alta. Es necesario volver a lanzar el MRP.'});
+const CBN_CORREOS = {
+ tutorial: [
+  {sem:1, tipo:'interno', de:TAL_GENTE.gerencia, asunto:'Primera orden de trabajo',
+   cuerpo:'La empresa fabrica cuadros de fibra de carbono, los pinta y monta bicicletas eléctricas con componentes comprados.<br><br>Hay un pedido pendiente de cuadros en bruto, talla M, que el cliente pintará por su cuenta. Es necesario comprar la tela, cortarla, moldear los cuadros y entregarlos en la fecha acordada. El sistema calcula las fechas de lanzamiento; la confirmación corresponde al responsable de programación.' + firma('Edurne Zabaleta', 'Gerente')},
+  {sem:2, tipo:'interno', de:TAL_GENTE.oficina, asunto:'Tela de carbono TEL-70',
+   cuerpo:'La tela <b>TEL-70</b> llega impregnada de resina y se conserva en congelador hasta su uso. Tiene caducidad, por lo que se consume primero la más antigua. Cada cuadro de talla M necesita <b>cinco pliegos</b>.<br><br>El plazo de entrega es de dos semanas. El corte ocupa una más y el moldeo, dos. La fecha de lanzamiento se obtiene restando esos plazos a la fecha de entrega.'},
+  {sem:4, tipo:'interno', de:TAL_GENTE.taller, asunto:'Disponibilidad del molde',
+   cuerpo:'El molde de talla M está montado y la orden puede iniciarse en cuanto estén cortadas las telas. Debe tenerse en cuenta que cada cambio de talla obliga a cambiar el molde. Si se lanzan de forma consecutiva órdenes de la misma talla, ese tiempo se evita.'},
+  {sem:5, tipo:'interno', de:TAL_GENTE.comercial, asunto:'Consulta de Taller Aralar sobre la OT-2201',
+   cuerpo:'Taller Aralar solicita confirmación de la fecha de entrega.<br><br>La fecha prevista figura en <b>Pedidos de cliente</b>, columna Previsión. Se solicita indicación sobre la respuesta que debe darse.',
+   pregunta:{ped:'OT-2201', texto:'¿Qué respuesta corresponde a Taller Aralar?', ops:ARB_OPS}}],
+ inicial: [
+  {sem:1, tipo:'interno', de:TAL_GENTE.gerencia, asunto:'Cartera de pedidos del trimestre',
+   cuerpo:'La cartera reúne dos pedidos de <b>bicicletas</b> y dos de <b>cuadros pintados</b>, en tallas M y L. Todos los cuadros pasan por el mismo autoclave.<br><br>La bicicleta solo puede montarse cuando están el cuadro y los seis componentes comprados. Además, cada cambio de talla en moldeo supone una semana de preparación, por lo que también importa <b>la secuencia</b>.' + firma('Edurne Zabaleta', 'Gerente')},
+  {sem:1, tipo:'aviso', de:TAL_GENTE.compras, asunto:'Proveedores de la tela, del motor y de la suspensión', cuerpo:CBN_PROVEEDORES},
+  {sem:2, tipo:'aviso', de:TAL_GENTE.taller, asunto:'Agrupación de órdenes de la misma talla',
+   cuerpo:'Se recomienda lanzar de forma consecutiva en el autoclave las órdenes de una misma talla, sean para bicicletas o para venta suelta. El molde se monta una sola vez.<br><br>Si las órdenes se alternan, el cambio de molde se repite, con la consiguiente pérdida de capacidad.'},
+  {sem:4, tipo:'interno', de:TAL_GENTE.oficina, asunto:'Montaje sobre cuadro de carbono',
+   cuerpo:'La fibra de carbono soporta grandes esfuerzos en la dirección de las fibras, pero se daña si se aprieta en exceso. En la línea <b>MO-4</b> cada tornillo se aprieta con llave dinamométrica al par indicado y se usa pasta de montaje en la tija y en el manillar.<br><br>Un cuadro con un golpe o una fisura se aparta: el daño puede ser interior y no verse.'},
+  Object.assign({sem:6}, CBN_EXTRA('CUP-LV', 20, 13)),
+  {sem:9, tipo:'interno', de:TAL_GENTE.comercial, asunto:'Taller Aralar solicita fecha en firme',
+   cuerpo:'Taller Aralar solicita fecha en firme para la OT-2203, con objeto de organizar sus montajes. Debe consultarse la previsión antes de responder.',
+   pregunta:{ped:'OT-2203', texto:'¿Se confirma la fecha en firme?', ops:ARB_OPS}},
+  {sem:12, tipo:'interno', de:TAL_GENTE.gerencia, asunto:'Cierre de trimestre',
+   cuerpo:'El material comprado y no consumido se contabiliza como inmovilizado. En las bicicletas pesa sobre todo el grupo eléctrico, que es el componente más caro: conviene recibirlo cuando el cuadro está a punto de salir de pintura.'}],
+ avanzado: [
+  {sem:1, tipo:'interno', de:TAL_GENTE.gerencia, asunto:'Cartera de pedidos del trimestre',
+   cuerpo:'La cartera incluye tres pedidos de <b>bicicletas</b> y dos de <b>cuadros pintados</b>, en dos tallas y dos colores. Cada centro admite <b>una sola orden a la vez</b>.<br><br>En moldeo, cada cambio de <b>talla</b> supone una semana de preparación. En pintura la supone cada cambio de <b>color</b>. La secuencia de lanzamiento de los dos centros determina qué pedidos se entregan en fecha.' + firma('Edurne Zabaleta', 'Gerente')},
+  {sem:1, tipo:'aviso', de:TAL_GENTE.compras, asunto:'Proveedores de la tela, del motor y de la suspensión',
+   cuerpo:CBN_PROVEEDORES + '<br><br>Con la capacidad de la fábrica comprometida, el coste de un retraso es superior al sobreprecio del material.'},
+  {sem:2, tipo:'aviso', de:TAL_GENTE.taller, asunto:'Mantenimiento pendiente en MC-2',
+   cuerpo:'El autoclave <b>MC-2</b> ha superado el plazo previsto de revisión de la junta y de la bomba de vacío. Por él pasan todos los cuadros, los de las bicicletas y los de venta suelta.<br><br>El mantenimiento preventivo ocupa el centro una semana; una avería, tres. Se recomienda realizarlo cuanto antes.' + firma('Patxi Elorza', 'Jefe de taller'),
+   pregunta:{texto:'¿Se realiza el preventivo de MC-2 esta semana?', ops:[
+     {id:'si', txt:'Realizar el preventivo esta semana', accion:'preventivo', bien:true},
+     {id:'no', txt:'Aplazarlo por necesidades de producción', bien:false}]}},
+  {sem:3, tipo:'aviso', de:TAL_GENTE.taller, asunto:'Agrupación por talla y por color',
+   cuerpo:'En moldeo conviene lanzar de forma consecutiva las órdenes de la misma <b>talla</b>, porque el molde se monta una sola vez. En pintura conviene agrupar por <b>color</b>, porque cada cambio obliga a limpiar la cabina.<br><br>Las dos secuencias pueden no coincidir. Antes de decidir debe comprobarse qué pedidos se retrasan en cada caso.'},
+  {sem:4, tipo:'interno', de:TAL_GENTE.oficina, asunto:'Control de los cuadros de carbono',
+   cuerpo:'Los cuadros se inspeccionan por muestreo al salir del autoclave y de pintura. Se comprueban las medidas de los alojamientos y se busca cualquier fisura o despegue entre capas, porque el daño puede no verse a simple vista.<br><br>La tela de carbono también se controla en recepción. Un lote rechazado detiene toda la cadena: corte, moldeo, pintura y montaje.'},
+  Object.assign({sem:5}, CBN_EXTRA('CUP-MV', 20, 17)),
+  {sem:10, tipo:'interno', de:TAL_GENTE.gerencia, asunto:'Cierre de trimestre',
+   cuerpo:'El informe recoge el valor del material comprado y no consumido, así como las horas empleadas en preparaciones evitables.'},
+  {sem:13, tipo:'interno', de:TAL_GENTE.comercial, asunto:'Consultas de clientes sobre fechas de entrega',
+   cuerpo:'Taller Aralar y Rutas Ibaizabal solicitan confirmación de fechas. Debe consultarse la previsión e indicar qué respuesta corresponde a la <b>OT-2203</b>.',
+   pregunta:{ped:'OT-2203', texto:'¿Qué respuesta corresponde a la OT-2203?', ops:ARB_OPS}}]};
+const CBN_NIVELES = {
+ tutorial:{nom:'Tutorial', final:'CUB-M', arts:['CUB-M', 'JTC-M', 'TEL-70'], correos:CBN_CORREOS.tutorial,
+  fin:10, guia:true, tutorial:true, lotes:false, val:false, taller:false, prov:false, inc:[],
+  peds:[{num:'OT-2201', cli:'Taller Aralar', art:'CUB-M', cant:40, sem:8}],
+  res:'Demostración guiada: el sistema realiza y explica cada paso.',
+  pts:['Un pedido: 40 cuadros de carbono en bruto para la semana 8',
+       'Corte de la tela y moldeo en autoclave',
+       'Un solo proveedor, sin tiempos de preparación',
+       'Posibilidad de detener la demostración y continuar de forma manual']},
+ inicial:{nom:'Inicial', final:'BIC-MV', arts:Object.keys(CBN_ART).filter(a => !/N$/.test(a)), fin:18, peds:CBN_PEDIDOS_INI, correos:CBN_CORREOS.inicial,
+  val:true, taller:false, prov:true, prep:1, inc:[], guia:true, margen:3,
+  res:'Dos tallas y un color, con cambio de molde.',
+  pts:['Dos pedidos de bicicletas y dos de cuadros sueltos; un quinto se recibe por correo',
+       'Cuadro fabricado en tres fases: corte, moldeo y pintura',
+       'Las órdenes consecutivas de la misma talla evitan una semana de cambio de molde',
+       'Selección de proveedor según precio, plazo y fiabilidad',
+       'Asistente disponible y tres semanas de margen en las entregas']},
+ avanzado:{nom:'Avanzado', final:'BIC-MV', arts:null, fin:22, peds:CBN_PEDIDOS, correos:CBN_CORREOS.avanzado,
+  calidad:true, val:true, taller:true, prov:true, prep:1, margen:3, inc:['averia', 'adelanto'],
+  res:'Dos tallas y dos colores en cuatro centros, con averías y control de recepción.',
+  pts:['Cinco pedidos iniciales, de bicicletas y de cuadros, y un sexto recibido por correo',
+       'Capacidad finita: una orden por centro de trabajo',
+       'Moldeo: agrupar por talla evita el cambio de molde',
+       'Pintura: agrupar por color evita la limpieza de la cabina',
+       'Montaje detenido si falta un solo componente',
+       'Avería mayor del autoclave con parada del centro',
+       'Mantenimiento preventivo e indicadores: MTBF, MTTR y OEE',
+       'Control de recepción por muestreo',
+       'Adelanto de la fecha de entrega por parte de un cliente',
+       'Sin asistente, con ayuda a petición que no afecta a la calificación']}};
+const CBN_DIB = Object.assign({}, ARB_DIB, {
+ 'TEL-70':arbD('<circle cx="13" cy="24" r="9"/><circle cx="13" cy="24" r="3"/><path d="M13 15h28v18H19M25 15v18M33 15v18M20 21h21M22 27h19"/>'),
+ 'ROD-30':arbD('<circle cx="17" cy="19" r="11"/><circle cx="17" cy="19" r="5"/><path d="M17 8v6M17 24v6M6 19h6M22 19h6"/><path d="M26 34h16v7H26zM22 36h4v3h-4zM42 36h3v3h-3z"/>')});
+{ const cu = ARB_DIB['CUA-29'].replace(/^.*?>|<\/svg>$/g, ''), bi = ARB_DIB['BIC-29'].replace(/^.*?>|<\/svg>$/g, ''), marca = (t, x, y) => '<text x="' + x + '" y="' + y + '" font-size="12" font-weight="700" stroke="none" fill="currentColor" text-anchor="middle">' + t + '</text>', tono = (c, x, y) => '<circle cx="' + x + '" cy="' + y + '" r="4" ' + (c === 'N' ? 'fill="currentColor"' : 'fill="#0C8A7B" stroke="#0C8A7B"') + '/>';
+ for (const a in CBN_ART) { const v = a.slice(4);
+  if (a.startsWith('BIC-')) CBN_DIB[a] = arbD(bi + marca(v[0], 6, 13) + tono(v[1], 42, 9));
+  if (a.startsWith('CUP-')) CBN_DIB[a] = arbD(cu + marca(v[0], 8, 13) + tono(v[1], 40, 38));
+  if (a.startsWith('CUB-')) CBN_DIB[a] = arbD(cu + marca(v, 8, 13));
+  if (a.startsWith('JTC-')) CBN_DIB[a] = arbD('<path d="M5 30 22 22l16 5-17 9zM8 24l14-7 13 4M12 18l11-5 9 3"/>' + marca(v, 40, 42));
+  if (a.startsWith('PIN-')) CBN_DIB[a] = arbD('<path d="M10 16v22h20V16M10 16c0-5 20-5 20 0s-20 5-20 0M10 14C10 4 30 4 30 14"/>' + tono(v, 38, 34)); } }
+EMPRESAS_PREVIAS.talde.unshift(EMPRESAS.talde);
+EMPRESAS.talde = Object.assign({}, EMPRESAS.talde, {dib:CBN_DIB, art:CBN_ART, bom:CBN_BOM, maq:CBN_MAQ, prov:CBN_PROV, peds:CBN_PEDIDOS, correos:CBN_CORREOS, niveles:CBN_NIVELES,
+ contacto:CBN_CONTACTO, carteras:CBN_CARTERAS, variantes:true, tipo:'Fabricación de cuadros y montaje por lotes',
+ intro:'Fabricación de cuadros de fibra de carbono y montaje de bicicletas eléctricas. La fábrica corta la fibra, moldea y cura el cuadro, lo pinta y monta la bicicleta con componentes comprados. El contenido principal es la <b>secuenciación</b>: en moldeo conviene agrupar por talla y en pintura, por color.'});
 /* ======================================  vinculo entre ordenes y pedidos  */
 /* A que pedidos sirve cada orden. Se reparte nivel a nivel, de arriba abajo y por
    fecha, primero las existencias y despues lo que viene, igual que la prevision. */
@@ -5105,7 +5319,7 @@ function proyecta(alt) {
   P.forEach(p => { if (!ped[p.num] && st[p.art] >= p.cant) { st[p.art] -= p.cant; ped[p.num] = w; quedan--; } });
   Object.keys(cola).forEach(m => { const c = cola[m]; for (let i = 0; i < c.L.length; i++) { const o = c.L[i]; if (T_ && mq[m].libre > w) break;
     if ((BOM[o.art] || []).some(([h, k]) => (st[h] || 0) < o.n * k)) { if (c.fija && T_) break; continue; }
-    (BOM[o.art] || []).forEach(([h, k]) => { st[h] -= o.n * k; }); const ah = N_().prep && mq[m].ult === o.art ? N_().prep : 0; o.ini = w; o.fin = w + Math.max(1, plazoDe(o.art, o.n) - ah); mq[m].ult = o.art; if (T_) mq[m].libre = o.fin; c.L.splice(i--, 1); } });
+    (BOM[o.art] || []).forEach(([h, k]) => { st[h] -= o.n * k; }); const ah = ahorroDe(mq[m].ult, o.art, o.n); o.ini = w; o.fin = w + Math.max(1, plazoDe(o.art, o.n) - ah); mq[m].ult = o.art; if (T_) mq[m].libre = o.fin; c.L.splice(i--, 1); } });
  }
  let ret = 0, enf = 0; P.forEach(p => { const w = ped[p.num]; if (w && w <= p.sem) enf++; ret += w ? Math.max(0, w - p.sem) : tope - p.sem; });
  S.peds.forEach(p => { if (p.servido) { if (p.alb.retraso) ret += p.alb.retraso; else enf++; } });
@@ -5352,8 +5566,8 @@ function informeMotivos() {
    programador correcto; la referencia se busca probando todas las secuencias y
    proveedores con la misma proyeccion que ve el alumno. */
 const CASOS = [
- {id:'t-sec', emp:'talde', nivel:'avanzado', sem:8, dur:4, tit:'Secuenciación en el torno', res:'Varias órdenes de brida y de eje esperan en TC-1.',
-  enun:'El torno TC-1 tiene varias órdenes en cola. Cada cambio de pieza supone una semana de preparación.', obj:'Determinar la secuencia de lanzamiento que reduce al mínimo las semanas de retraso.', ir:'fabricacion'},
+ {id:'t-sec', emp:'talde', nivel:'avanzado', car:'D', sem:8, dur:4, tit:'Secuenciación por talla y por color', res:'Varias órdenes de cuadros esperan en moldeo y en pintura.',
+  enun:'Los centros MC-2, de moldeo, y PI-3, de pintura, tienen varias órdenes en cola. En moldeo cada cambio de talla supone una semana de preparación. En pintura la supone cada cambio de color.', obj:'Determinar la secuencia de lanzamiento que reduce al mínimo las semanas de retraso.', ir:'fabricacion'},
  {id:'t-ped', emp:'talde', nivel:'avanzado', car:'C', sem:5, dur:5, sinMrp:true, tit:'Pedido adicional', res:'Se recibe un pedido con el plan ya confirmado.',
   enun:'Se ha recibido un pedido adicional cuando el resto de la cartera ya estaba planificada.', obj:'Incorporar el pedido a la planificación sin retrasar los demás y elegir el proveedor más adecuado.', ir:'mrp'},
  {id:'a-ped', emp:'atp', nivel:'avanzado', car:'B', sem:4, dur:5, sinMrp:true, tit:'Pedido adicional', res:'Se recibe un pedido con el plan ya confirmado.',
@@ -5418,23 +5632,24 @@ const tiraCaso = () => '<div class="tcaso"><span><b>Caso práctico: ' + casoDe()
    elige una respuesta y se proyectan todas con el mismo calculo que usa el plan.
    Fuera del ejercicio largo: no hay calificacion ni codigo de entrega. */
 /* importes de ejemplo, revisables: no salen del catalogo */
-const COSTE_INC = {reparacion:1900, exterior:62, aereo:3900, seleccion:45, hExtra:28, hEtt:24, margen:2600, descuento:450};
+const COSTE_INC = {reparacion:1900, exterior:62, moldeo:210, aereo:3900, seleccion:45, hExtra:28, hEtt:24, margen:2600, descuento:450};
 const eur0 = n => ud(Math.round(n)) + ' €';
 const colaInc = m => S.of.filter(o => o.maq === m && o.estado === 'Planificada').sort((a, b) => a.prevista - b.prevista);
 const fijaCola = (m, L) => { S.secu = Object.assign({}, S.secu, {[m]:L.map(o => o.id)}); };
-const enTorno = () => S.of.find(o => o.maq === 'TC-1' && o.estado === 'En curso');
+/* en ARBEA la situación se produce en el centro con más carga, el moldeo */
+const enTorno = () => S.of.find(o => o.maq === MAQ1() && o.estado === 'En curso');
 /* lo que hay que pedir a TurboForge para recibir la cantidad de la orden, en lotes del articulo */
 function pidoTurbo(o) { const v = PROV[o.art].find(x => x.f < 1), l = ART[o.art].lote; let n = l; while (Math.round(n * v.f) < o.cant) n += l; return {v, pide:n, llegan:Math.round(n * v.f), precio:ART[o.art].precio * v.k}; }
 CASOS.push(
- {id:'i-ave', inc:true, emp:'talde', nivel:'avanzado', car:'A', sem:11, tit:'Avería con una orden en curso', res:'El torno TC-1 se detiene a mitad de una orden.',
-  suceso() { const o = enTorno(); o.llega += 3; S.maq['TC-1'].averiada = S.sem + 3; S.maq['TC-1'].libre = o.llega; apunta('TC-1', {t:'ave', sem:S.sem, dur:3, causa:'Avería mayor, parada de taller'}); },
-  enun() { const o = enTorno(); return 'El centro <b>TC-1</b> se ha detenido por una avería. Con el repuesto ordinario, la reparación requiere <b>3 semanas</b>. La orden <b>' + o.id + '</b> (' + ud(o.cant) + ' ud. de ' + o.art + ') ha quedado a medias, y otras ' + colaInc('TC-1').length + ' órdenes esperan en el mismo centro.'; },
-  datos() { const o = enTorno(), v = vincula(); return [[o.id, o.art, ud(o.cant), 'En curso, detenida', [...(v[o.id] || [])].join(', ')]].concat(colaInc('TC-1').map(q => [q.id, q.art, ud(q.cant), 'En cola', [...(v[q.id] || [])].join(', ')])); },
+ {id:'i-ave', inc:true, emp:'talde', nivel:'avanzado', car:'C', sem:6, tit:'Avería con una orden en curso', res:'El autoclave se detiene a mitad de una orden.',
+  suceso() { const o = enTorno(); o.llega += 3; S.maq[MAQ1()].averiada = S.sem + 3; S.maq[MAQ1()].libre = o.llega; apunta(MAQ1(), {t:'ave', sem:S.sem, dur:3, causa:'Avería mayor, parada de taller'}); },
+  enun() { const o = enTorno(); return 'El centro <b>' + MAQ1() + '</b> se ha detenido por una avería. Con el repuesto ordinario, la reparación requiere <b>3 semanas</b>. La orden <b>' + o.id + '</b> (' + ud(o.cant) + ' ud. de ' + o.art + ') ha quedado a medias, y otras ' + colaInc(MAQ1()).length + ' órdenes esperan en el mismo centro.'; },
+  datos() { const o = enTorno(), v = vincula(); return [[o.id, o.art, ud(o.cant), 'En curso, detenida', [...(v[o.id] || [])].join(', ')]].concat(colaInc(MAQ1()).map(q => [q.id, q.art, ud(q.cant), 'En cola', [...(v[q.id] || [])].join(', ')])); },
   ops:[
    {id:'esp', t:'Esperar la reparación ordinaria', d:() => 'La orden se termina al reparar la máquina. La cola se mantiene en el orden previsto.', coste:() => 0, haz() {}},
-   {id:'agr', t:'Esperar y agrupar la cola por piezas', d:() => 'La reparación es la misma, pero a continuación se lanzan primero las órdenes de la pieza que ya está preparada, sin cambio de utillaje.', coste:() => 0, haz() { const a = enTorno().art; fijaCola('TC-1', colaInc('TC-1').sort((x, y) => (x.art !== a) - (y.art !== a) || x.prevista - y.prevista)); }},
-   {id:'urg', t:'Pagar una reparación urgente', d:() => 'Repuesto por mensajería y trabajo en fin de semana. La parada se reduce a 1 semana.', coste:() => COSTE_INC.reparacion, haz() { const o = enTorno(); o.llega -= 2; S.maq['TC-1'].averiada = S.sem + 1; S.maq['TC-1'].libre = o.llega; }},
-   {id:'ext', t:'Encargar la orden a un taller exterior', d:() => { const o = enTorno(); return 'Las ' + ud(o.cant) + ' piezas se terminan fuera en 2 semanas, a ' + COSTE_INC.exterior + ' € por unidad. El torno sigue parado 3 semanas para el resto de la cola.'; }, coste:() => enTorno().cant * COSTE_INC.exterior, haz() { const o = enTorno(); o.llega = S.sem + 2; S.maq['TC-1'].libre = S.maq['TC-1'].averiada; }}],
+   {id:'agr', t:'Esperar y agrupar la cola por tallas', d:() => 'La reparación es la misma, pero a continuación se lanzan primero las órdenes de la talla cuyo molde ya está montado.', coste:() => 0, haz() { const a = enTorno().art; fijaCola(MAQ1(), colaInc(MAQ1()).sort((x, y) => (utilDe(x.art) !== utilDe(a)) - (utilDe(y.art) !== utilDe(a)) || x.prevista - y.prevista)); }},
+   {id:'urg', t:'Pagar una reparación urgente', d:() => 'Repuesto por mensajería y trabajo en fin de semana. La parada se reduce a 1 semana.', coste:() => COSTE_INC.reparacion, haz() { const o = enTorno(); o.llega -= 2; S.maq[MAQ1()].averiada = S.sem + 1; S.maq[MAQ1()].libre = o.llega; }},
+   {id:'ext', t:'Curar los cuadros en un taller exterior', d:() => { const o = enTorno(); return 'Los moldes cargados se trasladan y los ' + ud(o.cant) + ' cuadros se curan fuera en 2 semanas, a ' + COSTE_INC.exterior + ' € por unidad. El autoclave sigue parado 3 semanas para el resto de la cola.'; }, coste:() => enTorno().cant * COSTE_INC.exterior, haz() { const o = enTorno(); o.llega = S.sem + 2; S.maq[MAQ1()].libre = S.maq[MAQ1()].averiada; }}],
   fuera:['La calidad y la homologación del taller exterior, que deberían comprobarse antes de enviar las piezas.', 'La posibilidad de que la reparación urgente no resuelva la avería a la primera.', 'La importancia de cada cliente: el cálculo cuenta igual todas las semanas de retraso.']},
  {id:'i-prv', inc:true, emp:'atp', nivel:'avanzado', car:'D', sem:8, tit:'Retraso comunicado por un proveedor', res:'Una entrega de forja se retrasa tres semanas.',
   oc:() => S.oc.find(o => o.id === 'OC-0001'),
@@ -5454,30 +5669,31 @@ const primeroInc = (m, id) => { const L = colaInc(m); fijaCola(m, L.filter(o => 
 /* un centro sin nadie que lo atienda: se alarga lo que tiene en curso y se retrasa lo siguiente */
 const sinPersonal = (m, n) => { const o = S.of.find(x => x.maq === m && x.estado === 'En curso' && x.llega > S.sem); if (o) o.llega += n; S.maq[m].libre = Math.max(S.maq[m].libre, S.sem) + n; };
 CASOS.push(
- {id:'i-ade', inc:true, emp:'talde', nivel:'avanzado', car:'A', sem:11, tit:'Un cliente adelanta su pedido', res:'La fecha de entrega se adelanta dos semanas.',
-  ped:() => S.peds.find(p => p.num === 'OT-2203'), of() { const v = vincula(), n = this.ped().num; return S.of.find(o => o.maq === 'TC-1' && v[o.id] && v[o.id].has(n)); }, mat() { const o = this.of(), m = BOM[o.art][0][0]; return S.oc.find(q => q.art === m && q.cant === o.cant && q.estado === 'Confirmada'); },
-  suceso() { this.ped().sem -= 2; },
-  enun() { const p = this.ped(); return '<b>' + p.cli + '</b> solicita recibir el pedido <b>' + p.num + '</b> (' + ud(p.cant) + ' ud. de ' + p.art + ') en la <b>semana ' + p.sem + '</b>, dos antes de lo acordado. La orden ' + this.of().id + ' espera en el centro <b>TC-1</b>, donde cada cambio de pieza supone una semana de preparación. El retraso se mide respecto a la nueva fecha.'; },
-  datos() { const v = vincula(), q = this.mat(); return [[q.id, q.art, ud(q.cant), 'Llega en la sem. ' + q.llega, pedsDe(v, q.id)]].concat(colaInc('TC-1').map(filaOF(v))); },
+ {id:'i-ade', inc:true, emp:'talde', nivel:'avanzado', car:'D', sem:11, tit:'Un cliente adelanta su pedido', res:'La fecha de entrega se adelanta dos semanas.',
+  ped() { return S.peds.find(p => p.num === this.num); }, of() { const v = vincula(), n = this.ped().num; return S.of.find(o => o.maq === MAQ1() && o.estado === 'Planificada' && v[o.id] && v[o.id].has(n)); },
+  num:'OT-2205', suceso() { this.ped().sem -= 2; },
+  enun() { const p = this.ped(); return '<b>' + p.cli + '</b> solicita recibir el pedido <b>' + p.num + '</b> (' + ud(p.cant) + ' ud. de ' + p.art + ') en la <b>semana ' + p.sem + '</b>, dos antes de lo acordado. La orden ' + this.of().id + ' espera en el centro <b>' + MAQ1() + '</b>, donde cada cambio de molde supone una semana de preparación. Después los cuadros pasan por pintura. El retraso se mide respecto a la nueva fecha.'; },
+  datos() { const v = vincula(); return colaInc(MAQ1()).concat(colaInc('PI-3')).map(o => { const f = filaOF(v)(o); f[3] += ' en ' + o.maq; return f; }); },
   ops:[
-   {id:'man', t:'Mantener la secuencia prevista', d:() => 'Se comunica al cliente que no es posible garantizar la nueva fecha. La cola de TC-1 no cambia.', coste:() => 0, haz() {}},
-   {id:'pri', t:'Dar prioridad a la orden del pedido', d:c => 'La orden ' + c.of().id + ' pasa al primer puesto de la cola de TC-1.', coste:() => 0, haz(c) { primeroInc('TC-1', c.of().id); }},
-   {id:'par', t:'Entregar la mitad en la nueva fecha', d:c => { const n = Math.round(c.ped().cant / 2); return 'La orden se divide. ' + ud(n) + ' ud. pasan al primer puesto y las otras ' + ud(c.ped().cant - n) + ' se fabrican al final de la cola, para la fecha inicial. Cada parte cuenta como una entrega.'; }, coste:() => 0,
-    haz(c) { const p = c.ped(), o = c.of(), n = Math.round(p.cant / 2); S.peds.push(Object.assign({}, p, {num:p.num + '-2', cant:p.cant - n, sem:p.sem + 2})); S.of.push(Object.assign({}, o, {id:o.id + '-2', cant:o.cant - n})); p.cant = n; o.cant = n; const L = colaInc('TC-1'), dos = o.id + '-2'; fijaCola('TC-1', [o].concat(L.filter(x => x !== o && x.id !== dos), L.filter(x => x.id === dos))); }},
-   {id:'ext', t:'Encargar la orden a un taller exterior', d:c => 'El material de la orden ' + c.mat().id + ' se entrega directamente en el taller en la semana ' + c.mat().llega + '. Las ' + ud(c.of().cant) + ' piezas se mecanizan allí en 2 semanas, a ' + COSTE_INC.exterior + ' € por unidad. TC-1 queda para el resto de la cola.', coste:c => c.of().cant * COSTE_INC.exterior, haz(c) { const o = c.of(), q = c.mat(); q.estado = 'En taller exterior'; Object.assign(o, {estado:'En curso', lanza:q.llega, llega:q.llega + 2, maq:'taller exterior'}); }}],
+   {id:'man', t:'Mantener la secuencia prevista', d:() => 'Se comunica al cliente que no es posible garantizar la nueva fecha. La cola de ' + MAQ1() + ' no cambia.', coste:() => 0, haz() {}},
+   {id:'pri', t:'Dar prioridad a la orden del pedido', d:c => 'La orden ' + c.of().id + ' pasa al primer puesto de la cola de ' + MAQ1() + '.', coste:() => 0, haz(c) { primeroInc(MAQ1(), c.of().id); }},
+   {id:'dos', t:'Dar prioridad en moldeo y en pintura', d:c => 'La orden ' + c.of().id + ' pasa al primer puesto en ' + MAQ1() + ' y la de pintura del mismo pedido, al primer puesto en PI-3, aunque obligue a cambiar de molde y de color.', coste:() => 0, haz(c) { const v = vincula(), o = c.of(), q = colaInc('PI-3').find(x => v[x.id] && v[x.id].has(c.ped().num)); primeroInc(MAQ1(), o.id); if (q) primeroInc('PI-3', q.id); }},
+   {id:'ext', t:'Encargar el moldeo a un taller exterior', d:c => 'Otro taller moldea los ' + ud(c.of().cant) + ' cuadros con su propia tela en 3 semanas, a ' + COSTE_INC.moldeo + ' € por unidad. ' + MAQ1() + ' queda para el resto de la cola. La pintura se mantiene en la fábrica.', coste:c => c.of().cant * COSTE_INC.moldeo, haz(c) { Object.assign(c.of(), {estado:'En curso', lanza:S.sem, llega:S.sem + 3, maq:'taller exterior'}); }}],
   fuera:['El compromiso con los clientes cuyas órdenes se retrasan al cambiar la secuencia.', 'La posibilidad de negociar un recargo con el cliente que adelanta la fecha.', 'La calidad del taller exterior.']},
- {id:'i-urg', inc:true, emp:'talde', nivel:'avanzado', car:'D', sem:10, tit:'Pedido urgente de un cliente', res:'Se solicita un pedido con el torno ya comprometido.',
-  cant:40, fecha:16, art:'BRI-80', num:'OT-2208',
+ {id:'i-urg', inc:true, emp:'talde', nivel:'avanzado', car:'A', sem:13, tit:'Pedido urgente de un cliente', res:'Se solicita un pedido con el autoclave ya comprometido.',
+  cant:20, fecha:16, art:'CUB-L', num:'OT-2208',
   suceso() {},
-  entra(sem) { const mat = BOM[this.art][0][0], q = PROV[mat][0]; S.peds.push({num:this.num, cli:'Ciclos Deba', art:this.art, cant:this.cant, sem, servido:null, alb:null});
-   S.oc.push({id:'OC-' + String(S.oc.length + 1).padStart(4, '0'), art:mat, cant:this.cant * BOM[this.art][0][1], lanza:S.sem, llega:S.sem + q.p, prevista:S.sem + q.p, estado:'Confirmada', urgente:false, precio:ART[mat].precio * q.k, recibida:0, prov:q.id, fiab:q.f});
-   const o = {id:'OF-' + String(S.of.length + 1).padStart(4, '0'), art:this.art, cant:this.cant, maq:ART[this.art].maq, estado:'Planificada', lanza:S.sem + q.p, llega:sem, prevista:sem}; S.of.push(o); return o; },
-  enun() { const mat = BOM[this.art][0][0], q = PROV[mat][0]; return '<b>Ciclos Deba</b> solicita <b>' + this.cant + ' ud. de ' + this.art + '</b> para la <b>semana ' + this.fecha + '</b>. El material (' + mat + ') tarda ' + semN(q.p) + ' en llegar de ' + q.id + '. La pieza se fabrica en <b>TC-1</b>, que ya tiene ' + colaInc('TC-1').length + ' órdenes en cola. El margen previsto del pedido es de ' + eur0(COSTE_INC.margen) + '.'; },
-  datos() { return S.of.filter(o => o.maq === 'TC-1' && o.estado === 'En curso').concat(colaInc('TC-1')).map(filaOF(vincula())); },
+  /* el pedido entra con todas sus órdenes: la compra de la tela, el corte y el moldeo. Devuelve la de moldeo */
+  entra(sem) { S.peds.push({num:this.num, cli:'Ciclos Deba', art:this.art, cant:this.cant, sem, servido:null, alb:null}); const n4 = x => String(x).padStart(4, '0');
+   const mete = (a, cant, fin) => { if (ART[a].tipo === 'com') { const q = PROV[a][0]; S.oc.push({id:'OC-' + n4(S.oc.length + 1), art:a, cant, lanza:S.sem, llega:S.sem + q.p, prevista:S.sem + q.p, estado:'Confirmada', urgente:false, precio:ART[a].precio * q.k, recibida:0, prov:q.id, fiab:q.f}); return null; }
+    const o = {id:'OF-' + n4(S.of.length + 1), art:a, cant, maq:ART[a].maq, estado:'Planificada', lanza:fin - ART[a].plazo, llega:fin, prevista:fin}; S.of.push(o); BOM[a].forEach(h => mete(h[0], cant * h[1], fin - ART[a].plazo)); return o; };
+   return mete(this.art, this.cant, sem); },
+  enun() { const mat = 'TEL-70', q = PROV[mat][0]; return '<b>Ciclos Deba</b> solicita <b>' + this.cant + ' ud. de ' + this.art + '</b> para la <b>semana ' + this.fecha + '</b>. El material (' + mat + ') tarda ' + semN(q.p) + ' en llegar de ' + q.id + '. Después hay que cortar la tela y moldear los cuadros en <b>' + MAQ1() + '</b>, que ya tiene ' + colaInc(MAQ1()).length + ' órdenes en cola. El margen previsto del pedido es de ' + eur0(COSTE_INC.margen) + '.'; },
+  datos() { return S.of.filter(o => o.maq === MAQ1() && o.estado === 'En curso').concat(colaInc(MAQ1())).map(filaOF(vincula())); },
   ops:[
    {id:'rec', t:'Rechazar el pedido', d:() => 'La cartera no cambia. Se pierde el margen del pedido.', coste:() => COSTE_INC.margen, haz() {}},
    {id:'fin', t:'Aceptarlo y programarlo por su fecha', d:c => 'La orden ocupa en la cola el puesto que le corresponde por la fecha de entrega, semana ' + c.fecha + '.', coste:() => 0, haz(c) { c.entra(c.fecha); }},
-   {id:'pri', t:'Aceptarlo con prioridad en TC-1', d:() => 'La orden pasa al primer puesto. TC-1 espera la llegada del material antes de lanzar las demás.', coste:() => 0, haz(c) { primeroInc('TC-1', c.entra(c.fecha).id); }},
+   {id:'pri', t:'Aceptarlo con prioridad en moldeo', d:() => 'La orden pasa al primer puesto. ' + MAQ1() + ' espera la llegada del material antes de lanzar las demás.', coste:() => 0, haz(c) { primeroInc(MAQ1(), c.entra(c.fecha).id); }},
    {id:'neg', t:'Proponer otra fecha con un descuento', d:c => 'El cliente acepta la semana ' + (c.fecha + 4) + ' a cambio de un descuento de ' + eur0(COSTE_INC.descuento) + '.', coste:() => COSTE_INC.descuento, haz(c) { c.entra(c.fecha + 4); }}],
   fuera:['Los pedidos futuros de un cliente que recibe una negativa.', 'La posibilidad de que el cliente no acepte la nueva fecha.', 'Las penalizaciones por retraso que puedan figurar en los contratos.']},
  {id:'i-lot', inc:true, emp:'atp', nivel:'avanzado', car:'C', sem:10, tit:'Lote de compra rechazado', res:'El control de recepción rechaza un lote de forja.',
@@ -5945,7 +6161,7 @@ function listaConsec() {
  const T_ = consecuencias(), mas = T_.filter(x => x.k === 'tarde').slice(3), L = T_.filter(x => !mas.includes(x)); if (!T_.length) return ''; const tres = en3D();
  return '<section class="consec" aria-label="Consecuencias en la nave"><h3 class="sec">Consecuencias en la nave</h3><ul>' + L.map(x => '<li class="' + x.cl + '"><div><b>' + x.t + '</b><p>' + x.d + '</p></div><span>' + (tres ? '<button type="button" class="sec2 mini" data-ac="cove" data-id="' + x.pl + '">Ver en la nave</button>' : '') + '<button type="button" class="sec2 mini" data-ac="ir" data-id="' + x.ir + '">' + x.irt + '</button></span></li>').join('') + (mas.length ? '<li class="mal"><div><b>' + (mas.length === 1 ? 'Otro pedido vencido sin servir' : 'Otros ' + mas.length + ' pedidos vencidos sin servir') + '</b><p>' + mas.map(x => x.ped + ', semana ' + x.sem).join('; ') + '.</p></div></li>' : '') + '</ul></section>';
 }
-/* ==========================  KOSTALDE: gestion del mantenimiento  ==========
+/* ==========================  Petrovasc: gestion del mantenimiento  ==========
    Refineria ficticia. No fabrica con MRP: todo el ejercicio es mantenimiento.
    Estado propio dentro de S (S.gm = true); la barra, el correo y el guardado
    son los del simulador. Criterios y formulas: UD5. */
@@ -6031,8 +6247,9 @@ const KOS_NIV = {
  inicial:{nom:'Inicial', res:'Ocho equipos, 10 semanas.', gm:true, fin:10, pts:['Análisis de criticidad y modelo de mantenimiento de cada equipo', 'Plan preventivo, predictivo y reglamentario', 'Órdenes de trabajo, permisos y repuestos', 'Indicadores: disponibilidad, MTTR y MTBF']},
  avanzado:{nom:'Avanzado', res:'Doce equipos, 14 semanas y parada programada.', gm:true, fin:14, pts:['Incorpora el horno, la caldera, el tanque y el transformador', 'Parada programada con camino crítico y una sola grúa', 'Contratación externa y capacidad limitada por especialidad']},
  practicas:{nom:'Prácticas breves', res:'Ejercicios independientes, sin semanas.', gm:true, fin:1, pts:['Criticidad, análisis de causa, TPM, indicadores y camino crítico', 'Cada ejercicio se corrige al confirmarlo']}};
-const KMARCA = '<svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 38V15a5 5 0 0 1 10 0v23M9 22h10M9 30h10M25 38V24h11v14M4 38h36"/><path d="M30.5 24V14m0-8c3 3 4 4.600 4 6a4 4 0 0 1-8 0c0-1.400 1-3 4-6z"/></svg>';
-EMPRESAS.kos = {id:'kos', emp:{nom:'KOSTALDE', largo:'Refino de petróleo', sub:'Refinería, empresa ficticia'}, marca:KMARCA, dib:{}, art:{}, bom:{}, maq:{}, prov:{}, peds:[], correos:{}, niveles:KOS_NIV, gente:KG, contacto:{}, temario:KTEM, gs1:'0', sector:'Refino de petróleo', tipo:'Gestión del mantenimiento', intro:'Mantenimiento de los equipos de una refinería: bombas, compresor, horno, intercambiadores, tanques e instrumentación. El contenido principal es el <b>plan de mantenimiento</b>: correctivo, preventivo, predictivo, proactivo, reglamentario, autónomo y parada programada.'};
+/* logotipo facilitado por el profesor. r: parte en rojo */
+const KLOGO = {w:347.3, h:300, alto:true, d:'M191 254.5 190.1 255.4 189.6 256.8 189.6 258.1 189.9 259.3 198.1 283.3 201.4 292.3 203 295.8 203.9 297 205.3 298.2 207.2 298.9 209 299.3 214.6 299.3 216.3 298.9 218.2 298.2 220.1 296.5 220.9 295.5 224.1 287.6 228.9 274.1 233.9 259 234.2 257.2 233.8 255.7 233 254.8 231.7 254.1 228.5 253.9 223.4 254 222 254.5 221 255.4 220 257.4 218.9 262.1 214.9 275.8 213 283 212.1 285.8 211.8 286.1 211.6 286.1 210.5 283.2 203.3 256.7 202.8 255.7 201.6 254.5 200.2 254 192.9 253.9 192.2 254zM324 254 320.3 255.2 317.7 256.5 315.4 258.1 312 261.9 310.7 263.9 309.7 265.9 309.2 267.4 308.4 270.4 307.9 273.6 308 279.3 308.6 283.3 309.5 286.1 311.7 290.7 312.9 292.5 315.7 295.4 317.8 296.9 321.3 298.5 324.9 299.6 328.3 299.9 331.7 299.9 336.1 299.4 340.9 297.9 343.3 296.6 344.1 295.7 344.6 294.2 344.6 292.6 343.6 289.3 342.5 287.3 341.8 286.6 341.2 286.2 339.8 286 334.3 287.7 332.7 288 330.8 288.1 328.5 287.7 325.9 286.6 325.2 286.1 323.7 284.5 322.9 283.4 322.2 282 321.5 279.1 321.4 274.6 321.7 271.9 322.1 270.9 323.1 268.9 324 267.7 325 266.6 326.6 265.7 329 265 331.9 264.9 335.2 265.5 339.1 266.7 340.1 266.7 341.2 266.2 342.1 265.2 343.5 261.8 343.8 260.5 343.8 259.1 343.5 258.1 342.5 256.7 341.3 255.9 338.8 254.8 335.9 254 332.1 253.4 327.6 253.4zM302.8 255.4 298.9 254.2 295 253.5 289.1 253.4 286.5 253.7 283.8 254.4 280.2 255.9 278.3 257.1 276 259.5 275 261 274.1 262.8 273.4 266.2 273.4 269.2 273.7 271.4 274.2 272.9 275.1 274.6 277.1 277.1 278.6 278.4 280.2 279.3 283.2 280.7 290.8 283.1 291.8 283.6 293.2 284.8 293.5 285.7 293.5 286.5 293 287.8 291.8 288.8 290.3 289.3 288.6 289.6 286.3 289.5 284 289.1 277.4 287 276.1 287.1 275.2 287.5 274.4 288.3 273.9 289.2 272.9 293.4 272.9 294.7 273.1 295.5 273.6 296.4 274.3 297.1 276.1 297.9 279 298.9 283.7 299.8 285.4 299.9 292.4 299.8 296.2 299 297.9 298.4 300.4 297.2 302.5 295.7 304.5 293.3 305.4 291.8 306.1 289.9 306.7 286.6 306.6 283.2 306.3 281.7 305.6 279.7 304.5 277.8 302.4 275.5 300.5 274.2 297.3 272.6 288.9 270 287.8 269.4 287.1 268.7 286.6 267.7 286.6 266.5 287.2 265.2 288.4 264.3 290 263.9 292 263.8 295.7 264.3 301.2 265.9 302.3 265.9 303.8 265.2 304.4 264.6 305 263.3 306 260.3 306 259 305.8 258 305.2 256.9 304.1 256.1zM237.4 256.1 236.7 256.6 236.1 257.8 235.8 258.9 235.8 260.1 236.7 263.5 237.2 264.5 238 265.2 239.1 265.7 240.1 265.9 244.1 264.8 247.6 264.3 250.4 264.2 253.3 264.7 255 265.4 256.4 266.7 257.1 268.1 257.4 270.4 257.4 270.9 256.9 271.2 248 271.4 245.3 271.6 242.5 272.1 240.2 272.9 238.1 273.8 236 275.3 234.7 276.5 233.7 277.8 232.6 280 232.1 281.5 231.7 284.3 231.8 287.6 232.3 290 233.3 292.5 234.7 294.4 236 295.7 237.5 296.9 239.9 298.2 244.3 299.5 247.8 299.9 254.6 299.9 260.3 299.3 264.3 298.3 266 297.7 268.2 296.4 269.3 295.1 269.9 293.7 270.4 292.2 270.4 268.9 270 266.1 269.4 264 268.2 261.2 267.4 259.9 265.6 257.9 263.4 256.4 260.9 255.2 258.5 254.3 254.9 253.6 248.7 253.4 245.2 253.8 240.4 254.9zM245.5 282.4 246.9 281 248.1 280.5 249.5 280.2 252.6 280.1 257.2 280.3 257.4 280.6 257.4 287.5 257.1 288.6 256.4 289.3 255.5 289.8 252.9 290.4 249.5 290.3 248.5 290 246.9 289.4 245.4 288.1 245.1 287.5 244.6 286.1 244.7 284.1zM164.8 253.7 160.6 254.8 156.4 256.9 154.3 258.5 151.5 261.3 150.5 262.9 148.8 266 147.5 270.1 147 272.9 146.8 277.9 147 280.5 147.5 283.2 148.9 287.5 150.2 290.2 151.3 291.9 153.7 294.5 157 297 161.3 298.9 165.7 299.9 167.4 300 171.3 299.9 175.5 299.3 177.4 298.7 180.7 297.2 182.9 295.7 186.4 292.3 188.8 288.4 190.3 284.4 191.1 280.7 191.3 278.2 191.3 275.1 190.6 270 189.2 265.9 188.1 263.8 186.5 261.2 184.6 259.1 181.8 256.9 177.8 254.9 175.8 254.2 173.4 253.7 171.3 253.4 167.1 253.4zM168.7 264.6 170.6 264.7 172.1 265.2 174.2 266.4 175.1 267.2 176.5 269.9 177 271.3 177.5 273.3 177.8 276 177.6 278.9 177.3 281 176.5 283.2 175.6 284.9 174.9 285.9 173.1 287.6 171 288.5 169.7 288.6 167.7 288.6 166.2 288.2 164.9 287.5 163.4 286.1 162.5 284.9 161.5 282.9 160.8 280.6 160.4 277.8 160.5 274.6 160.8 272.3 161.4 270.4 162.4 268.3 163.8 266.6 165.3 265.5 166.8 264.9zM146.2 254.4 144.9 253.9 141.2 253.4 137 253.5 131.1 254.3 126.8 255.5 124 256.7 122.5 257.7 121 259.6 120.3 261.8 120.2 296.4 120.6 297.5 121.8 298.6 123.1 299.1 131.1 299.1 132.3 298.5 133.2 297.5 133.7 296.2 133.7 269.7 133.9 267.1 134.1 266.5 134.6 266 136.4 265.2 138.7 264.9 145.1 265 146.2 264.6 147.3 263.6 147.9 262.4 148.1 261.3 148.1 257.1 147.3 255.3zM53.9 257 50.9 259.6 49.2 261.8 48.1 263.5 46.5 267.1 45.4 271.5 45.1 274.9 45.1 278.3 45.7 282.8 46.3 285.5 47.1 287.3 49.3 291.2 50.7 293 52.3 294.7 55.1 296.7 58.4 298.3 63 299.6 66.7 299.9 70.9 299.9 74.7 299.6 77.3 299.1 80.5 298.2 82.9 297.1 83.6 296.4 84.1 295.7 84.3 294.8 84.3 293.2 83.9 291.2 83.2 289.1 82.6 288.2 81.8 287.6 80.6 287.1 79.5 287.1 75 288.4 70.6 289 67.7 288.9 65.2 288.5 62.6 287.5 61.1 286.4 60.1 285.4 59.2 283.9 58.4 281.5 58.5 281.2 59 281 61.3 280.9 81.7 281 83.6 280.7 85 280 86.1 278.9 86.7 277 86.9 275.3 86.7 271.1 86.1 268.2 85.6 266.3 84.1 263 82.6 260.7 80.5 258.4 77.8 256.4 74.1 254.7 70.5 253.7 68.1 253.4 64.4 253.4 61.6 253.8 57.2 255.2zM58.1 271 58.7 268.7 59.1 267.7 59.9 266.5 62 264.7 63.3 264.1 65.2 263.7 67.3 263.7 68.5 263.9 70 264.5 71.4 265.4 72.9 267.1 73.6 268.6 73.9 270.4 73.9 271.3 73.4 271.6 58.6 271.6 58.2 271.4zM95 240.4 94 240.9 93.4 241.5 92.6 243.4 92.5 253.7 92.2 253.9 88.4 254 87.1 254.5 86.3 255.3 85.8 256.2 85.5 258.2 85.5 261.7 85.7 262.6 86.3 263.6 86.9 264.3 88.1 264.8 92 265 92.4 265.1 92.6 265.4 92.7 285.6 93 288.3 93.5 290.3 95 293.5 96.6 295.7 98.3 297.2 100.8 298.5 103.8 299.5 106.8 299.9 111.4 299.9 114.3 299.4 115.9 298.5 116.5 297.9 117.2 296.7 117.4 294.7 117.3 292.6 116.9 290.9 116.1 289.5 114.9 288.6 114 288.3 110.4 288.3 108.6 288 107.7 287.4 107 286.7 106.3 285.6 106 284.4 105.8 282.2 105.8 265.3 106.3 265 114 265 115.8 264.3 116.6 263.5 117.2 261.8 117.3 258.7 117.1 256.9 116.3 255.2 115.6 254.6 114 254 106.5 254 105.8 253.7 105.8 243.1 105.3 241.7 104.5 240.9 103.9 240.5 102.6 240.2 96.3 240.2zM36.1 241.6 34.5 240.8 31.8 239.9 27.7 238.9 21.5 238.5 15.6 238.6 9.5 239.1 5.2 240 2.5 241.2 1.5 242 0.9 242.8 0.4 244.1 0.1 245.6 0.1 296.1 0.6 297.6 1.8 298.6 3.3 299.1 11.2 299.1 12.6 298.4 13.5 297.4 13.9 296.4 13.9 295 13.9 280.2 13.9 278.5 14.3 278.1 23 278.1 26.2 277.8 32.1 276.5 36.7 274.4 38.3 273.3 40.7 271.1 42.6 268.4 44.3 264.5 45.3 259.8 45.3 256.4 44.7 252.7 43.5 249.1 43 248.1 41.4 245.9 39.4 243.8zM14.6 250.3 15.6 250 18.6 249.9 23.4 250 26.2 250.7 27.4 251.2 28.8 252.2 29.7 253.1 30.3 254.2 30.8 255.8 31 256.9 31 259.5 30.8 260.7 30.1 262.3 29.3 263.5 27.5 265.2 25.2 266 22.2 266.5 14.2 266.4 13.9 266 13.9 253.5 13.9 251.4 14.1 250.8zM338.6 36 336.7 33.3 333.5 29.6 331 26.9 328.1 24.3 322.3 20 317.8 17.3 314.4 15.4 308.2 12.6 300.1 9.5 289.1 6.4 277.7 4.1 270.2 3 258.6 1.6 244.4 0.7 225.3 0 204.9 0.1 194.9 0.4 186.9 0.9 176 2.2 169.5 3.6 165.8 5.2 163.3 6.6 160.7 8.5 157.6 11.4 155.9 13.4 151.7 20 142.6 35.7 136.6 47 133.8 51.9 131.9 55.7 128.8 61.2 127.4 64.1 124.2 69.9 112.4 93.7 104.2 111.4 96.5 129.4 87.3 152.5 78.5 175.4 77.7 178.2 74.6 186.1 72.6 191.9 72 193.2 68.9 201.6 67.8 205.8 67.5 207.7 67.5 210 68 212.7 69 214.9 70.9 217.1 73.6 219 76.1 219.8 79.5 220.2 193.7 219.9 195.5 219.6 197.9 218.6 199.6 217.1 200.7 215.1 201.1 213.4 201 210.8 200 207 197.2 200.6 192 187.7 188.6 177.7 186.1 168.1 184.4 159.3 183.4 152.7 182.8 146.8 182.1 136 182.1 121.3 182.7 111.2 183.4 105.6 185.5 94 188.3 82.8 189.8 78.5 193.2 69.8 195.7 64.9 199.1 58.7 203.8 52.2 208.3 47.3 212 44.5 215.6 43.1 217.4 42.9 219.6 43.3 220.6 44.1 220.9 44.6 220.9 46 215.6 55.3 215.1 56.6 215.1 58.1 215.6 59.3 216.4 60.1 217.6 60.6 221 60.7 222.5 60.5 223.7 60.1 226 59.1 228.1 57.3 230.2 54.7 234.9 47.3 237.1 45 238.3 44.1 240.5 43.3 242.6 42.9 245.3 43.1 246.1 43.4 246.9 44.1 247.3 44.8 247.3 45.7 247 46.6 245.7 49.2 244.2 51.5 242.1 55.2 241.6 57 241.7 58.3 242.2 59.4 242.8 60 243.6 60.4 245.3 60.7 248 60.6 250.8 60 252.7 59.1 254.2 57.9 257.1 54.6 261 48.5 262.5 46.6 264 45.1 265.3 44.1 266.5 43.6 268 43.1 273.1 42.9 274.3 43.1 274.9 43.4 275.8 44.4 276 45.5 275.6 47.4 270.7 56.9 269.8 59.1 266.1 66.5 265.4 68.4 260.2 79.9 259.5 82 258.5 84 254.7 93.9 254.2 95.7 251.9 102.3 248 115.6 246.1 124 244.2 133.5 243.1 140.7 242.9 144.6 243 149 243.4 151.1 244.2 153.2 245.6 155.3 246.7 156.4 248.8 157.6 251.7 158.4 255.7 158.4 258.7 157.9 264.5 156.4 272.5 153.7 281.7 150 290.9 145.5 298.7 140.9 305.9 136.1 309.5 133.4 318.3 125.9 325.4 118.6 328.3 115.1 332.4 109.7 337 102.4 341.3 94.1 342.5 91.2 344.3 86.1 345.8 80.8 346.5 77.2 347.1 72.7 347.3 68.9 347.3 61.8 346.8 57 346 52.8 344.4 47.7 342.6 43.1 341.1 39.9z', r:'M143.2 3.6 140.8 2.4 138.4 1.6 136 1.1 133.3 0.9 89.3 0.9 86.9 1.1 84.9 1.4 82.9 1.9 80.7 2.8 78.3 4.1 76 5.9 74.1 7.7 70.8 12.1 68.7 16 67 20 65.5 24 58.4 45.6 55.9 52.3 54.2 57.4 51.3 65.4 45.6 82.7 37.5 106 36.2 110 35.6 111.4 31.6 123.7 29.2 130.3 27.1 137.2 24.9 143.2 15.4 171.4 5.3 202.5 4.6 205.2 4.3 207.8 4.3 210.8 4.6 212.8 5.3 214.7 6.4 216.6 7.7 218.1 9.4 219.3 10.9 220 12.4 220.5 14.3 220.8 17.5 220.9 34.2 220.8 36.7 220.6 39.7 220 41.3 219.5 43.4 218.6 46.3 216.7 49.5 213.9 51.9 210.9 53.3 208.9 55.5 204.8 58.3 198.4 69.2 168.5 75.1 152.9 76.1 150.7 79.9 141 81.9 136.5 88.3 120.5 97.9 98.9 102.7 88.6 107.5 79.1 114.7 65.3 123.5 49.5 124.5 47.3 134.3 30.1 140.9 18.9 145.1 11.3 145.8 8.9 145.8 6.9 145.1 5.3 144.1 4.3z'};
+EMPRESAS.kos = {id:'kos', pronto:'Empresa destinada solo a trabajar el mantenimiento. Está en desarrollo y se incorporará más adelante.', emp:{nom:'Petrovasc', largo:'Refino de petróleo', logo:KLOGO, aviso:'Simulación educativa, datos ficticios', sub:'Refinería, empresa ficticia'}, marca:'', dib:{}, art:{}, bom:{}, maq:{}, prov:{}, peds:[], correos:{}, niveles:KOS_NIV, gente:KG, contacto:{}, temario:KTEM, gs1:'0', sector:'Refino de petróleo', tipo:'Gestión del mantenimiento', intro:'Mantenimiento de los equipos de una refinería: bombas, compresor, horno, intercambiadores, tanques e instrumentación. El contenido principal es el <b>plan de mantenimiento</b>: correctivo, preventivo, predictivo, proactivo, reglamentario, autónomo y parada programada.'};
 CARTERAS.kos = {inicial:{A:{}, B:{}, C:{}, D:{}}, avanzado:{A:{}, B:{}, C:{}, D:{}}, practicas:{A:{}, B:{}, C:{}, D:{}}};
 /* =======================================================  motor  */
 const kAv = () => S.nivel !== 'inicial', kFin = () => KOS_NIV[S.nivel].fin, kPr = () => S.nivel === 'practicas';
@@ -6156,8 +6373,8 @@ function evaluaGM() {
 const KREF = {inicial:{perd:900000, cos:60000, h:170}, avanzado:{perd:1500000, cos:110000, h:260}};
 function codigoGM() { const e = evaluaGM(), reg = kEqs().filter(t => KEQ[t].lim), I = kEqs().map(kInd), av_ = I.reduce((a, x) => a + x.n, 0), di = kPr() || !I[0].hp ? 0 : I.reduce((a, x) => a + x.disp, 0) / I.length * 1000, pl = S.nocorr / Math.max(1, S.nocorr + S.corr);
  const d = ['k' + S.nivel[0] + (S.car === 'A' ? '' : S.car.toLowerCase()), S.sem, av_, Math.round(di), S.errPer, reg.length - S.venc.length, reg.length, Math.round(kTotal()), Math.round(pl * 100), Math.round(e.A.reduce((a, x) => a + x[1], 0) / e.A.length * 10), Math.round(e.nota * 10)].join('.'); return d + '-' + sumaControl(d); }
-function leeGM(v) { const niv = {I:'Inicial', A:'Avanzado', P:'Prácticas breves'}[v[0][1]] || '?', p = v[0][1] === 'P'; return {ok:true, gm:true, niv, emp:'KOSTALDE', car:v[0][2] || 'A', crudo:{pistas:0, nota:+v[10] / 10}, campos:[['Empresa', 'KOSTALDE'], ['Nivel', niv], ['Semana de cierre', p ? '-' : v[1]], ['Averías', p ? '-' : v[2]], ['Disponibilidad media', p ? '-' : n1(+v[3] / 10) + ' %'], ['Permisos rechazados', p ? '-' : v[4]], ['Inspecciones en plazo', p ? '-' : v[5] + ' / ' + v[6]], ['Coste total', p ? '-' : kE(+v[7]) + ' €'], ['Horas programadas', p ? '-' : v[8] + ' %'], ['Análisis técnico', n1(+v[9] / 10)], ['', ''], ['Calificación orientativa', n1(+v[10] / 10)]]}; }
-const tablaGM = F => F.length ? '<h3 class="sec">KOSTALDE, gestión del mantenimiento</h3>' + tabla([['Alumno'], ['Nivel', 'c'], ['Cartera', 'c'], ['Cierre', 'c'], ['Averías', 'c'], ['Disponib.', 'c'], ['Permisos rechazados', 'c'], ['Inspecciones en plazo', 'c'], ['Coste', 'n'], ['Programado', 'c'], ['Análisis', 'c'], ['Calificación', 'c']], F.sort((a, b) => b.crudo.nota - a.crudo.nota).map(f => { const c = f.campos; return '<tr><td>' + esc_(f.nom) + '</td><td class="c">' + c[1][1] + '</td><td class="c">' + f.car + '</td>' + [2, 3, 4, 5, 6].map(i => '<td class="c">' + c[i][1] + '</td>').join('') + '<td class="n">' + c[7][1] + '</td><td class="c">' + c[8][1] + '</td><td class="c">' + c[9][1] + '</td><td class="c"><b class="' + (f.crudo.nota >= 5 ? 'ok' : 'rot') + '">' + c[11][1] + '</b></td></tr>'; })) : '';
+function leeGM(v) { const niv = {I:'Inicial', A:'Avanzado', P:'Prácticas breves'}[v[0][1]] || '?', p = v[0][1] === 'P'; return {ok:true, gm:true, niv, emp:'Petrovasc', car:v[0][2] || 'A', crudo:{pistas:0, nota:+v[10] / 10}, campos:[['Empresa', 'Petrovasc'], ['Nivel', niv], ['Semana de cierre', p ? '-' : v[1]], ['Averías', p ? '-' : v[2]], ['Disponibilidad media', p ? '-' : n1(+v[3] / 10) + ' %'], ['Permisos rechazados', p ? '-' : v[4]], ['Inspecciones en plazo', p ? '-' : v[5] + ' / ' + v[6]], ['Coste total', p ? '-' : kE(+v[7]) + ' €'], ['Horas programadas', p ? '-' : v[8] + ' %'], ['Análisis técnico', n1(+v[9] / 10)], ['', ''], ['Calificación orientativa', n1(+v[10] / 10)]]}; }
+const tablaGM = F => F.length ? '<h3 class="sec">Petrovasc, gestión del mantenimiento</h3>' + tabla([['Alumno'], ['Nivel', 'c'], ['Cartera', 'c'], ['Cierre', 'c'], ['Averías', 'c'], ['Disponib.', 'c'], ['Permisos rechazados', 'c'], ['Inspecciones en plazo', 'c'], ['Coste', 'n'], ['Programado', 'c'], ['Análisis', 'c'], ['Calificación', 'c']], F.sort((a, b) => b.crudo.nota - a.crudo.nota).map(f => { const c = f.campos; return '<tr><td>' + esc_(f.nom) + '</td><td class="c">' + c[1][1] + '</td><td class="c">' + f.car + '</td>' + [2, 3, 4, 5, 6].map(i => '<td class="c">' + c[i][1] + '</td>').join('') + '<td class="n">' + c[7][1] + '</td><td class="c">' + c[8][1] + '</td><td class="c">' + c[9][1] + '</td><td class="c"><b class="' + (f.crudo.nota >= 5 ? 'ok' : 'rot') + '">' + c[11][1] + '</b></td></tr>'; })) : '';
 /* =======================================================  pantallas  */
 const KESP = ['Mecánica', 'Electricidad e instrumentación', 'Inspección'], KESC = ['mecánica', 'electricidad', 'inspección'], kDec = x => String(x).replace('.', ','), kPlu = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 const kNota = t => '<p class="nota">' + t + '</p>', kTip = t => '<span class="kt k-' + t + '">' + KTIP[t][0] + '</span>', kBt = (ac, id, t, cl) => '<button type="button" class="' + (cl || 'sec2 mini') + '" data-ac="' + ac + '" data-id="' + id + '">' + t + '</button>';
@@ -6245,7 +6462,7 @@ function pintaGM() {
  quitaFondo(); document.documentElement.dataset.emp = 'kos'; $('#marco').classList.remove('solo'); $('#marco').classList.add('sinlat'); $('#marco').classList.remove('ancha'); parte = null; pintaParte();
  $('#barra').hidden = false; $('#modulos').hidden = false; $('#mesa0').hidden = false; $('#lateral').hidden = true; $('#latb').hidden = true;
  const M = menuGM(), m = M.find(x => x[0] === vista) || M[0], F = kFin(); vista = m[0];
- $('#logo').innerHTML = '<span class="m">' + MARCA + '</span><span class="n">' + EMPRESA.nom + '<span>' + EMPRESA.largo + ', empresa ficticia</span></span>';
+ $('#logo').innerHTML = cabLogo();
  $('#nivn').textContent = KOS_NIV[S.nivel].nom + ' ' + S.car + (S.nombre ? ', ' + S.nombre : ''); $('#semana').innerHTML = kPr() ? 'Ejercicios' : 'Semana <b>' + S.sem + '</b> de ' + F;
  pone($('#semanas'), kPr() ? '' : Array.from({length:F}, (_, i) => { const w = i + 1, l = kEqs().filter(t => KEQ[t].lim === w), p = kAv() && w === SEMP; return '<i class="' + (w < S.sem ? 'ya' : w === S.sem ? 'hoy' : '') + '" title="Semana ' + w + (l.length ? ': límite de ' + l.join(' y ') : '') + (p ? ': parada programada' : '') + '">' + (l.length ? '<u class="' + (S.venc.includes(l[0]) ? 'r' : S.eq[l[0]].hecho ? 'v' : 'n') + '"></u>' : '') + '</i>'; }).join(''));
  $('#atras').hidden = !historia.length || kPr(); $('#avanzar').hidden = kPr(); $('#avanzar').disabled = S.cerrado; $('#avanzar').textContent = S.cerrado ? 'Ejercicio cerrado' : 'Cerrar semana ›';
@@ -6298,7 +6515,7 @@ document.addEventListener('pointerdown', e => { const b = e.target.closest && e.
 document.addEventListener('pointermove', e => { if (!kArr) return; const d = kArr.d + Math.round((e.clientX - kArr.x) / kArr.u); if (d !== S.par.ini[kArr.k]) kMueve(kArr.k, d); });
 ['pointerup', 'pointercancel'].forEach(q => document.addEventListener(q, () => { kArr = null; }));
 document.addEventListener('keydown', e => { const b = e.target.closest && e.target.closest('.kpb'); if (!b || !/^Arrow(Left|Right)$/.test(e.key)) return; e.preventDefault(); kMueve(b.dataset.p, S.par.ini[b.dataset.p] + (e.key === 'ArrowRight' ? 1 : -1)); });
-function textoGM() { const e = evaluaGM(), L = ['INFORME DE MANTENIMIENTO, KOSTALDE', 'Alumno/a: ' + (S.nombre || ''), 'Nivel: ' + KOS_NIV[S.nivel].nom + '   Cartera: ' + S.car, '']; e.c.forEach(x => L.push(x.k + ': ' + n1(x.n) + '   (' + x.v + ')')); L.push('', 'Ejercicios de análisis'); e.A.forEach(x => L.push('  ' + x[0] + ': ' + (x[2] ? n1(x[1]) : 'pendiente'))); if (!kPr()) { L.push('', 'Averías'); kEqs().forEach(t => S.eq[t].hist.filter(h => h.t === 'corr').forEach(h => L.push('  Semana ' + h.sem + ', ' + t + ': ' + h.d))); L.push('', 'Coste total: ' + kE(kTotal()) + ' €'); } L.push('', 'Calificación orientativa: ' + n1(e.nota) + ' / 10', '', 'Código de entrega: ' + (S.nombre ? S.nombre + ', ' : '') + codigoGM()); return L.join('\n'); }
+function textoGM() { const e = evaluaGM(), L = ['INFORME DE MANTENIMIENTO, Petrovasc', 'Alumno/a: ' + (S.nombre || ''), 'Nivel: ' + KOS_NIV[S.nivel].nom + '   Cartera: ' + S.car, '']; e.c.forEach(x => L.push(x.k + ': ' + n1(x.n) + '   (' + x.v + ')')); L.push('', 'Ejercicios de análisis'); e.A.forEach(x => L.push('  ' + x[0] + ': ' + (x[2] ? n1(x[1]) : 'pendiente'))); if (!kPr()) { L.push('', 'Averías'); kEqs().forEach(t => S.eq[t].hist.filter(h => h.t === 'corr').forEach(h => L.push('  Semana ' + h.sem + ', ' + t + ': ' + h.d))); L.push('', 'Coste total: ' + kE(kTotal()) + ' €'); } L.push('', 'Calificación orientativa: ' + n1(e.nota) + ' / 10', '', 'Código de entrega: ' + (S.nombre ? S.nombre + ', ' : '') + codigoGM()); return L.join('\n'); }
 /*@fin*/
 /* ==========================================================  navegación   */
 const sv = d => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
@@ -6378,11 +6595,17 @@ function selectorEmpresa() {
  $('#barra').hidden = true; $('#modulos').hidden = true; $('#mesa0').hidden = true;
  $('#lateral').hidden = true; $('#marco').classList.add('solo');
  const g = recupera(); document.documentElement.removeAttribute('data-emp'); fondo('atp');
- $('#portada').innerHTML = '<div class="pcab"><h1>Simulador ERP de programación de la producción</h1><p>Planificación de necesidades, compras, fabricación y expedición en dos empresas de fabricación mecánica, y gestión del mantenimiento en una refinería. Módulo 0163, Programación de la Producción.</p></div><div class="pemps">'
+ $('#portada').innerHTML = '<div class="pcab prin">' + CENTRO_LOGO + '<h1><span>Programación de la Producción -</span> <span>Simulador ERP</span></h1><p>Planificación de necesidades, compras, fabricación y expedición en dos empresas industriales. Módulo 0163.</p><p class="enobra"><span class="beta">Versión beta</span> Herramienta educativa en construcción. Puede contener errores y su contenido puede cambiar.</p></div><div class="pemps">'
   + (g ? '<div class="aviso inf" style="margin:0"><b>Ejercicio sin finalizar</b>'
     + (EMPRESAS[g.S.emp] ? EMPRESAS[g.S.emp].emp.nom + ', ' : '') + 'semana ' + g.S.sem + '. <button class="ppal mini" data-ac="seguir" style="margin:7px 0 0 6px">Continuar</button> <button class="sec2 mini" data-ac="tirar" style="margin-top:7px">Descartar</button></div>' : '')
   + Object.keys(EMPRESAS).map(k => { const e = EMPRESAS[k];
-     return '<button class="pemp" data-ac="empresa" data-id="' + k + '"><span class="d"><span class="n"><span class="m">' + e.marca + '</span><span><b>' + e.emp.nom + '</b><small>' + e.emp.largo + (e.emp.aviso ? '. ' + e.emp.aviso : '') + '</small></span></span><span class="tp">' + e.sector + ' - ' + e.tipo.charAt(0).toLowerCase() + e.tipo.slice(1) + '</span><p>' + e.intro.replace(/ — /g, ', ') + '</p><span class="go">Elegir ' + e.emp.nom + ' &rsaquo;</span></span></button>'; }).join('') + '</div>';
+     return (e.pronto ? '<div class="pemp cerrada" data-id="' + k + '">' : '<button class="pemp" data-ac="empresa" data-id="' + k + '">') + '<span class="d"><span class="plogo" role="img" aria-label="' + e.emp.nom + '">' + logoSVG(e.emp.logo) + '</span><small class="plar">' + e.emp.largo + '. ' + e.emp.aviso + '</small><span class="tp">' + e.sector + ' - ' + e.tipo.charAt(0).toLowerCase() + e.tipo.slice(1) + '</span><p>' + e.intro.replace(/ — /g, ', ') + '</p>' + (e.pronto ? '<p class="pron"><b>No disponible por ahora</b>' + e.pronto + '</p></span></div>' : '<span class="go">Elegir ' + e.emp.nom + ' &rsaquo;</span></span></button>'); }).join('') + '</div>';
+ avisaBeta();
+}
+/* aviso de versión en construcción: una vez en cada navegador. En la portada queda siempre la línea «Versión beta» */
+function avisaBeta() {
+ const d = $('#beta'); if (d.open) return; try { if (localStorage.getItem('erp-beta')) return; } catch (e) {}
+ if (avisaBeta.visto) return; d.onclose = () => { avisaBeta.visto = true; try { localStorage.setItem('erp-beta', '1'); } catch (e) {} }; d.showModal();
 }
 
 function portada() {
@@ -6624,6 +6847,7 @@ document.addEventListener('click', e => {
  if (ac === 'verproc') { verProceso(true); S.pzSel = null; pinta(); window.scrollTo(0, 0); return; }
  if (ac === 'dproc') { verProceso(!enProc()); if (enProc()) S.pzSel = null; pinta(); return; }
  if (ac === 'dniv') { if (typeof Despiece3D !== 'undefined') nivelD(+id); return; }
+ if (ac === 'raiz') { raizB = id; S.pzSel = null; despN = Math.min(despN, 1); despV = despN; pinta(); return; }
  if (ac === 'dtin') { despT = !despT; b.classList.toggle('on', despT); b.setAttribute('aria-pressed', despT); if (typeof Despiece3D !== 'undefined') Despiece3D.tinta(despT); const F = $('#dficha'); if (F) F.innerHTML = fichaPz(S.pzSel); return; }
  if (ac === 'dmot') { if (typeof Despiece3D !== 'undefined') nivelD(0); return; }
  if (ac === 'dfre') { if (typeof Despiece3D !== 'undefined') Despiece3D.frente(); return; }
@@ -6647,7 +6871,7 @@ document.addEventListener('click', e => {
                       if (!r && ot.length) pideMotivo(o.id + ' (' + o.art + ') lanzada en ' + o.maq + ' antes que ' + ot.map(x => x.id).join(', '));
                       if (r) aviso = av('err', r.t, r.m);
                       else if (o.ahorro) aviso = av('ok', 'Preparación evitada',
-                        'El centro <b>' + o.maq + '</b> acababa de procesar la misma pieza, por lo que no se requiere cambio de utillaje: ' + o.id + ' termina en la semana <b>'
+                        'El centro <b>' + o.maq + '</b> acababa de procesar ' + (ART[o.art].util ? 'una orden con ' + (MAQ[o.maq].cambio === 'cambio de color' ? 'el mismo color' : 'el mismo molde') : 'la misma pieza') + ', por lo que no se requiere ' + (MAQ[o.maq].cambio || 'cambio de utillaje') + ': ' + o.id + ' termina en la semana <b>'
                         + o.llega + '</b>, <b>' + o.ahorro + ' semana'
                         + (o.ahorro > 1 ? 's' : '') + ' antes</b> de lo planificado. El plazo de catálogo incluye siempre la preparación.'); }
  if (ac === 'cof')    cierraOf(S.of.find(x => x.id === id));
@@ -11500,7 +11724,7 @@ function grano(g, w, h, n, a, gordo) {
 /* sitio de cada máquina a lo largo de la nave */
 const SITIO4 = {'CM-1':-13.4, 'CM-2':-3.9, 'RC-2':5.5, 'MB-3':16.4}, sitioM = () => enATP ? Object.keys(MAQ).map(m => SITIO4[m]) : SITIOA.slice(0, Object.keys(MAQ).length);
 /* ARBEA: centro de cada máquina y principio y fin de su celda */
-const SITIOA = [-14.6, -7.2, 2.6, 14], CELDAA = [[-20.3, -11.2], [-9.5, -4.9], [-2.7, 6.0], [9.2, 18.8]];
+const SITIOA = [-15.6, -6.4, 3.2, 14], CELDAA = [[-20.3, -11.6], [-10.2, -2.2], [-.8, 7.0], [9.2, 18.8]];
 const NX = 48, NZ = 32;                                   /* la nave */
 function suelo() {
  return lienzo(4096, 2731, (g, w, h) => {
@@ -11576,7 +11800,7 @@ function materiales() {
   suelo:st('#E2E6E8', .36, 0, {map:suelo(), roughnessMap:relieve(140, 7000, .1, [5, 3.4], 40), envMapIntensity:.85}),
   asfalto:st('#FFFFFF', .95, 0, {map:asfalto()}), cesped:st('#6F8752', 1, 0, {bumpMap:relieve(128, 26000, .6, [30, 6]), bumpScale:3}), hoja:st('#7FA05A', .95, 0), hoja2:st('#6A8A48', .95, 0), tronco:st('#6B5440', .95, 0), bordillo:st('#8F9599', .9, 0),
   pelo:st('#3A2A1E', .9, 0), guante:st('#30343A', .85, 0), reflec:st('#DDE3E8', .35, .3, {emissive:'#59606A'}), agua:new T.MeshBasicMaterial({color:'#CFEAF5', transparent:true, opacity:.42, depthWrite:false}),
-  linea:st('#F0F1F0', .8, 0), carbono:st('#1C2025', .28, .5), blancoSala:st('#F5F7F8', .25, .05)};
+  linea:st('#F0F1F0', .8, 0), pinV:st('#0A7F5C', .3, .1), pinN:st('#101214', .3, .25), carbono:st('#1C2025', .28, .5), blancoSala:st('#F5F7F8', .25, .05)};
 }
 /* corta los destellos sueltos de un solo pixel, que el brillo convertiria en manchas */
 function tope(m) { if (!m.isMeshStandardMaterial) return m; const a = m.onBeforeCompile, k = m.customProgramCacheKey(); m.onBeforeCompile = (q, r) => { a.call(m, q, r); q.fragmentShader = q.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = min(outgoingLight, vec3(5.));\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => k + 'tope'; return m; }
@@ -11638,7 +11862,12 @@ function biGeo() {
   biG[k] = Object.keys(R).map(m => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(R[m].p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(R[m].n, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(R[m].p.length / 3 * 2), 2)); return [m, g]; }); }
  return biG;
 }
-function bici(o, x, y, z, partes) { if (typeof ARBEA_BICI === 'undefined') return; const B = biGeo(); for (const k of partes) B[k].forEach(([m, g]) => o.geo(m, g.clone(), x - .16, y + .37, z)); }
+/* color del cuadro según la variante: la última letra del artículo */
+const colorA = a => /^(BIC|CUP)-[ML][VN]$/.test(a || '') ? a.endsWith('N') ? 'pinN' : 'pinV' : 'azul', pintaDe = m => { const q = S.of.find(o => o.maq === m && o.estado === 'En curso'); return q ? colorA(q.art) : EMP.variantes ? 'pinV' : 'azul'; };
+function bici(o, x, y, z, partes, col) { if (typeof ARBEA_BICI === 'undefined') return; const B = biGeo(); for (const k of partes) B[k].forEach(([m, g]) => o.geo(m === 'azul' && col ? col : m, g.clone(), x - .16, y + .37, z)); }
+/* punto más bajo del cuadro, para que apoye en su caja */
+let bajo_ = null;
+const bajoC = () => { if (bajo_ === null) { bajo_ = 0; if (typeof ARBEA_BICI !== 'undefined') bajo_ = Math.min(...biGeo().c.map(q => { q[1].computeBoundingBox(); return q[1].boundingBox.min.y; })) + .37; } return bajo_; };
 function carga(o, art, x, y, z) {
  y += .145; const p = art.slice(0, 3);
  if (p === 'TBP') { o.caja('madera', .9, .1, .7, x, y, z); if (enATP) maqA.rotor(o, x, y + .175, z); else rotor(o, x, y + .2, z, .5); }
@@ -11650,7 +11879,11 @@ function carga(o, art, x, y, z) {
  else if (p === 'RED') { const m = art === 'RED-BR' ? 'bronce' : 'acero', r = art === 'RED-100' ? .075 : .05;
    for (let f = 0; f < 4; f++) for (let i = 0; i < Math.floor(.7 / (2 * r)) - f; i++) o.cil(m, r, 1.16, x, y + r + f * r * 1.75, z - .33 + r + i * 2 * r + f * r, 'x', 14); }
  else if (p === 'PLA') for (let i = 0; i < 7; i++) o.caja('alu', 1.05 - (i % 2) * .03, .055, .7, x, y + i * .075, z);
- else if (p === 'BIC') { bici(o, x, y, z + .2, 'cmtsrp'); o.caja('carton', 1.72, .96, .26, x, y, z - .2, .01); o.caja('azul', .62, .2, .004, x + .4, y + .55, z - .068); }
+ else if (p === 'BIC') { bici(o, x, y, z + .2, 'cmtsrp', colorA(art)); o.caja('carton', 1.72, .96, .26, x, y, z - .2, .01); o.caja(colorA(art), .62, .2, .004, x + .4, y + .55, z - .068); }
+ else if (p === 'CUP' || p === 'CUB') { o.caja('carton', 1.1, .1, .7, x, y, z); for (const q of [-.22, 0, .22]) bici(o, x, y + .09 - bajoC(), z + q, 'c', p === 'CUB' ? 'carbono' : colorA(art)); }
+ else if (p === 'JTC') for (let i = 0; i < 4; i++) { o.caja('gris', 1.06, .03, .7, x, y + i * .17, z, .01); for (let k = 0; k < 3; k++) o.caja(k % 2 ? 'blanco' : 'carbono', .92 - k * .04, .03, .58 - k * .03, x, y + .03 + i * .17 + k * .032, z); for (const a of [-.5, .5]) for (const b of [-.32, .32]) o.caja('grafito', .03, .17, .03, x + a, y + i * .17, z + b); }
+ else if (p === 'TEL') for (const [b, c] of [[-.23, 0], [0, 0], [.23, 0], [-.115, 1], [.115, 1]]) { const h = y + .115 + c * .2; o.cil('carbono', .113, 1.0, x, h, z + b, 'x', 26); o.cil('blanco', .1, 1.006, x, h, z + b, 'x', 24); o.cil('carton', .04, 1.12, x, h, z + b, 'x', 16); }
+ else if (p === 'PIN') for (let i = 0; i < 24; i++) { const a = x - .39 + (i % 4) * .26, b = z - .24 + ((i >> 2) % 3) * .24, h = y + .12 + (i >= 12 ? .25 : 0); o.cil('acero', .1, .23, a, h, b, 'y', 18); o.cil(art === 'PIN-N' ? 'pinN' : 'pinV', .103, .14, a, h, b, 'y', 18); }
  else if (p === 'CUA') { o.caja('carton', 1.1, .1, .7, x, y, z); for (const q of [-.22, 0, .22]) bici(o, x, y - .02, z + q, 'c'); }
  else if (p === 'RUE') for (const q of [-.3, -.1, .1, .3]) for (const s of [-.02, .02]) { o.geo('goma', new T.TorusGeometry(.335, .028, 10, 40), x + s * 6, y + .37, z + q + s); o.geo('carbono', new T.TorusGeometry(.295, .016, 8, 40), x + s * 6, y + .37, z + q + s); o.cil('acero', .03, .1, x + s * 6, y + .37, z + q + s, 'z', 12); }
  else if (p === 'BRI') for (let i = 0; i < 6; i++) for (let k = 0; k < 4; k++) { const a = x - .4 + (i % 3) * .4, b = z - .2 + (i > 2 ? .4 : 0);
@@ -11770,10 +12003,75 @@ cabina(G, id) {
  return {L, tl, placa:[p0 + an / 2, H - .3, f + .03, an - .24], alto:H + .9, foco:V(cx, 2.1, .6), quieto() { agua.visible = agua2.visible = false; }, mueve(t) { agua.visible = (t * 14 | 0) % 2 === 0; agua2.visible = !agua.visible; cab.position.x = cx + Math.sin(t * .7) * (vert ? .3 : .22); cab.position.z = -.05 + Math.cos(t * .9) * .12; cab.position.y = 1.65 + Math.sin(t * 1.7) * .05;
    if (vert) plato.position.x = Math.sin(t * .4) * .2; else { plato.rotation.y = t * .5; cuna.rotation.x = Math.sin(t * .35) * .28; } }};
 },
+/* corte de telas: mesa con rollo, pórtico de cuchilla, congelador y carro de juegos cortados */
+corte(G) {
+ const o = new Obra(), W = 4.9, D = 1.9, f = D / 2;
+ o.caja('blanco', W, .62, D - .12, 0, .16, 0, .04); o.caja('oscuro', W - .2, .16, D - .3, 0, 0, 0); o.caja('grafito', W + .1, .1, D, 0, .78, 0, .02); o.caja('gris', W - .1, .012, D - .22, 0, .88, 0); for (const s of [-1, 1]) o.caja('acero', W + .1, .07, .07, 0, .88, s * (f - .04), .01);
+ for (const x of [-1.62, 0, 1.62]) { o.caja('gris', 1.5, .44, .02, x, .25, f - .05, .02); for (let k = 0; k < 5; k++) o.caja('junta', 1.1, .018, .012, x, .33 + k * .06, f - .035); } o.caja('azul', W, .06, .02, 0, .71, f - .045); o.caja('aviso', W, .05, .012, 0, .165, f - .045);
+ /* tela extendida y patrones ya cortados, con su etiqueta */
+ o.caja('carbono', W - .5, .008, D - .5, .05, .892, 0); for (const [x, z, a, b, r] of [[-1.7, -.35, .9, .28, .1], [-1.6, .3, .7, .36, -.15], [-.75, -.05, .5, .5, .3], [-.2, .45, .8, .2, 0], [.1, -.4, .6, .3, -.2], [.75, .1, .7, .26, .25]]) { for (const s of [-1, 1]) { o.caja('linea', a, .003, .012, x + Math.sin(r) * s * b / 2, .9, z + Math.cos(r) * s * b / 2, 0, 0, r); o.caja('linea', .012, .003, b, x + Math.cos(r) * s * a / 2, .9, z - Math.sin(r) * s * a / 2, 0, 0, r); } o.caja('blanco', .12, .004, .07, x, .9, z, 0, 0, r); }
+ /* rollo en su soporte */
+ for (const s of [-1, 1]) { o.caja('grafito', .5, .98, .06, -W / 2 - .42, 0, s * .86, .02); o.cil('cromo', .09, .06, -W / 2 - .42, 1.02, s * .9, 'z', 18); } o.cil('carbono', .30, 1.46, -W / 2 - .42, 1.02, 0, 'z', 40); o.cil('blanco', .275, 1.48, -W / 2 - .42, 1.02, 0, 'z', 40); o.cil('carbono', .25, 1.49, -W / 2 - .42, 1.02, 0, 'z', 36); o.cil('carton', .09, 1.6, -W / 2 - .42, 1.02, 0, 'z', 24); o.cil('oscuro', .05, 1.72, -W / 2 - .42, 1.02, 0, 'z', 16); o.caja('carbono', .5, .008, 1.46, -W / 2 - .1, .93, 0, 0, 0, 0, -.28);
+ /* congelador de la tela preimpregnada */
+ o.caja('blanco', 2.5, 2.05, .85, -1.0, .06, -1.6, .05); o.caja('grafito', 2.4, .08, .8, -1.0, 0, -1.6); for (const s of [-1, 1]) { o.caja('gris', 1.16, 1.7, .03, -1.0 + s * .6, .2, -1.17, .02); o.caja('cromo', .03, .7, .05, -1.0 + s * .1, .8, -1.14, .01); }
+ /* carro con los juegos cortados */
+ for (const y of [.3, .62, .94, 1.26]) { o.caja('alu', .95, .025, .7, 1.6, y, -1.6); for (let k = 0; k < 3; k++) o.caja(k % 2 ? 'blanco' : 'carbono', .8 - k * .03, .03, .55, 1.6, y + .03 + k * .032, -1.6); } for (const a of [-.46, .46]) for (const b of [-.34, .34]) { o.caja('grafito', .035, 1.5, .035, 1.6 + a, .1, -1.6 + b); o.cil('goma', .055, .03, 1.6 + a, .055, -1.6 + b, 'z', 14); }
+ mandos(o, W / 2 + .42, .55, .3); G.add(o.fin());
+ const r = rotuloG(1.9, .26, '#FFFFFF', '#0C6272', (g, a, b) => { g.textAlign = 'center'; g.font = '700 ' + b * .56 + 'px ' + LETRA; g.fillText('TELA DE CARBONO, -18 °C', a / 2, b * .54); }); r.position.set(-1.0, 1.97, -1.165); G.add(r);
+ const L = baliza(G, W / 2 + .05, .95, -.8), tl = tiraLuz(G, W - .2, 0, .845, f + .006);
+ const por = suelta(G, q => { for (const s of [-1, 1]) { q.caja('blanco', .34, .55, .14, 0, .93, s * (f + .01), .03); q.caja('azul', .26, .08, .15, 0, 1.3, s * (f + .012), .01); } q.caja('blanco', .26, .24, D + .1, 0, 1.36, 0, .04); q.caja('led', .03, .02, D - .3, .1, 1.345, 0); });
+ const cab = suelta(por, q => { q.caja('grafito', .3, .42, .3, .2, 1.12, 0, .04); q.caja('naranja', .31, .05, .31, .2, 1.40, 0, .01); q.cil('cromo', .03, .14, .2, 1.07, 0, 'y', 12); q.caja('acero', .006, .12, .03, .2, .9, 0); });
+ return {L, tl, placa:[-1.62, .47, f - .03, .92], alto:2.15, foco:V(0, 1.2, .3), quieto() { por.position.x = 1.9; cab.position.z = 0; }, mueve(t) { const u = t * .22 % 2, x = u < 1 ? u : 2 - u; por.position.x = -1.6 + x * 3.3; cab.position.z = Math.sin(t * 1.3) * .55; }};
+},
+/* moldeo y curado: autoclave con puerta redonda, carro con el molde y mesa de laminado */
+autoclave(G) {
+ const o = new Obra(), CY = 1.42, CZ = -.45, X0 = -3.3, X1 = 1.05, R = 1.08, cuerpoL = p => { const g = new T.LatheGeometry(p.map(q => new T.Vector2(q[0], q[1])), 56); g.rotateZ(-Math.PI / 2); return g; };
+ const cap = []; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; cap.push([Math.max(.001, R * Math.sin(a)), X0 + .42 * (1 - Math.cos(a)) - .3]); }
+ o.geo('blanco', cuerpoL(cap.concat([[R, X1 - .12]])), 0, CY, CZ); o.geo('oscuro', cuerpoL([[R - .12, X1], [R - .12, X0 + .2], [.001, X0 + .2]]), 0, CY, CZ); o.geo('acero', cuerpoL([[R, X1 - .16], [R + .14, X1 - .14], [R + .14, X1 + .02], [R - .12, X1 + .02], [R - .12, X1 - .1]]), 0, CY, CZ);
+ for (const x of [-2.7, -1.5, -.3]) { o.geo('gris', cuerpoL([[R + .001, x - .05], [R + .03, x - .05], [R + .03, x + .05], [R + .001, x + .05]]), 0, CY, CZ); } o.geo('azul', cuerpoL([[R + .001, .22], [R + .012, .22], [R + .012, .46], [R + .001, .46]]), 0, CY, CZ);
+ for (const x of [-2.6, .3]) { o.caja('grafito', .3, .62, 1.7, x, 0, CZ, .03); for (const s of [-1, 1]) o.caja('grafito', .28, .5, .18, x, .5, CZ + s * .74, .02, -s * .5); } for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; o.cil('cromo', .035, .06, X1 + .03, CY + Math.sin(a) * (R + .06), CZ + Math.cos(a) * (R + .06), 'x', 10); }
+ /* raíles dentro y fuera */
+ for (const s of [-.32, .32]) { o.caja('acero', 5.9, .05, .05, .5, .62, CZ + s); for (const x of [1.6, 2.6, 3.4]) o.caja('grafito', .07, .62, .07, x, 0, CZ + s); } o.caja('aviso', 2.2, .012, .1, 2.35, 0, CZ + .75); o.caja('aviso', 2.2, .012, .1, 2.35, 0, CZ - .75);
+ /* tuberías, válvulas, manómetros y bomba de vacío */
+ o.tubo('acero', .08, [[-1.9, CY + R - .02, CZ], [-1.9, 2.95, CZ], [-.9, 2.95, CZ], [-.9, CY + R - .02, CZ]], 14); o.cil('rojo', .14, .04, -1.4, 3.1, CZ, 'y', 18); o.cil('cromo', .02, .16, -1.4, 3.02, CZ, 'y', 8); o.tubo('naranja', .05, [[-3.1, CY + .5, CZ + .75], [-3.35, CY + .5, CZ + .8], [-3.35, .3, CZ + .8], [-2.4, .3, CZ + 1.0]], 10); o.cil('acero', .1, .34, -.3, CY + R + .15, CZ, 'y', 16); o.cil('rojo', .05, .12, -.3, CY + R + .38, CZ, 'y', 12);
+ for (const x of [-.75, -.45]) { o.cil('cromo', .12, .05, x, 1.9, CZ + 1.03, 'z', 24); o.cil('blanco', .1, .055, x, 1.9, CZ + 1.03, 'z', 24); }
+ /* mesa de laminado con medio molde */
+ o.caja('madera', 2.0, .06, .72, -2.0, .84, 1.22, .01); for (const a of [-.92, .92]) for (const b of [-.3, .3]) o.caja('gris', .06, .84, .06, -2.0 + a, 0, 1.22 + b); o.caja('gris', 1.8, .03, .6, -2.0, .3, 1.22); for (let k = 0; k < 4; k++) o.caja(k % 2 ? 'blanco' : 'plast', .36, .2, .4, -2.68 + k * .45, .33, 1.22, .02); o.caja('alu', 1.35, .13, .62, -2.1, .9, 1.22, .02); for (const [x, z, a, r] of [[-2.35, 1.12, .7, .32], [-1.9, 1.32, .75, -.12], [-2.1, 1.4, .5, .1]]) o.caja('carbono', a, .02, .1, x, 1.025, z, 0, 0, r); o.cil('acero', .03, .22, -1.2, .95, 1.2, 'x', 12); o.cil('naranja', .02, .12, -1.03, .95, 1.2, 'x', 10);
+ mandos(o, 1.0, 1.15, .3); G.add(o.fin());
+ const L = baliza(G, .75, 2.5, CZ), tl = suelta(G, q => q.caja('led', 1.0, .05, .03, -2.0, 2.0, CZ + .96)); tl.visible = false; const tl2 = tiraLuz(G, 1.7, -2.0, .79, 1.585);
+ /* puerta con bisagra y volante */
+ const pu = new T.Group(); pu.position.set(X1 + .04, CY, CZ - R - .16); G.add(pu); suelta(pu, q => { const g = cuerpoL([[.001, .24], [.5, .2], [.9, .1], [R + .12, .06], [R + .12, -.02], [.001, -.02]]); q.geo('blanco', g, 0, 0, R + .16); q.geo('acero', cuerpoL([[R + .121, -.03], [R + .15, -.03], [R + .15, .07], [R + .121, .07]]), 0, 0, R + .16); q.geo('grafito', new T.TorusGeometry(.26, .025, 10, 28), .34, 0, R + .16, 0, Math.PI / 2); q.cil('cromo', .04, .2, .26, 0, R + .16, 'x', 12); for (let i = 0; i < 3; i++) q.caja('grafito', .02, .5, .03, .34, -.25, R + .16, 0, i * 1.047); q.cil('acero', .06, 1.1, 0, 0, 0, 'y', 14); });
+ const carro = suelta(G, q => { q.caja('grafito', 1.5, .08, .78, 0, .72, 0, .02); for (const a of [-.6, .6]) for (const b of [-.32, .32]) q.cil('cromo', .06, .05, a, .69, b, 'z', 14); q.caja('alu', 1.42, .1, .5, 0, .8, 0, .02); q.caja('alu', 1.42, .92, .1, 0, .88, -.16, .03); q.caja('naranja', .08, .5, .06, -.74, .85, 0, .01); q.caja('naranja', .08, .5, .06, .74, .85, 0, .01); bici(q, 0, .62, -.02, 'c', 'carbono'); });
+ const S1 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, fija = (d, p) => { carro.position.set(-1.0 + 3.45 * d, 0, CZ); pu.rotation.y = 1.75 * p; };
+ return {L, tl:tl2, placa:[-1.35, 1.45, CZ + R + .035, .9], alto:3.2, foco:V(-.2, 1.5, .3), quieto() { fija(1, 1); }, mueve(t) { const u = (t + 4) % 26 / 26, d = u < .5 ? 1 - S1((u - .12) / .16) : S1((u - .82) / .14), p = u < .5 ? 1 - S1((u - .30) / .08) : S1((u - .72) / .08); fija(d, p); }};
+},
+/* pintura: cabina iluminada con filtros, transportador aéreo y horno de secado */
+pintura(G, id) {
+ const o = new Obra(), X0 = -3.3, X1 = .9, XH = 3.3, H = 2.75, D = 2.7, f = D / 2, cx = (X0 + X1) / 2, w = X1 - X0, col = pintaDe(id);
+ o.caja('gris', w, .12, D, cx, 0, 0, .02); for (let i = 0; i < 26; i++) o.caja('oscuro', .05, .006, D - .5, X0 + .25 + i * .148, .12, 0); o.caja('blanco', w, H, .1, cx, 0, -f, .02); o.caja('blanco', w, .5, D, cx, H - .1, 0, .04);
+ for (const x of [X0 + .05, X1 - .05]) { o.caja('blanco', .1, H, .5, x, 0, -f + .25, .02); o.caja('blanco', .1, H, .5, x, 0, f - .25, .02); o.caja('blanco', .1, .9, D, x, 0, 0, .02); }
+ for (let i = 0; i < 6; i++) { const x = X0 + .52 + i * .63; o.caja('gris', .58, 1.0, .04, x, .3, -f + .07, .01); for (let k = 0; k < 6; k++) o.caja('oscuro', .5, .05, .02, x, .38 + k * .15, -f + .1); }
+ for (const x of [X0 + .1, cx - .7, cx + .7, X1 - .1]) o.caja('alu', .08, H, .08, x, 0, f, .01); o.caja('alu', w, .1, .08, cx, .1, f); o.caja('blanco', w, .3, .1, cx, H - .2, f, .02); for (const s of [-1, 0, 1]) o.caja('vidrio', 1.3, H - .45, .015, cx + s * 1.4, .2, f);
+ for (const z of [-.75, .75]) o.caja('led', w - .5, .04, .16, cx, H - .15, z); for (const x of [cx - 1.0, cx + 1.0]) o.caja('led', .05, 1.5, .06, x, .7, -f + .13);
+ o.cil('acero', .3, 1.0, cx - .6, H + .85, -.5, 'y', 26); o.caja('gris', 1.1, .45, .9, cx + .7, H + .4, -.4, .05); o.tubo('acero', .2, [[cx - .6, H + 1.3, -.5], [cx + .7, H + 1.3, -.5], [cx + .7, H + .8, -.5]], 16);
+ /* horno */
+ const hx = (X1 + XH) / 2 + .05, hw = XH - X1 - .1; o.caja('oscuro', hw - .1, .14, 2.1, hx, 0, -.25); o.caja('blanco', hw, H - .1, .1, hx, .12, -1.25, .02); o.caja('blanco', hw, .3, 2.1, hx, H - .28, -.25, .04); o.caja('blanco', .1, H - .3, .6, XH - .06, .12, -.98, .02); o.caja('blanco', .1, H - .3, .6, XH - .06, .12, .5, .02); o.caja('grafito', hw, .75, .1, hx, .12, .78, .02); o.caja('grafito', hw, .35, .1, hx, H - .65, .78, .02); for (const s of [-1, 1]) o.caja('grafito', .22, 1.4, .1, hx + s * (hw / 2 - .11), .8, .78, .02); o.caja('vidrio', hw - .4, 1.3, .015, hx, .85, .78); for (let i = 0; i < 5; i++) o.caja('naranja', hw - .5, .05, .04, hx, .7 + i * .32, -1.16); o.caja('gris', .6, .7, .5, hx, H + .02, -.5, .04); o.cil('acero', .13, .9, hx, H + 1.0, -.5, 'y', 18);
+ /* transportador, botes y pistola */
+ o.caja('amarillo', XH - X0 + .9, .09, .07, 0, H - .32, -.25, .01); for (let i = 0; i < 3; i++) { const x = X0 - .35, z = -.7 + i * .42; o.cil('acero', .15, .34, x, .72, z, 'y', 24); o.cil(i === 1 ? 'blanco' : col, .153, .2, x, .72, z, 'y', 24); } o.caja('gris', .5, .55, 1.4, X0 - .35, 0, -.3, .02);
+ mandos(o, XH + .1, 1.15, .3); G.add(o.fin());
+ const cab = rotuloG(w - .3, .24, COLOR(), '#FFFFFF', (g, a, b) => { g.textAlign = 'center'; g.font = '600 ' + b * .62 + 'px ' + LETRA; g.fillText('Cabina de pintura', a / 2, b * .54); }), hor = rotuloG(hw - .3, .24, '#343B43', '#FFFFFF', (g, a, b) => { g.textAlign = 'center'; g.font = '600 ' + b * .62 + 'px ' + LETRA; g.fillText('Horno de secado', a / 2, b * .54); }); cab.position.set(cx, H - .05, f + .056); hor.position.set(hx, H - .48, .836); G.add(cab); G.add(hor);
+ const L = baliza(G, X1 - .3, H + .42, .6), tl = tiraLuz(G, w - .2, cx, H - .21, f + .06);
+ /* cuadros colgados: uno en bruto, otro que se pinta y otro en el horno */
+ const Y = 1.0, P0 = [cx - 1.25, cx + .25, hx], cuelga = (g, c) => suelta(g, q => bici(q, 0, Y - .37 + .2, -.25, 'c', c)), B = P0.map((x, i) => { const g = new T.Group(); G.add(g); suelta(g, q => { q.cil('acero', .012, .75, .1, 2.08, -.25, 'y', 8); q.caja('oscuro', .12, .08, .1, .1, H - .38, -.25, .01); }); return {g, x, a:i < 2 ? cuelga(g, 'carbono') : null, b:i ? cuelga(g, col) : null}; });
+ const pis = suelta(G, q => { q.caja('acero', .05, .16, .05, 0, 0, 0, .01); q.caja('acero', .05, .05, .2, 0, .14, -.06, .01); q.cil('acero', .04, .1, 0, .24, 0, 'y', 14); q.tubo('goma', .012, [[0, 0, 0], [0, -.3, .12], [0, -.85, .3]], 6); }), nie = suelta(G, q => { for (let i = 0; i < 26; i++) { const r = az(); q.geo('agua', new T.SphereGeometry(.012 + r * .03, 6, 5), (az() - .5) * r * .4, .16 + (az() - .5) * r * .4, -.16 - r * .4); } });
+ return {L, tl, placa:[hx, .5, .84, .8], alto:3.75, foco:V(-.2, 1.6, .4), quieto() { B[0].g.position.x = B[0].x; B[1].g.position.x = B[1].x; B[2].g.position.x = B[2].x; B[1].a.visible = true; B[1].b.visible = false; nie.visible = false; pis.position.set(cx + .1, 1.2, .85); }, mueve(t) {
+  const u = t % 16 / 16, k = Math.max(0, (u - .85) / .15), av = k * k * (3 - 2 * k); B.forEach((b, i) => { b.g.position.x = b.x + (i < 2 ? av * (P0[i + 1] - P0[i]) : av * .5); b.g.scale.setScalar(i === 2 ? Math.max(.001, Math.min(1, (1 - u) * 25)) : i === 0 ? Math.min(1, .001 + u * 30) : 1); });
+  B[1].a.visible = u < .45; B[1].b.visible = !B[1].a.visible; const s = u > .06 && u < .8; pis.position.set(cx + .15 + Math.sin(t * 1.4) * .45, 1.25 + Math.sin(t * .6) * .18, .42); nie.position.copy(pis.position); nie.visible = s && (t * 12 | 0) % 3 > 0; }};
+},
 /* linea de montaje: cuatro puestos bajo un portico, con luz, herramienta colgada y
    estanteria de componentes. La bicicleta se completa de un puesto a otro */
-montaje(G) {
- const o = new Obra(), W = 9, X = [-3.35, -1.15, 1.05, 3.25], TX = ['Cuadro y motor', 'Transmisión', 'Suspensión y ruedas', 'Control final'], KT = .74;
+montaje(G, id) {
+ const col = pintaDe(id), o = new Obra(), W = 9, X = [-3.35, -1.15, 1.05, 3.25], TX = ['Cuadro y motor', 'Transmisión', 'Suspensión y ruedas', 'Control final'], KT = .74;
  o.caja('grafito', W, .16, 1.15, 0, 0, .1, .03); o.caja('goma', W - .3, .012, .62, 0, .16, .1); for (const s of [-1, 1]) { o.caja('aviso', W, .05, .012, 0, .05, .1 + s * .58); o.caja('acero', W - .3, .03, .05, 0, .16, .1 + s * .36); } for (let i = 0; i < 29; i++) o.caja('oscuro', .012, .006, .6, -W / 2 + .3 + i * .3, .172, .1);
  for (const x of [-4.4, -2.25, -.05, 2.15, 4.4]) { o.caja('alu', .09, 2.72, .09, x, 0, -.82); o.caja('alu', .07, .07, 1.05, x, 2.62, -.32); o.caja('oscuro', .2, .03, .2, x, 0, -.82); } for (const z of [-.82, .18]) o.caja('alu', W - .1, .09, .08, 0, 2.68, z); o.caja('azul', W - .1, .34, .04, 0, 2.78, .2, .01);
  X.forEach((x, i) => { o.caja('blanco', 1.7, .07, .24, x, 2.52, -.1, .02); o.caja('led', 1.6, .015, .17, x, 2.505, -.1);
@@ -11784,7 +12082,7 @@ montaje(G) {
  const cab = rotuloG(W - .3, .28, COLOR(), '#FFFFFF', (g, a, b) => { g.textAlign = 'center'; g.font = '600 ' + b * .62 + 'px ' + LETRA; X.forEach((x, i) => g.fillText((i + 1) + '  ' + TX[i], a * (x / (W - .3) + .5), b * .54)); }); cab.position.set(0, 2.95, .226); G.add(cab);
  const L = baliza(G, W / 2 - .1, 3.1, .18), tl = tiraLuz(G, W - .3, 0, 2.74, .225), P = ['c', 'cm', 'cmt', 'cmtsr'], N = ['m', 't', 'sr', 'p'];
  /* cada bicicleta: lo que trae y lo que recibe en ese puesto */
- const B = X.map((x, i) => { const g = new T.Group(); G.add(g); suelta(g, q => { q.caja('gris', .46, .05, .4, 0, .175, .1, .02); q.caja('amarillo', .07, .30, .07, .02, .2, .1, .01); q.caja('oscuro', .26, .04, .12, .02, .5, .1, .01); }); const v = new T.Group(); g.add(v); suelta(v, q => bici(q, 0, KT - .37, .1, P[i])); const n = suelta(v, q => bici(q, 0, KT - .37, .1, N[i])); return {g, v, n, x}; });
+ const B = X.map((x, i) => { const g = new T.Group(); G.add(g); suelta(g, q => { q.caja('gris', .46, .05, .4, 0, .175, .1, .02); q.caja('amarillo', .07, .30, .07, .02, .2, .1, .01); q.caja('oscuro', .26, .04, .12, .02, .5, .1, .01); }); const v = new T.Group(); g.add(v); suelta(v, q => bici(q, 0, KT - .37, .1, P[i], col)); const n = suelta(v, q => bici(q, 0, KT - .37, .1, N[i], col)); return {g, v, n, x}; });
  const gan = suelta(G, q => { q.tubo('acero', .008, [[0, 1.3, 0], [0, 0, 0]], 6); q.caja('amarillo', .1, .16, .08, 0, -.12, 0, .02); });
  return {L, tl, placa:null, alto:3.35, foco:V(0, 1.75, .3), quieto() {}, mueve(t) {
   const u = t % 14 / 14, k = Math.max(0, (u - .82) / .18), av = k * k * (3 - 2 * k), e = Math.min(1, u / .16), ba = 1 - e * e * (3 - 2 * e);
@@ -12071,13 +12369,15 @@ function monta() {
    S_.maq.forEach((q, i) => { const e = isoMaq(q.m), w = .9 / S_.maq.length, x = a * (.05 + i * w); g.fillStyle = e.cl === 'curso' ? '#1FA45A' : e.cl === 'rota' ? '#D63A30' : '#C98412'; g.beginPath(); g.roundRect(x, b * .7, a * (w - .02), b * .22, b * .03); g.fill(); g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.font = '700 ' + b * .12 + 'px ' + LETRA; g.fillText(q.m, x + a * (w - .02) / 2, b * .815); }); }); r.material.emissive = new T.Color('#FFFFFF'); r.material.emissiveMap = r.material.map; r.material.emissiveIntensity = .75; r.material.roughness = .25; r.rotation.y = Math.PI / 2; const zp = enATP ? -4 : -.6; r.position.set(-23.75, 3.9, zp); cuerpo.add(r); o.caja('oscuro', .14, 2.7, 5.4, -23.88, 2.55, zp, .04); }
  S_.maq.forEach((q, i) => { const e = isoMaq(q.m), G = new T.Group(), x = sitioM()[i] || 0;
   const f = (enATP ? maqA.F : FORMAS)[MAQ[q.m].forma] || FORMAS.cabina, a = f(G, q.m); G.position.set(x, 0, 0); G.userData.maq = q.m;
-  const es = enATP ? 1 : ({montaje:1})[MAQ[q.m].forma] || 1.12; G.scale.setScalar(es); a.alto *= es; a.foco.multiplyScalar(es);
+  const es = enATP ? 1 : ({montaje:1, corte:1, autoclave:1, pintura:1})[MAQ[q.m].forma] || 1.12; G.scale.setScalar(es); a.alto *= es; a.foco.multiplyScalar(es);
   if (a.placa) { const t = placa(q.m), g = new T.Mesh(new T.PlaneGeometry(a.placa[3], a.placa[3] * .36), new T.MeshStandardMaterial({map:t, roughness:.5})); g.position.set(a.placa[0], a.placa[1], a.placa[2]); G.add(g); } cuerpo.add(G);
   a.e = e; a.G = G; a.m = q.m; maqs.push(a); a.mueve(3 + i); if (a.quieto && e.cl !== 'curso') a.quieto(); if (a.tl) { a.tl.emissive.set(e.cl === 'curso' ? '#25D366' : e.cl === 'rota' ? '#FF3B30' : '#FFB020'); a.tl.emissiveIntensity = e.cl === 'curso' ? 1.7 : e.cl === 'rota' ? 2 : .8; }
   if (e.cl === 'curso') { const fm = MAQ[q.m].forma, px = x - (fm === 'sala' ? 4.9 : fm === 'tunel' ? 2.4 : 3.55), pz = fm === 'sala' ? 2.2 : 3.6; pale(o, px, 0, pz); carga(o, e.of.art, px, 0, pz); }
   a.L.verde.emissiveIntensity = e.cl === 'curso' ? 2.2 : 0; a.L.ambar.emissiveIntensity = e.cl === 'libre' ? 1.6 : 0;
   etiq.push({p:V(x, a.alto + .25, .6), m:q.m, h:'<button type="button" class="et chico pul ' + cortoMaq(q.m, e).cl + '" data-ac="maq" data-id="' + q.m + '"><b>' + q.m + '</b><small>' + cortoMaq(q.m, e).t + '</small></button>'});
   if (e.cl === 'curso' && MAQ[q.m].forma === 'montaje') { persona(o, x - 2.35, 0, 1.45, Math.PI + .2, {casco:'azul', pose:'trabaja'}); persona(o, x + 3.95, 0, 1.4, Math.PI + .5, {ropa:'azul', casco:'azul', pose:'tableta'}); }
+  else if (e.cl === 'curso' && MAQ[q.m].forma === 'pintura') { persona(o, x - 1.1, .12, .95, Math.PI, {ropa:'bata', casco:'blanco', pose:'trabaja'}); persona(o, x + 3.2, 0, 2.2, Math.PI + .3, {ropa:'azul', casco:'azul', pose:'tableta'}); }
+  else if (e.cl === 'curso' && MAQ[q.m].forma === 'autoclave') { persona(o, x - 2.0, 0, 2.0, Math.PI, {casco:'azul', pose:'trabaja'}); persona(o, x + 1.5, 0, 2.1, Math.PI + .4, {ropa:'azul', casco:'azul', pose:'tableta'}); }
   else if (e.cl === 'curso' && MAQ[q.m].forma !== 'sala') persona(o, x + (enATP ? 3.5 : 2.7), 0, enATP ? 3.35 : 2.9, Math.PI + .25, {casco:'azul', pose:'trabaja'});
   if (e.cl === 'rota') {                                  /* zona acotada y mantenimiento dentro */
    for (const p of [[-3.9, 3.5], [-1.3, 3.9], [1.4, 3.9], [4, 3.5]]) { o.geo('naranja', new T.CylinderGeometry(.03, .17, .55, 16), x + p[0], .3, p[1]); o.cil('blanco', .115, .1, x + p[0], .32, p[1], 'y', 16, .085); o.caja('naranja', .42, .04, .42, x + p[0], 0, p[1], .02); }
@@ -12105,7 +12405,7 @@ function monta() {
  /* la carretilla: material de las ordenes en curso y entradas de la semana */
  const V_ = []; 
  S.of.filter(q => q.estado === 'En curso').slice(0, 2).forEach(q => { const k = S_.maq.findIndex(e => e.m === q.maq); if (k < 0) return;
-  const h = (BOM[q.art] || [[q.art]]).map(b => b[0]), a = h.find(b => ALM[ubica(b)]) || h[0], [xr, zr] = (ALM[ubica(a)] || ALM.convencional).ir, xm = sitioM()[k], xp = enATP ? (xm < -10 ? -8.75 : xm < 0 ? .65 : 10.25) : xm < -10 ? -10.35 : xm < 0 ? -3.8 : 7.6;
+  const h = (BOM[q.art] || [[q.art]]).map(b => b[0]), a = h.find(b => ALM[ubica(b)]) || h[0], [xr, zr] = (ALM[ubica(a)] || ALM.convencional).ir, xm = sitioM()[k], xp = enATP ? (xm < -10 ? -8.75 : xm < 0 ? .65 : 10.25) : xm < -10 ? -10.9 : xm < 0 ? -1.5 : 8.1;
   V_.push({art:a, p:[[xr, zr], [xr, -8], [xr + (xp > xr ? 1.8 : -1.8), -6.75], [xp + (xp > xr ? -1.8 : 1.8), -6.75], [xp, -5], [xp, 0], [xp, 4.6], [xp + Math.sign(xm - xp) * 1.6, 6.4], [xm + (enATP ? Math.sign(xp - xm) * .9 + .9 : 2.6), 6.4], [xm + .9, 5.6], [xm + .9, 4.6]]}); });
  if (rec.length) { const [xr, zr] = (ALM[ubica(rec[0].art)] || ALM.convencional).ir; V_.push({art:rec[0].art, p:[[-17.6, 11.4], [-17.6, 8.6], [enATP ? -19.3 : -18.2, 6], [enATP ? -19.6 : -18.4, 0], [enATP ? -19.6 : -18.4, -4.8], [enATP ? -17.8 : -16.8, -6.75], [Math.max(-15, xr - 2), -6.75], [xr, -8], [xr, zr]]}); }
  V_.slice(0, 2).forEach((v, i) => { const c = carretilla(v.art); cuerpo.add(c); const cu = new T.CatmullRomCurve3(v.p.map(q => V(q[0], 0, q[1])), false, 'centripetal'); carros.push({g:c, cu, L:cu.getLength(), f:i * 9}); coloca(carros[i], 0); });
@@ -12434,14 +12734,14 @@ const uL = {value:null}, SARGA = `
  float hebra = mix(.5, t_, v_), brillo_ = mix(1., 1. - 1.6 * (t_ > .5 ? f_.y * f_.y : f_.x * f_.x), v_);`;
 function mate(color, rough, metal, tipo, x) {
  const P = Object.assign({color, roughness:rough, metalness:metal}, x), m = tipo ? new T.MeshPhysicalMaterial(Object.assign({clearcoat:1, clearcoatRoughness:.07}, P)) : new T.MeshStandardMaterial(P);
- m.onBeforeCompile = q => { q.uniforms.uLogo = uL;
+ m.onBeforeCompile = q => { q.uniforms.uLogo = uL; q.uniforms.uPin = {value:new T.Color(...((x || {}).userData || {pin:[.004, .115, .155]}).pin)}; q.uniforms.uLim = {value:((x || {}).userData || {lim:6.05}).lim};
   q.vertexShader = 'attribute float ao; varying float vAo; varying vec3 vPos, vNo;\n' + q.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAo = ao; vPos = position; vNo = normal;');
-  q.fragmentShader = 'varying float vAo; varying vec3 vPos, vNo; uniform sampler2D uLogo; float pinta_ = 0.;\n' + q.fragmentShader
+  q.fragmentShader = 'varying float vAo; varying vec3 vPos, vNo; uniform sampler2D uLogo; uniform vec3 uPin; uniform float uLim; float pinta_ = 0.;\n' + q.fragmentShader
    .replace('#include <color_fragment>', '#include <color_fragment>' + (tipo ? SARGA + '\n diffuseColor.rgb = mix(vec3(.010, .011, .013), vec3(.060, .064, .070), hebra) * brillo_;' : '') + (tipo === 2 ? `
     float d_ = vPos.x * .66 + vPos.y * .75 + abs(vPos.z) * .25, r_ = -3.05 - vPos.x + vPos.y * .30, w1_ = fwidth(d_), w2_ = fwidth(r_);
-    float a_ = smoothstep(6.05 - w1_, 6.05 + w1_, d_) + smoothstep(-w2_, w2_, r_); pinta_ = clamp(a_, 0., 1.);
-    float l_ = smoothstep(5.86 - w1_, 5.86 + w1_, d_) * (1. - smoothstep(5.96 - w1_, 5.96 + w1_, d_)) + smoothstep(-.20 - w2_, -.20 + w2_, r_) * (1. - smoothstep(-.10 - w2_, -.10 + w2_, r_));
-    diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.004, .115, .155), pinta_); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.82, .22, .02), clamp(l_, 0., 1.)); pinta_ = max(pinta_, l_);
+    float a_ = smoothstep(uLim - w1_, uLim + w1_, d_) + smoothstep(-w2_, w2_, r_); pinta_ = clamp(a_, 0., 1.);
+    float l_ = smoothstep(uLim - .19 - w1_, uLim - .19 + w1_, d_) * (1. - smoothstep(uLim - .09 - w1_, uLim - .09 + w1_, d_)) + smoothstep(-.20 - w2_, -.20 + w2_, r_) * (1. - smoothstep(-.10 - w2_, -.10 + w2_, r_));
+    diffuseColor.rgb = mix(diffuseColor.rgb, uPin, pinta_); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.82, .22, .02), clamp(l_, 0., 1.)); pinta_ = max(pinta_, l_);
     vec2 e_ = vec2(.6613, .7501), p_ = vPos.xy - vec2(2.62, 2.54); float u_ = dot(p_, e_) * sign(vPos.z) / 2.5 + .5, h_ = dot(p_, vec2(-e_.y, e_.x)) / .5 + .5;
     if (u_ > 0. && u_ < 1. && h_ > 0. && h_ < 1. && abs(vPos.z) > .15) { float g_ = texture2D(uLogo, vec2(u_, h_)).a; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86), g_); pinta_ = max(pinta_, g_); }` : ''))
    .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>' + (tipo ? '\n roughnessFactor = mix(mix(.34, .52, hebra), .42, pinta_);' : ''))
@@ -12467,7 +12767,65 @@ const FUERA = {cuadro:[0, .9, 0], basculante:[-.9, .9, 0], horquilla:[2.0, .5, 0
 /* piezas del taller: malla, sitio montada, aumento al pie, material de partida y su aumento, giro */
 const PZ = {'BRI-80':{n:'brida', s:[[-4.5, 0, -.36]], e:2.5, m:'RED-100', em:1.25, g:-.6}, 'CAS-30':{n:'casq', s:[[-.42, .82, .40], [-.42, .82, -.40]], e:4.2, m:'RED-BR', em:1.7, g:-.7}, 'EJE-45':{n:'eje', s:[[0, -.3, 0]], e:1.75, m:'RED-60', em:1.3, g:1.0}, 'CAR-12':{n:'carcasa', s:[[.35, -.08, 0]], e:1.55, m:'PLA-70', em:1.1, g:-.45}};
 const MT = {'RED-100':'m_red', 'RED-60':'m_f1', 'PLA-70':'m_pla', 'RED-BR':'m_bro'}, NT = 30;
+/* ---- fases del cuadro. Niveles internos: 0 bicicleta, 1 cuadro pintado y componentes, 2 en bruto y pintura, 3 telas cortadas, 4 tela en rollo */
+const VERDE = {pin:[.002, .150, .085], lim:5.15}, NEGRO = {pin:[.014, .015, .017], lim:5.15};
+const MC = {V:{cuadro:mate('#111315', .35, .5, 2, {userData:VERDE}), pintura:mate('#0B7A5B', .3, .2)}, N:{cuadro:mate('#111315', .35, .5, 2, {userData:NEGRO}), pintura:mate('#24282D', .3, .3)}};
+const CRUDO = mate('#111315', .55, .4, 1, {clearcoat:.22, clearcoatRoughness:.55}), TELA = mate('#0F1113', .8, .25, 1, {clearcoat:.08, clearcoatRoughness:.7, side:T.DoubleSide}), PAPEL = mate('#E9ECEE', .85, 0, 0, {side:T.DoubleSide}), CARTON = mate('#A87B4C', .9, 0), LATA = mate('#C6CBD0', .25, 1), TAPA = {V:mate('#0B8A63', .35, .1), N:mate('#17191C', .35, .2)};
+const conAo = g => { g.setAttribute('ao', new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); return g; };
+const pieza3 = (g, m) => { const o = new T.Mesh(conAo(g), m); o.castShadow = o.receiveShadow = true; o.userData.mat = m; return o; };
+/* patrones de la tela: contorno en el plano, con los extremos en pico o redondeados */
+function telas(L) {
+ const G = new T.Group(), e = L ? 1 : .93, P = [[[0, 0], [4.6, .25], [5.0, .7], [4.6, 1.15], [0, 1.3], [-.35, .65]], [[0, 0], [4.2, 0], [4.55, .45], [4.2, .9], [0, .9], [.35, .45]], [[0, .2], [1.2, 0], [1.9, .5], [3.0, .35], [3.0, 1.1], [1.7, 1.35], [.9, 1.9], [0, 1.5]], [[0, 0], [2.6, 0], [2.2, .55], [2.6, 1.1], [0, 1.1]], [[0, 0], [1.5, 0], [1.9, .6], [1.5, 1.6], [.75, 2.0], [0, 1.6], [-.3, .7]], [[0, 0], [3.6, .1], [3.6, .55], [0, .75]], [[0, 0], [1.6, 0], [1.6, .5], [2.1, .5], [2.1, 1.5], [.5, 1.5], [.5, 1.0], [0, 1.0]], [[0, 0], [3.2, 0], [3.5, .35], [3.2, .7], [0, .7]]];
+ const S = [[-4.9, 1.9, 0], [.6, 2.2, 1], [-4.9, -.4, 2], [-1.2, .2, 3], [2.1, -.3, 4], [-4.9, -1.75, 5], [-.9, -1.75, 6], [1.9, -1.55, 7]];
+ S.forEach(([x, y, i]) => { const s = new T.Shape(P[i].map(q => new T.Vector2(q[0], q[1]))), g = new T.ExtrudeGeometry(s, {depth:.03, bevelEnabled:false}), o = pieza3(g, TELA); o.position.set(x * e, y * e, .05); o.scale.set(e, e, 1); G.add(o); const c = P[i].reduce((a, q) => [a[0] + q[0] / P[i].length, a[1] + q[1] / P[i].length], [0, 0]), r = pieza3(new T.PlaneGeometry(.42, .26), PAPEL); r.position.set((x + c[0]) * e, (y + c[1]) * e, .10); r.castShadow = false; G.add(r); });
+ const b = pieza3(new T.BoxGeometry(11.4 * e, 5.9 * e, .12), PAPEL); b.position.set(-.1 * e, .72 * e, -.03); G.add(b); return G;
+}
+function rollo() {
+ const G = new T.Group(), p = [], R0 = 1.25; const cil = (r, h, m, x) => { const o = pieza3(new T.CylinderGeometry(r, r, h, 64), m); o.rotation.z = PI / 2; o.position.x = x || 0; G.add(o); return o; }; cil(R0, 5.4, TELA); cil(R0 - .10, 5.44, PAPEL); cil(R0 - .16, 5.48, TELA); cil(.52, 5.9, CARTON); cil(.42, 5.94, M.hueco);
+ /* la punta de la tela, desenrollada: tela por encima y papel protector por debajo */
+ const hoja = (m, d) => { const n = 28, v = [], ix = []; for (let i = 0; i <= n; i++) { const t = i / n, z = t * 4.4, y = -R0 + d + .10 * Math.sin(t * 5) * t; for (const x of [-2.7, 2.7]) v.push(x, y, z); if (i < n) ix.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.setIndex(ix); g.computeVertexNormals(); G.add(pieza3(g, m)); }; hoja(TELA, .05); hoja(PAPEL, .0);
+ return G;
+}
+function lata(c) { const G = new T.Group(), a = (g, m, y, x, z) => { const o = pieza3(g, m); o.position.set(x || 0, y, z || 0); G.add(o); return o; }; a(new T.CylinderGeometry(.95, .95, 1.9, 48), LATA, 0); a(new T.CylinderGeometry(.965, .965, 1.1, 48), TAPA[c], 0); a(new T.TorusGeometry(.93, .05, 10, 48), LATA, .95).rotation.x = PI / 2; a(new T.CylinderGeometry(.86, .86, .06, 48), TAPA[c], .94); const s = a(new T.TorusGeometry(.95, .025, 8, 40, PI), LATA, .75); s.rotation.set(-.5, 0, 0);
+ a(new T.CylinderGeometry(.62, .62, 1.5, 40), LATA, -.2, 1.75, .25); a(new T.CylinderGeometry(.635, .635, .8, 40), PAPEL, -.2, 1.75, .25); a(new T.CylinderGeometry(.2, .3, .25, 24), M.negro, .67, 1.75, .25); return G; }
+const ROD = {brida:[-1.5, .1, 0, 1.7], eje:[.7, .15, 0, 1.3], casq:[2.5, -.1, 0, 2.6]};
+function fases(arts, lg) {
+ logo(lg); const G = new T.Group(), P = {}, S_ = {}, bu = a => arts.find(x => x.startsWith(a)), BIC = bu('BIC-'), CUP = bu('CUP-'), CUB = bu('CUB-'), JTC = bu('JTC-'), PIN = bu('PIN-'), L = CUB.endsWith('L'), col = CUP ? CUP[5] : 'V', of = BIC ? 0 : CUP ? 1 : 2, esL = L ? 1 : .93, mallas = [];
+ const grupo = a => { if (P[a]) return P[a]; const g = new T.Group(); g.userData.art = a; P[a] = g; G.add(g); return g; };
+ const pone = (g, n, crudo) => { const Q = geos(n); for (const m in Q) { if (crudo && m !== 'cuadro') continue; const mt = m === 'cuadro' ? crudo ? CRUDO : MC[col].cuadro : m === 'pintura' ? MC[col].pintura : M[m], o = new T.Mesh(Q[m], mt); o.castShadow = o.receiveShadow = true; o.userData.mat = mt; g.add(o); mallas.push(o); } return g; };
+ const A = {'CUA-29':CUP}, deG = {}; let pin = null, rod = {}, tor = null;
+ if (BIC) for (const n in FUERA) { const a = A[D.t[n][3]] || D.t[n][3], s = new T.Group(); if (a === CUP) (deG[a] = deG[a] || new T.Group()).add(s); else grupo(a).add(s); S_[n] = pone(s, n); }
+ else if (CUP) { deG[CUP] = new T.Group(); for (const n of ['cuadro', 'basculante']) { const s = new T.Group(); deG[CUP].add(s); S_[n] = pone(s, n); } }
+ if (CUP) { grupo(CUP).add(deG[CUP]); pin = lata(col); grupo(PIN).add(pin); }
+ const cr = new T.Group(); for (const n of ['cuadro', 'basculante']) pone(cr, n, true); grupo(CUB).add(cr); const te = telas(L); grupo(JTC).add(te); const ro = rollo(); grupo('TEL-70').add(ro);
+ if (BIC) { for (const n in ROD) { const s = pone(new T.Group(), n); rod[n] = s; grupo('ROD-30').add(s); } tor = new T.Group(); const Q = geos('tornillo'); for (const m in Q) { const o = new T.InstancedMesh(Q[m], M[m], NT); o.castShadow = true; o.frustumCulled = false; o.userData.mat = M[m]; tor.add(o); } grupo('TOR-M5').add(tor); }
+ const TODAS = []; G.traverse(o => { if (o.isMesh) { let a = o; while (!a.userData.art) a = a.parent; o.userData.pr = /^(CUP|CUB|JTC)-/.test(a.userData.art) ? 'fab' : 'com'; TODAS.push(o); } });
+ const e0 = x => Math.min(1, Math.max(0, x)), F = x => suave(e0(x)), m1 = new T.Matrix4(), YF = -7.0, CX = 1.0, CY = 2.7;       /* centro del cuadro */
+ /* sitio de cada fase: pintado arriba a la derecha, en bruto arriba a la izquierda, telas y rollo abajo */
+ const X2 = CUP ? 6.6 : 0, Y2 = CUP ? 3.4 : 1.6;
+ const vis = (g, k) => { g.visible = k > .01; g.scale.setScalar(Math.max(.001, k)); };
+ const est = {}, sitio = s => { const a = F(s), b = F(s - 1), c = F(s - 2), d = F(s - 3);
+  est.pin = [mezcla(CUP && BIC ? 0 : 0, X2, b), mezcla(BIC ? .9 * a : 0, Y2 - CY * .72 * esL, b), mezcla(1, .72 * esL, b)]; est.cru = CUP ? [-X2, mezcla(Y2 - 1, Y2, b), b * .72 * esL] : [mezcla(0, 0, c), mezcla(0, 3.2, c), mezcla(1, .8, c) * esL]; est.tel = [-6.2, mezcla(0, -4.6, c), c * .95]; est.rol = [6.4, mezcla(-2, -4.7, d), d]; est.lat = [CUP ? .2 : 0, -.2, b]; return [a, b, c, d]; };
+ return {G, P, centro:V(1.6, 1.4, 0), dir:V(-.42, .24, 1.3), ritmo:1500,
+  tam:e => { const s = e + of, b = mezcla(6.0, 10.6, e0(s)); return CUP ? s < 1 ? b : mezcla(BIC ? 10.6 : 5.8, mezcla(6.6, 9.4, F(s - 2)), F(s - 1)) : mezcla(5.8, 8.8, F(s - 2)); },
+  mira:e => { const s = e + of, b = V(mezcla(1.6, 2.2, F(s)), mezcla(1.6, .6, F(s)), 0); if (!BIC) b.set(CX, CY, 0); return b.lerp(V(0, mezcla(CUP ? 2.4 : 2.4, -.6, F(s - 2)), 0), CUP ? F(s - 1) : F(s - 2)); },
+  suelo:e => { const s = e + of; return mezcla(mezcla(BIC ? -3.7 : -1.6, BIC ? YF - 1.6 : -1.6, F(s)), mezcla(-1.6, -7.6, F(s - 2)), F(s - 1)); },
+  tinta(si) { TODAS.forEach(o => { o.material = si && BIC ? o.userData.pr === 'fab' ? FAB : COM : o.userData.mat; }); },
+  pon(e) { const s = e + of, [a, b, c, d] = sitio(s);
+   for (const n in S_) { const f = FUERA[n], q = n === 'cuadro' || n === 'basculante' ? null : 1; if (!q) S_[n].position.set(n === 'basculante' && BIC ? -.9 * a * (1 - b) : 0, 0, 0); else { S_[n].position.set(f[0] * a * (1 + b), f[1] * a * (1 + b), f[2] * a); } }
+   if (CUP) { const g = deG[CUP], p = est.pin; g.scale.setScalar(p[2]); g.position.set(p[0] - CX * p[2] * b, p[1] + (BIC ? 0 : 0), 0); vis(pin, est.lat[2]); pin.position.set(est.lat[0] - .6, est.lat[1], 1.5); pin.rotation.set(.1, .35, 0); }
+   for (const x of ['GRU-25', 'SUS-15', 'RUE-29', 'KIT-12', 'ROD-30', 'TOR-M5']) if (P[x]) { P[x].visible = b < .98; P[x].scale.setScalar(Math.max(.001, 1 - b)); }
+   vis(cr, est.cru[2]); cr.position.set(est.cru[0] - CX * est.cru[2], CUP ? est.cru[1] - CY * est.cru[2] : mezcla(CY - CY * esL, est.cru[1] - CY * est.cru[2], c), 0); vis(te, est.tel[2]); te.position.set(est.tel[0], est.tel[1], 0); te.rotation.set(-.42, .12, 0); vis(ro, est.rol[2]); ro.position.set(est.rol[0], est.rol[1], 0); ro.rotation.set(.30, -.42, 0);
+   for (const n in rod) { const r = ROD[n]; rod[n].visible = a > .03; rod[n].scale.setScalar(Math.max(.001, a * r[3])); rod[n].position.set(-3.4 + r[0], YF + .9 + r[1], 2.6 * a); rod[n].rotation.set(.16, n === 'eje' ? 1.0 : -.65, 0); }
+   if (tor) { tor.visible = a > .03; tor.children.forEach(o => { for (let i = 0; i < NT; i++) { const q = i % 10, f = (i - q) / 10; m1.compose(V(6.2 + (q - 4.5) * .62, YF + 1.9 - f * .95, 2.6 * a), new T.Quaternion().setFromEuler(new T.Euler(.5, .3, 0)), V(1, 1, 1).multiplyScalar(Math.max(.001, 1.5 * a))); o.setMatrixAt(i, m1); } o.instanceMatrix.needsUpdate = true; }); } },
+  ancla(art, e) { const s = e + of, b = F(s - 1); sitio(s);
+   if (art === CUP) return s > 1.4 ? V(est.pin[0] + .6, est.pin[1] + 6.2 * est.pin[2], 0) : s > .4 || !BIC ? V(1.0, 7.0, .3) : null;
+   if (art === CUB) return CUP ? s > 1.4 ? V(est.cru[0] + .6, est.cru[1] + 3.5 * est.cru[2], 0) : null : V(est.cru[0] + .6 + CX * (1 - F(s - 2)), mezcla(6.6, est.cru[1] + 3.6 * est.cru[2], F(s - 2)), 0);
+   if (art === PIN) return s > 1.4 ? V(.3, 2.0, 1.5) : null; if (art === JTC) return s > 2.4 ? V(est.tel[0], est.tel[1] + 4.0, .3) : null; if (art === 'TEL-70') return s > 3.4 ? V(est.rol[0], est.rol[1] + 2.5, 0) : null;
+   if (s < .4 || s > 1.6) return null; const p = {'GRU-25':[5.2, -1.9, 1.2], 'SUS-15':[9.4, 6.6, 0], 'RUE-29':[14.2, 4.75, 0], 'KIT-12':[-3.6, 9.0, 0], 'ROD-30':[-3.2, YF + 3.0, 2.6], 'TOR-M5':[6.2, YF + 3.1, 2.6]}[art]; return p && V(...p); }};
+}
 return (arts, lg) => {
+ if (arts.some(a => a.startsWith('CUB-'))) return fases(arts, lg);
  logo(lg); const G = new T.Group(), P = {}, S_ = {}, hay = a => arts.includes(a), todo = hay('BIC-29'), mallas = [];
  const grupo = a => { if (P[a]) return P[a]; const g = new T.Group(); if (hay(a)) { g.userData.art = a; P[a] = g; } G.add(g); return g; };
  const pone = (g, n, inst) => { const L = geos(n); for (const m in L) { const o = inst ? new T.InstancedMesh(L[m], M[m], inst) : new T.Mesh(L[m], M[m]); o.castShadow = o.receiveShadow = true; o.frustumCulled = !inst; o.userData.mat = M[m]; o.userData.pr = PZ[D.t[n][3]] || MT[D.t[n][3]] && 0 ? 'fab' : 'com'; g.add(o); mallas.push(o); } return g; };
