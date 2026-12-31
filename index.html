@@ -1096,6 +1096,7 @@ img { max-width: 100%; }
 <body>
 <div id="fondo" hidden aria-hidden="true"></div>
 <div class="barra" id="barra" hidden><div class="dentro">
+ <button class="bblanco" id="salirb" type="button" data-ac="fuera" title="Volver a la pantalla principal. El ejercicio queda guardado">&lsaquo; Salir</button>
  <div class="logo" id="logo"></div>
  <div class="reloj">
   <span class="niv" id="nivn"></span>
@@ -7323,8 +7324,8 @@ function selectorEmpresa() {
  $('#lateral').hidden = true; $('#marco').classList.add('solo');
  const g = recupera(); document.documentElement.removeAttribute('data-emp'); fondo('atp');
  $('#portada').innerHTML = '<div class="pcab prin">' + CENTRO_LOGO + '<h1><span>Programación de la Producción -</span> <span>Simulador ERP</span></h1><p>Planificación de necesidades, compras, fabricación y expedición en tres empresas industriales. Módulo 0163.</p><p class="enobra"><span class="beta">Versión beta</span> Herramienta educativa en construcción. Puede contener errores y su contenido puede cambiar.</p></div><div class="pemps">'
-  + (g ? '<div class="aviso inf" style="margin:0"><b>Ejercicio sin finalizar</b>'
-    + (EMPRESAS[g.S.emp] ? EMPRESAS[g.S.emp].emp.nom + ', ' : '') + 'semana ' + g.S.sem + '. <button class="ppal mini" data-ac="seguir" style="margin:7px 0 0 6px">Continuar</button> <button class="sec2 mini" data-ac="tirar" style="margin-top:7px">Descartar</button></div>' : '')
+  + (g ? '<div class="aviso inf" style="margin:0"><b>' + (g.S.cerrado ? 'Último ejercicio, finalizado' : 'Ejercicio sin finalizar') + '</b>'
+    + (EMPRESAS[g.S.emp] ? EMPRESAS[g.S.emp].emp.nom + ', ' : '') + 'semana ' + g.S.sem + '. Al iniciar otro ejercicio, este se sustituye. <button class="ppal mini" data-ac="seguir" style="margin:7px 0 0 6px">Continuar</button> <button class="sec2 mini" data-ac="tirar" style="margin-top:7px">Descartar</button></div>' : '')
   + Object.keys(EMPRESAS).map(k => { const e = EMPRESAS[k];
      return (e.pronto ? '<div class="pemp cerrada" data-id="' + k + '">' : '<button class="pemp" data-ac="empresa" data-id="' + k + '">') + '<span class="d"><span class="plogo" role="img" aria-label="' + e.emp.nom + '">' + logoSVG(e.emp.logo) + '</span><small class="plar">' + e.emp.largo + '. ' + e.emp.aviso + '</small><span class="tp">' + e.sector + ' - ' + e.tipo.charAt(0).toLowerCase() + e.tipo.slice(1) + '</span><p>' + e.intro.replace(/ — /g, ', ') + '</p>' + (e.pronto ? '<p class="pron"><b>No disponible por ahora</b>' + e.pronto + '</p></span></div>' : '<span class="go">Elegir ' + e.emp.nom + ' &rsaquo;</span></span></button>'); }).join('') + '</div>';
  avisaBeta();
@@ -7334,6 +7335,10 @@ function avisaBeta() {
  const d = $('#beta'); if (d.open) return; try { if (localStorage.getItem('erp-beta')) return; } catch (e) {}
  if (avisaBeta.visto) return; d.onclose = () => { avisaBeta.visto = true; try { localStorage.setItem('erp-beta', '1'); } catch (e) {} }; d.showModal();
 }
+
+/* salir de la empresa sin perder nada: el ejercicio queda guardado y la portada ofrece continuarlo.
+   «Cambiar de nivel», en cambio, lo descarta */
+function salEmpresa() { if (!S) return; autoFin(); guarda(); S = null; profe = false; empSel = null; aviso = null; pinta(); scrollTo(0, 0); }
 
 function portada() {
  if (!empSel) return selectorEmpresa();
@@ -7345,7 +7350,7 @@ function portada() {
  fondo(empSel); document.documentElement.dataset.emp = empSel;
  p.innerHTML = '<div class="pcab"><button class="mini volver" data-ac="otraemp">‹ Cambiar de empresa</button><h1>' + EMPRESA.nom + '</h1><p>' + EMP.intro.replace(/ — /g, ', ') + '</p></div><div class="pfil"><div class="izq"><label class="alum"><span>Nombre del alumno o alumna</span><input id="alum" type="text" maxlength="40" autocomplete="name" placeholder="Nombre y apellido" value="' + ((S && S.nombre) || nomPend).replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"><small>Se incluye en el código de entrega. Dato opcional.</small></label><div class="cartera" role="group" aria-label="Cartera de pedidos"><span>Cartera de pedidos</span><div class="ops">' + ['A','B','C','D'].map(c => '<button type="button" data-ac="cartera" data-id="'
     + c + '" aria-pressed="' + (c === carSel) + '">' + c + '</button>').join('') + '</div><small>La asigna el profesorado. Varían las cantidades y las fechas, con una dificultad equivalente. El Tutorial es común a todas.</small></div></div><div class="pnivs">'
- + (g ? '<div class="aviso inf" style="margin:0"><b>Ejercicio sin finalizar</b>' + (EMPRESAS[g.S.emp] ? EMPRESAS[g.S.emp].emp.nom + ', nivel ' : 'Nivel ') + ((EMPRESAS[g.S.emp] || EMP).niveles[g.S.nivel] || {}).nom + ', semana ' + g.S.sem + '. <button class="ppal mini" data-ac="seguir" style="margin-top:7px">Continuar</button> <button class="sec2 mini" data-ac="tirar" style="margin-top:7px">Descartar</button></div>' : '')
+ + (g ? '<div class="aviso inf" style="margin:0"><b>' + (g.S.cerrado ? 'Último ejercicio, finalizado' : 'Ejercicio sin finalizar') + '</b>' + (EMPRESAS[g.S.emp] ? EMPRESAS[g.S.emp].emp.nom + ', nivel ' : 'Nivel ') + ((EMPRESAS[g.S.emp] || EMP).niveles[g.S.nivel] || {}).nom + ', semana ' + g.S.sem + '. <button class="ppal mini" data-ac="seguir" style="margin-top:7px">Continuar</button> <button class="sec2 mini" data-ac="tirar" style="margin-top:7px">Descartar</button></div>' : '')
   + Object.keys(NIVELES).map(k => { const n = NIVELES[k];
     return '<button class="pniv" data-ac="nivel" data-id="' + k + '"><b>' + n.nom + '<small>' + n.res + '</small></b><ul>'
      + n.pts.map(x => '<li>' + x + '</li>').join('') + '</ul><span class="go">' + (n.tutorial ? 'Iniciar la demostración' : 'Empezar') + ' &rsaquo;</span></button>'; }).join('')
@@ -7518,6 +7523,7 @@ function pinta() {
 document.addEventListener('click', e => {
  const b = e.target.closest('[data-ac]'); if (!b) return;
  const ac = b.dataset.ac, id = b.dataset.id;
+ if (ac === 'fuera') { salEmpresa(); return; }
  if (S && S.gm && accionGM(ac, id, b)) return;
  if (accionNueva(ac, id)) return;
  if (ac === 'empresa') { empSel = id; cargaEmpresa(id); }
