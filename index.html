@@ -3054,7 +3054,7 @@ function selProv(p) {
  if (l.length < 2) return '';
  return '<select class="selp" data-ac="prov" data-id="' + p.id + '" aria-label="Proveedor de ' + p.art + '">'
   + l.map((x, i) => '<option value="' + i + '"' + ((p.prov || 0) === i ? ' selected' : '')
-    + '>' + x.id + ', ' + x.p + ' sem., ' + eur(ART[p.art].precio * x.k) + ' €'
+    + '>' + x.id + (x.pais ? ' (' + x.pais + ')' : '') + ', ' + x.p + ' sem., ' + eur(ART[p.art].precio * x.k) + ' €'
     + (x.f < 1 ? ', fiabilidad ' + Math.round(x.f * 100) + ' %' : '') + calendario(x) + '</option>').join('')
   + '</select>';
 }
@@ -4329,7 +4329,7 @@ bom: () => {
    + (coef ? ' <span class="chip gris">\u00d7 ' + coef + '</span>' : '')
    + '<small>' + ART[a].nom + ' - '
    + (ART[a].tipo === 'fab' ? 'se fabrica en ' + dondeSe(a) : 'se compra, '
-      + ((PROV[a] || []).length > 1 ? (PROV[a].length + ' proveedores') : 'proveedor \u00fanico'))
+      + ((PROV[a] || []).length > 1 ? (PROV[a].length + ' proveedores') : 'proveedor \u00fanico') + ((PROV[a] || [{}])[0].pais ? ' (' + [...new Set(PROV[a].map(p => p.pais))].join(', ') + ')' : ''))
    + ' - ' + ART[a].plazo + ' sem.</small></span>' + cif + '</div>';
  };
  const baja = (a, niv) => (BOM[a] || []).map(([h, c]) => nodo(h, c, niv, a)
@@ -5394,29 +5394,30 @@ const EUS_MAQ = {
   proceso:'La cámara y los paneles solares se montan sobre la <b>plataforma completa</b>, que se compra con el ordenador, las baterías, el control de actitud y la radio. El resultado es el satélite integrado, SIN-16.|Después se hacen las pruebas funcionales y el <b>despliegue de los paneles solares</b>. Un carril superior sostiene su peso, porque están calculados para abrirse sin gravedad.|La orden solo puede lanzarse con <b>todos los elementos</b> en almacén.'},
  'SV-5':{nom:'Mesa de vibración para calificación', forma:'vibra', cuello:true, reserva:true, cambio:'cambio de utillaje', igual:'Mismo utillaje que la orden anterior',
   proceso:'La cámara o el satélite se fija a la <b>mesa de vibración</b>, que reproduce las vibraciones del lanzamiento. La cámara se ensaya con el perfil de <b>NASA GEVS</b> y el satélite, con el de <b>SpaceX</b>. Se ensaya por separado en los tres ejes, <b>X, Y y Z</b>. Hay que <b>reservar la mesa</b> antes de lanzar la orden.|La unidad que supera los tres ejes queda <b>calificada</b>: CAQ-30 la cámara y SAT-16 el satélite.|Solo hay una y por ella pasan todas las cámaras de venta suelta y todos los satélites. El <b>cambio de utillaje</b> entre unos y otros ocupa una semana, que se evita al agrupar órdenes del mismo tipo.'}};
-/* cierre: semanas en que el proveedor no entrega. ret: retraso, en semanas, de sus entregas sucesivas */
+/* todos extranjeros salvo el de optomecanica, por decision del profesor. Nombres inventados, buscados para que no coincidan con empresas reales.
+   cierre: semanas en que el proveedor no entrega. ret: retraso, en semanas, de sus entregas sucesivas */
 const EUS_PROV = {
- 'EPR-30':[{id:'Óptica Larrun', f:1, k:1.00, p:3, cierre:[4, 6], nota:'Homologado, espejos medidos uno a uno'},
-           {id:'Vidrios Aitzgorri', f:1, k:0.84, p:3, ret:[3, 2, 0, 3], nota:'Precio inferior'},
-           {id:'Espejos Jaizkibel', f:1, k:1.16, p:2, nota:'Una semana menos y mayor precio'}],
- 'ESE-08':[{id:'Óptica Larrun', f:1, k:1.00, p:3, cierre:[4, 6], nota:'Homologado'},
-           {id:'Espejos Jaizkibel', f:1, k:1.16, p:2, nota:'Una semana menos y mayor precio'}],
- 'TUB-30':[{id:'Carbono Egiluze', f:1, k:1.00, p:2, nota:'Homologado'},
-           {id:'Compuestos Ordunte', f:1, k:0.86, p:2, ret:[3, 0, 2, 3], nota:'Precio inferior'}],
- 'OPM-30':[{id:'Mecánica Oiz', f:1, k:1.00, p:2, nota:'Homologado'}],
- 'ADH-20':[{id:'Adhesivos Lizarra', f:1, k:1.00, p:1, nota:'Transporte refrigerado'}],
- 'SEN-12':[{id:'Sensores Adarra', f:1, k:1.00, p:3, cierre:[11, 13], nota:'Homologado'},
-           {id:'Sensores Nerbioi', f:1, k:1.12, p:2, nota:'Una semana menos y mayor precio'}],
- 'PLT-16':[{id:'Plataformas Aralar', f:1, k:1.00, p:3, nota:'Homologado'},
-           {id:'Plataformas Izki', f:1, k:0.90, p:3, ret:[4, 0, 3], nota:'Precio inferior'}],
- 'PAN-60':[{id:'Solar Hondalea', f:1, k:1.00, p:3, nota:'Homologado'},
-           {id:'Solar Urbasa', f:1, k:0.88, p:2, ret:[3, 0, 4], nota:'Precio inferior y plazo más corto'}],
- 'CON-M3':[{id:'Conectores Gorbeia', f:1, k:1.00, p:1, nota:'Proveedor único'}]};
+ 'EPR-30':[{id:'Falkental Optik', pais:'Alemania', f:1, k:1.00, p:3, cierre:[4, 6], nota:'Homologado, espejos medidos uno a uno'},
+           {id:'Moravin Optika', pais:'Chequia', f:1, k:0.84, p:3, ret:[3, 2, 0, 3], nota:'Precio inferior'},
+           {id:'Aurelac Optique', pais:'Francia', f:1, k:1.16, p:2, nota:'Una semana menos y mayor precio'}],
+ 'ESE-08':[{id:'Falkental Optik', pais:'Alemania', f:1, k:1.00, p:3, cierre:[4, 6], nota:'Homologado'},
+           {id:'Aurelac Optique', pais:'Francia', f:1, k:1.16, p:2, nota:'Una semana menos y mayor precio'}],
+ 'TUB-30':[{id:'Nordvarg Komposit', pais:'Suecia', f:1, k:1.00, p:2, nota:'Homologado'},
+           {id:'Valdarena Compositi', pais:'Italia', f:1, k:0.86, p:2, ret:[3, 0, 2, 3], nota:'Precio inferior'}],
+ 'OPM-30':[{id:'Mecánica Oiz', pais:'España', f:1, k:1.00, p:2, nota:'Homologado'}],
+ 'ADH-20':[{id:'Thornmere Adhesives', pais:'Reino Unido', f:1, k:1.00, p:1, nota:'Transporte refrigerado'}],
+ 'SEN-12':[{id:'Kestrelmoor Sensors', pais:'Reino Unido', f:1, k:1.00, p:3, cierre:[11, 13], nota:'Homologado'},
+           {id:'Seelicht Sensorik', pais:'Suiza', f:1, k:1.12, p:2, nota:'Una semana menos y mayor precio'}],
+ 'PLT-16':[{id:'Skagvik Space', pais:'Dinamarca', f:1, k:1.00, p:3, nota:'Homologado'},
+           {id:'Ardenelle Space', pais:'Bélgica', f:1, k:0.90, p:3, ret:[4, 0, 3], nota:'Precio inferior'}],
+ 'PAN-60':[{id:'Soleryn Spatial', pais:'Francia', f:1, k:1.00, p:3, nota:'Homologado'},
+           {id:'Zonnevaal Space', pais:'Países Bajos', f:1, k:0.88, p:2, ret:[3, 0, 4], nota:'Precio inferior y plazo más corto'}],
+ 'CON-M3':[{id:'Montclarel Visserie', pais:'Francia', f:1, k:1.00, p:1, nota:'Proveedor único'}]};
 const EUS_CONTACTO = {
- 'Óptica Larrun':'Enara Mendizabal - Óptica Larrun', 'Vidrios Aitzgorri':'Gorka Beltran - Vidrios Aitzgorri', 'Espejos Jaizkibel':'Alazne Portu - Espejos Jaizkibel',
- 'Carbono Egiluze':'Xabier Lertxundi - Carbono Egiluze', 'Compuestos Ordunte':'Miriam Etxeandia - Compuestos Ordunte', 'Mecánica Oiz':'Joanes Aranburu - Mecánica Oiz', 'Adhesivos Lizarra':'Silvia Ochoa - Adhesivos Lizarra',
- 'Sensores Adarra':'Mattin Igartua - Sensores Adarra', 'Sensores Nerbioi':'Paula Gorostiza - Sensores Nerbioi', 'Plataformas Aralar':'Uxue Lizarraga - Plataformas Aralar', 'Plataformas Izki':'Roberto Saenz - Plataformas Izki',
- 'Solar Hondalea':'Eneko Zubiria - Solar Hondalea', 'Solar Urbasa':'Itziar Andueza - Solar Urbasa', 'Conectores Gorbeia':'Teresa Luna - Conectores Gorbeia',
+ 'Falkental Optik':'Annika Brehmer - Falkental Optik', 'Moravin Optika':'Tomáš Havelka - Moravin Optika', 'Aurelac Optique':'Camille Verdier - Aurelac Optique',
+ 'Nordvarg Komposit':'Elin Sandgren - Nordvarg Komposit', 'Valdarena Compositi':'Matteo Bellandi - Valdarena Compositi', 'Mecánica Oiz':'Joanes Aranburu - Mecánica Oiz', 'Thornmere Adhesives':'Oliver Whitcombe - Thornmere Adhesives',
+ 'Kestrelmoor Sensors':'Harriet Colwell - Kestrelmoor Sensors', 'Seelicht Sensorik':'Reto Amstalden - Seelicht Sensorik', 'Skagvik Space':'Mette Kjeldgaard - Skagvik Space', 'Ardenelle Space':'Luc Dehasse - Ardenelle Space',
+ 'Soleryn Spatial':'Étienne Marchal - Soleryn Spatial', 'Zonnevaal Space':'Sanne Verhoek - Zonnevaal Space', 'Montclarel Visserie':'Hélène Castaing - Montclarel Visserie',
  'Observatorio Izarraitz':'Haizea Urrestarazu - Observatorio Izarraitz', 'Agencia Costera Kantauri':'Daniel Cueto - Agencia Costera Kantauri',
  'Agrodatos Ebro':'Lucía Marín - Agrodatos Ebro', 'Instituto Klima':'Ander Etxezarreta - Instituto Klima'};
 const EUS_GENTE = {gerencia:'Maialen Etxaniz - Dirección', taller:'Oihan Zabala - Responsable de laboratorios', oficina:'Nahia Arrieta - Ingeniería', compras:'Ekaitz Salaberria - Compras', comercial:'Irati Olano - Comercial',
@@ -5441,7 +5442,7 @@ const EUS_CARTERAS = {
   B:{peds:[[3,10],[2,9],[2,12],[3,14],[5,12]],  extra:[2,19], ade:4},
   C:{peds:[[4,15],[2,10],[4,14],[3,15],[4,17]], extra:[3,18], ade:4},
   D:{peds:[[3,10],[5,7],[2,13],[3,15],[4,14]],   extra:[3,19], ade:4}}};
-const EUS_PROVEEDORES = 'El proveedor más barato no siempre cumple la fecha. La <b>puntualidad</b> de cada uno y sus <b>semanas de cierre</b> figuran en Planificación MRP, junto al nombre.<br><br><b>Espejo primario</b>: Óptica Larrun cierra de la semana 4 a la 6. Espejos Jaizkibel entrega una semana antes, con un precio un 16 % superior. Vidrios Aitzgorri es un 16 % más barato y suele retrasarse.<br><b>Sensor óptico</b>: Sensores Adarra cierra de la 11 a la 13. Sensores Nerbioi ahorra una semana con un precio un 12 % superior.<br><b>Tubo, plataforma y paneles</b>: hay un proveedor homologado y otro más barato que incumple fechas.<br><br>Lo que debía llegar durante un cierre se entrega al terminar este. Puede evitarse si se confirma antes o si se elige otro proveedor.';
+const EUS_PROVEEDORES = 'El proveedor más barato no siempre cumple la fecha. La <b>puntualidad</b> de cada uno y sus <b>semanas de cierre</b> figuran en Planificación MRP, junto al nombre.<br><br>Todas las compras se hacen a proveedores <b>extranjeros</b>, salvo la <b>optomecánica</b>, que se mecaniza en España.<br><br><b>Espejo primario</b>: Falkental Optik cierra de la semana 4 a la 6. Aurelac Optique entrega una semana antes, con un precio un 16 % superior. Moravin Optika es un 16 % más barato y suele retrasarse.<br><b>Sensor óptico</b>: Kestrelmoor Sensors cierra de la 11 a la 13. Seelicht Sensorik ahorra una semana con un precio un 12 % superior.<br><b>Tubo, plataforma y paneles</b>: hay un proveedor homologado y otro más barato que incumple fechas.<br><br>Lo que debía llegar durante un cierre se entrega al terminar este. Puede evitarse si se confirma antes o si se elige otro proveedor.';
 const EUS_EXTRA = {tipo:'pedido', de:'Lucía Marín - Agrodatos Ebro', asunto:'Nuevo contrato de cámaras, CT-3107',
  cuerpo:'Buenos días:<br><br>Necesitamos <b>@CANT@ cámaras CAQ-30</b>, ensayadas y calificadas, para la <b>semana @SEM@</b>. Se instalarán en satélites de otro integrador.<br><br><b>Nota de administración:</b> el contrato está dado de alta. Es necesario volver a lanzar el MRP. Al hacerlo se revisan también las existencias, por si ha habido bajas desde el último cálculo.'};
 const EUS_OPS_CADUCA = [
@@ -5604,7 +5605,7 @@ const SEM_REPETIR = 3, SEM_REALINEAR = 2, EJES = ['X', 'Y', 'Z'];
 const MANT = () => N_().taller && !EMP.sinMant;
 
 /* ------------------------------------------------ calendario de proveedores */
-const enCierre = (pr, w) => !!(pr.cierre && N_().prov && w >= pr.cierre[0] && w <= pr.cierre[1]);
+const enCierre = (pr, w) => !!(pr && pr.cierre && N_().prov && w >= pr.cierre[0] && w <= pr.cierre[1]);
 /* semana en que entrega lo pedido en w, segun lo que promete */
 const llegaCon = (pr, w) => enCierre(pr, w + pr.p) ? pr.cierre[1] + 1 : w + pr.p;
 /* ultima semana en que puede pedirse para tenerlo en la semana ll */
@@ -5622,8 +5623,8 @@ function avisaRetraso() {
 /* tabla de proveedores: quien puede entregar y cuando */
 function tablaProv() {
  if (!EMP.sinMant || !N_().prov) return ''; const F = FIN_(), n = Math.max(1, F - S.sem);
- return '<details class="pliega" open><summary>Calendario de proveedores</summary>' + tabla([['Ref.'], ['Proveedor'], ['Plazo', 'n'], ['Precio', 'n'], ['Fechas cumplidas', 'c'], ['Cierre', 'c'], ['Si se pide hoy, llega', 'c']],
-  ARTS().filter(a => (PROV[a] || []).length > 1).flatMap(a => PROV[a].map((p, i) => '<tr><td class="cod">' + (i ? '' : a) + '</td><td>' + p.id + '</td><td class="n">' + p.p + ' sem.</td><td class="n">' + eur(ART[a].precio * p.k) + ' €</td><td class="c">' + chip(p.ret ? puntual(p) : 'Todas', p.ret ? 'nara' : 'verde') + '</td><td class="c">' + (p.cierre ? 'Sem. ' + p.cierre.join(' a ') : '-') + '</td><td class="c">Sem. ' + llegaCon(p, S.sem) + '</td></tr>'))) + '</details>';
+ return '<details class="pliega" open><summary>Calendario de proveedores</summary>' + tabla([['Ref.'], ['Proveedor'], ['País'], ['Plazo', 'n'], ['Precio', 'n'], ['Fechas cumplidas', 'c'], ['Cierre', 'c'], ['Si se pide hoy, llega', 'c']],
+  ARTS().filter(a => PROV[a]).flatMap(a => PROV[a].map((p, i) => '<tr><td class="cod">' + (i ? '' : a) + '</td><td>' + p.id + '</td><td>' + p.pais + '</td><td class="n">' + p.p + ' sem.</td><td class="n">' + eur(ART[a].precio * p.k) + ' €</td><td class="c">' + chip(p.ret ? puntual(p) : 'Todas', p.ret ? 'nara' : 'verde') + '</td><td class="c">' + (p.cierre ? 'Sem. ' + p.cierre.join(' a ') : '-') + '</td><td class="c">Sem. ' + llegaCon(p, S.sem) + '</td></tr>'))) + '</details>';
 }
 
 /* ------------------------------------------------ mesas intercambiables */
@@ -6205,7 +6206,7 @@ function pantAlter() {
  let h = '<p class="nota">Permite estudiar una decisión antes de aplicarla. Las fechas se calculan con las existencias, las órdenes en curso' + (T_ ? ' y la capacidad de cada máquina' : '') + ', suponiendo que cada orden se lanza en cuanto es posible. ' + (EMP.sinMant ? 'No se tienen en cuenta retrasos de proveedor ni imprevistos futuros.' : 'No se tienen en cuenta averías ni rechazos futuros.') + '</p>';
  h += '<div class="alt2"><div class="aldc"><h3 class="sec">Decisiones</h3>';
  const com = N_().prov ? S.prop.filter(p => !p.hecha && p.tipo === 'com' && (PROV[p.art] || []).length > 1) : []; let algo = false;
- if (com.length) { algo = true; h += '<h4>Proveedor de las compras sin confirmar</h4>' + com.map(p => { const i = a.prov[p.id] !== undefined ? a.prov[p.id] : (p.prov || 0); return '<label class="alr"><span><b>' + p.art + '</b><small>' + ud(p.neta) + ' ud. para la semana ' + p.llega + '</small></span><select data-ac="altprov" data-id="' + p.id + '">' + PROV[p.art].map((x, k) => '<option value="' + k + '"' + (k === i ? ' selected' : '') + '>' + x.id + ', ' + x.p + ' sem., ' + eur(ART[p.art].precio * x.k) + ' €' + (x.f < 1 ? ', entregas incompletas' : '') + calendario(x) + '</option>').join('') + '</select></label>'; }).join(''); }
+ if (com.length) { algo = true; h += '<h4>Proveedor de las compras sin confirmar</h4>' + com.map(p => { const i = a.prov[p.id] !== undefined ? a.prov[p.id] : (p.prov || 0); return '<label class="alr"><span><b>' + p.art + '</b><small>' + ud(p.neta) + ' ud. para la semana ' + p.llega + '</small></span><select data-ac="altprov" data-id="' + p.id + '">' + PROV[p.art].map((x, k) => '<option value="' + k + '"' + (k === i ? ' selected' : '') + '>' + x.id + (x.pais ? ' (' + x.pais + ')' : '') + ', ' + x.p + ' sem., ' + eur(ART[p.art].precio * x.k) + ' €' + (x.f < 1 ? ', entregas incompletas' : '') + calendario(x) + '</option>').join('') + '</select></label>'; }).join(''); }
  const om = T_ ? S.of.filter(o => o.estado === 'Planificada' && ART[o.art].mesas) : [];
  if (om.length) { algo = true; h += '<h4>Mesa de cada orden</h4>' + om.map(o => '<label class="alr"><span><b>' + o.id + '</b><small>' + ud(o.cant) + ' ud. de ' + o.art + ' para la semana ' + o.prevista + '</small></span><select data-ac="altmesa" data-id="' + o.id + '">' + ART[o.art].mesas.map(m => '<option' + (((a.mesa || {})[o.id] || o.maq) === m ? ' selected' : '') + '>' + m + '</option>').join('') + '</select></label>').join(''); }
  if (T_) Object.keys(MAQ).forEach(m => { const L = colaDe(m); if (L.length < 2) return; algo = true;
