@@ -1085,6 +1085,35 @@ td .sec2.mini{color:var(--azul)} td .ppal:disabled{background:none;border-color:
 .tarjeta.alerta,.tarjeta.bien{border-color:var(--linea)}
 @media (min-width:1201px){.marco:not(.ancha) .lateral{max-height:calc(100vh - var(--hb,74px) - 32px);top:calc(env(safe-area-inset-top,0px) + var(--hb,74px) + 16px);overflow-y:auto;scrollbar-width:thin}}
 @media (max-width:700px){.fila-c{grid-template-columns:minmax(0,1fr) 56px}}
+/* ---- movil: cabecera en una linea, modulos abajo y tablas en fichas */
+#tabs{display:none} .utm{display:none} .sem .ss,.solom{display:none}
+@media (max-width:700px){
+ body:not(.guiado):has(#marco:not(.solo)){padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+ #marco:not(.solo)~#tabs{position:fixed;inset:auto 0 0;z-index:12;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--lienzo);border-top:1px solid var(--linea);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ body.guiado #tabs{display:none!important}
+ #tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border:0;border-radius:8px;background:none;color:var(--tinta);font:600 var(--l1)/1.2 var(--ui);cursor:pointer}
+ #tabs svg{width:22px;height:22px} #tabs .on{color:var(--azul);background:var(--celda)}
+ #tabs i{position:absolute;top:2px;left:calc(50% + 7px);min-width:18px;padding:0 5px;border-radius:9px;background:var(--linea);color:var(--tinta);font:700 var(--l1)/18px var(--mono);text-align:center} #tabs i.urge{background:var(--nara);color:var(--sobre)} #tabs i.punto{min-width:0;width:9px;height:9px;padding:0;top:6px;background:var(--nara)}
+ body:not(.guiado) #modulos{display:none}
+ body.mas:not(.guiado) #modulos{position:fixed;inset:auto 0 calc(61px + env(safe-area-inset-bottom,0px));z-index:11;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;max-height:calc(100dvh - 130px);overflow:auto;padding:10px 14px 14px;border-radius:14px 14px 0 0;box-shadow:0 0 0 100vmax rgba(6,14,25,.55)}
+ body.mas #modulos h3{display:block;grid-column:1/-1;margin:8px 4px 0} body.mas #modulos .mod{white-space:normal;min-height:44px;text-align:left} body.mas .utm{display:grid;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--linea)} .utm button{min-height:44px;min-width:0}
+ .barra .dentro{flex-wrap:nowrap;gap:9px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))} .barra .reloj{flex-wrap:nowrap;margin-left:auto;flex:none} .barra :is(#zoom,#busca,#tema,#atras){display:none}
+ .barra :is(#salirb,#avanzar){min-height:42px;white-space:nowrap} .barra #avanzar{padding:8px 11px}
+ .barra .logo{flex:0 1 84px;min-width:0;letter-spacing:0} .barra .logo .lg,.barra .logo .lg.alto,.barra .logo .lg.bajo{flex:1 1 0;min-width:0;height:34px} .barra .logo .lg svg{width:100%;height:100%}
+ .barra .sem{padding:0;background:none} .sem .sl{display:none} .sem .ss,.solom{display:inline}
+ .mesa>header .ruta{display:none} .marco:not(.solo){padding-top:10px}
+ .cuerpo :is(.ppal,.sec2,.mini:not(table),select),#pideP button,.filt button{min-height:42px}
+ .cuerpo .filt{overflow-x:auto;flex-wrap:nowrap} .filt button{white-space:nowrap}
+ table.fich,table.fich>tbody{display:block;width:100%} table.fich>thead{display:none}
+ table.fich>tbody>tr{display:flex;flex-wrap:wrap;gap:8px 12px;padding:11px 12px;margin:0 0 10px;border:1px solid var(--linea);border-radius:10px;background:var(--lienzo)} table.fich>tbody>tr.resto{display:none}
+ table.fich>tbody>tr>td{display:block;flex:1 1 42%;min-width:min-content;padding:0!important;border:0;background:none;text-align:left;white-space:normal;line-height:1.35} table.fich>tbody>tr>td:is(.n,.c){flex-basis:27%} table.fich>tbody>tr>td.n{white-space:nowrap}
+ table.fich>tbody>tr>td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font:500 var(--l1)/1.4 var(--ui);color:var(--suave);white-space:nowrap}
+ table.fich>tbody>tr>td:first-child{font-weight:700} table.fich>tbody>tr>td:empty,table.fich>tbody>tr>td:has(>button:only-child:disabled){display:none}
+ table.fich>tbody>tr>td:is([colspan],.des),table.fich>tbody>tr>td:has(select,button){flex-basis:100%;min-width:0} table.fich>tbody>tr>td :is(select,.sec2,.ppal){width:100%;max-width:none;min-width:0} table.fich>tbody>tr>td button+button{margin-top:8px}
+ .marco .tmrp table.fich>tbody>tr>td.des{display:none} .marco .tmrp table.fich>tbody>tr>td:has(select,button)::before{display:none} .masfi{width:100%;margin:2px 0 8px}
+}
+@media (max-width:374px){.barra .logo{display:none}}
+@media print{#tabs{display:none!important}}
 </style>
 <style>
 html { color-scheme: light dark; }
@@ -1134,6 +1163,7 @@ img { max-width: 100%; }
  </aside>
  <div id="portada"></div>
 </div>
+<nav id="tabs" aria-label="Módulos principales"></nav>
 <p class="pie">Simulación educativa para prácticas de aula: pedidos, clientes, precios y resultados ficticios. No está elaborada ni avalada por las empresas representadas ni por las organizaciones citadas como clientes.
  <button class="sec2" data-ac="profe">Vista de profesor</button></p>
 
@@ -5638,8 +5668,8 @@ function avisaRetraso() {
 /* tabla de proveedores: quien puede entregar y cuando */
 function tablaProv() {
  if (!EMP.sinMant || !N_().prov) return ''; const F = FIN_(), n = Math.max(1, F - S.sem);
- return '<details class="pliega" open><summary>Calendario de proveedores</summary>' + tabla([['Ref.'], ['Proveedor'], ['País'], ['Plazo', 'n'], ['Precio', 'n'], ['Fechas cumplidas', 'c'], ['Cierre', 'c'], ['Si se pide hoy, llega', 'c']],
-  ARTS().filter(a => PROV[a]).flatMap(a => PROV[a].map((p, i) => '<tr><td class="cod">' + (i ? '' : a) + '</td><td>' + p.id + '</td><td>' + p.pais + '</td><td class="n">' + p.p + ' sem.</td><td class="n">' + eur(ART[a].precio * p.k) + ' €</td><td class="c">' + chip(p.ret ? puntual(p) : 'Todas', p.ret ? 'nara' : 'verde') + '</td><td class="c">' + (p.cierre ? 'Sem. ' + p.cierre.join(' a ') : '-') + '</td><td class="c">Sem. ' + llegaCon(p, S.sem) + '</td></tr>'))) + '</details>';
+ return '<details class="pliega"' + (movil.matches ? '' : ' open') + '><summary>Calendario de proveedores</summary>' + tabla([['Ref.'], ['Proveedor'], ['País'], ['Plazo', 'n'], ['Precio', 'n'], ['Fechas cumplidas', 'c'], ['Cierre', 'c'], ['Si se pide hoy, llega', 'c']],
+  ARTS().filter(a => PROV[a]).flatMap(a => PROV[a].map((p, i) => '<tr><td class="cod">' + (i ? '<span class="solom">' + a + '</span>' : a) + '</td><td>' + p.id + '</td><td>' + p.pais + '</td><td class="n">' + p.p + ' sem.</td><td class="n">' + eur(ART[a].precio * p.k) + ' €</td><td class="c">' + chip(p.ret ? puntual(p) : 'Todas', p.ret ? 'nara' : 'verde') + '</td><td class="c">' + (p.cierre ? 'Sem. ' + p.cierre.join(' a ') : '-') + '</td><td class="c">Sem. ' + llegaCon(p, S.sem) + '</td></tr>'))) + '</details>';
 }
 
 /* ------------------------------------------------ mesas intercambiables */
@@ -6127,7 +6157,7 @@ const areaDe = id => (AREAS.find(a => a[1].includes(id)) || [''])[0];
 function menuAreas(M, area_ = x => areaDe(x[0]), cont_ = contador) {
  let area = null;
  return '<h2>Módulos</h2>' + M.map((x, i) => { const c = cont_(x[0]), a = area_(x), h = a !== area ? '<h3>' + a + '</h3>' : ''; area = a;
-  return h + '<button type="button" class="mod' + (vista === x[0] ? ' on' : '') + '" data-ac="ir" data-id="' + x[0] + '" data-k="m-' + x[0] + '"' + (vista === x[0] ? ' aria-current="page"' : '') + (i < 10 && !S.gm ? ' title="Tecla ' + (i + 1) % 10 + '"' : '') + '>' + (ICO_MOD[x[0]] || '') + '<span>' + x[1] + '</span>' + (c ? '<span class="cont' + (c.urge ? ' urge' : '') + '">' + c.n + '</span>' : '') + '</button>'; }).join('');
+  return h + '<button type="button" class="mod' + (vista === x[0] ? ' on' : '') + '" data-ac="ir" data-id="' + x[0] + '" data-k="m-' + x[0] + '"' + (vista === x[0] ? ' aria-current="page"' : '') + (i < 10 && !S.gm ? ' title="Tecla ' + (i + 1) % 10 + '"' : '') + '>' + (ICO_MOD[x[0]] || '') + '<span>' + x[1] + '</span>' + (c ? '<span class="cont' + (c.urge ? ' urge' : '') + '">' + c.n + '</span>' : '') + '</button>'; }).join('') + utiles();
 }
 /* el lateral se pliega. Sin eleccion previa, abierto si la pantalla es ancha; en
    el tutorial, siempre abierto */
@@ -6204,8 +6234,56 @@ function fijaCab() {
  const L = [...document.querySelectorAll('#mesa .rodillo')].filter(r => !r.closest('.doc'));
  L.forEach(r => r.classList.remove('cabe'));
  if (innerWidth > 1200) L.filter(r => r.clientWidth && r.scrollWidth <= r.clientWidth + 1).forEach(r => r.classList.add('cabe'));
+ fichas();
 }
 addEventListener('resize', fijaCab); document.addEventListener('toggle', fijaCab, true);
+/* ===============================  version para movil (700 px o menos)  */
+/* Solo cambia la presentacion: barra de modulos abajo, tablas en fichas y
+   herramientas en el menu. En pantallas mayores nada de esto actua. */
+const movil = matchMedia('(max-width:700px)');
+const TAB_COR = {panel:'Panel', correo:'Correo', pedidos:'Pedidos', mrp:'MRP', avisos:'Avisos', ordenes:'Órdenes', equipos:'Equipos', causa:'Causas', tpm:'Autónomo'};
+const TAB_PREF = () => S.gm ? ['panel', 'correo', 'avisos', 'ordenes', 'equipos', 'causa', 'tpm'] : ['panel', 'correo', 'pedidos', 'mrp'];
+function cierraMas() { document.body.classList.remove('mas'); const b = $('#tabs [data-ac=mas]'); if (b) b.setAttribute('aria-expanded', 'false'); }
+function pintaTabs(M, cont_ = contador) {
+ if (!movil.matches) { $('#tabs').innerHTML = ''; cierraMas(); return; }
+ const T = TAB_PREF().filter(id => M.some(x => x[0] === id)).slice(0, 4), fuera = M.filter(x => !T.includes(x[0])), ab = document.body.classList.contains('mas');
+ const cta = c => c ? '<i class="cont' + (c.urge ? ' urge' : '') + '">' + c.n + '</i>' : '';
+ pone($('#tabs'), T.map(id => '<button type="button" data-ac="ir" data-id="' + id + '" data-k="t-' + id + '"' + (vista === id ? ' class="on" aria-current="page"' : '') + '>' + (ICO_MOD[id] || '') + '<span>' + TAB_COR[id] + '</span>' + cta(cont_(id)) + '</button>').join('')
+  + '<button type="button" data-ac="mas" data-k="t-mas" aria-controls="modulos" aria-expanded="' + ab + '"' + (T.includes(vista) ? '' : ' class="on"') + '><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.8"/><circle cx="10" cy="10" r="1.8"/><circle cx="16" cy="10" r="1.8"/></svg><span>Más</span>'
+  + (fuera.some(x => (cont_(x[0]) || {}).urge) ? '<i class="punto" title="Hay tareas pendientes"></i>' : '') + '</button>');
+}
+/* botones de la cabecera que en el movil pasan al menu Más */
+const utiles = () => '<div class="utm">' + [['atras', 'Deshacer la semana', historia.length && !$('#atras').hidden], ['busca', 'Buscar', true], ['zoom', 'Cambiar tamaño del texto', true], ['tema', 'Cambiar claro u oscuro', true]].filter(x => x[2]).map(x => '<button type="button" class="sec2" data-ac="toca" data-id="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+/* una tabla que no cabe se muestra en fichas, con el nombre de cada columna.
+   Las de calendario y las comparativas conservan su forma */
+const FICHAS = 12; let fichasTodo = '';
+function fichas() {
+ document.querySelectorAll('#mesa table.fich').forEach(t => { t.classList.remove('fich'); t.querySelectorAll('tr.resto').forEach(r => r.classList.remove('resto')); });
+ document.querySelectorAll('#mesa .masfi').forEach(b => b.remove());
+ if (!movil.matches || !S) return;
+ [...document.querySelectorAll('#mesa .rodillo>table')].forEach((t, k) => {
+  const r = t.parentElement;
+  if (t.matches('.cal,.csis,.gs1') || t.closest('.doc') || !t.tHead || t.tHead.rows.length !== 1 || !r.clientWidth || r.scrollWidth <= r.clientWidth + 2) return;
+  const C = [...t.tHead.rows[0].cells].map(c => c.textContent.trim()), cl = vista + k; let n = 0;
+  [...t.tBodies].forEach(b => [...b.rows].forEach(f => {
+   if (f.classList.contains('porq')) { if (n > FICHAS && fichasTodo !== cl) f.classList.add('resto'); return; }
+   n++; if (n > FICHAS && fichasTodo !== cl) f.classList.add('resto');
+   [...f.cells].forEach((c, i) => { if (c.colSpan === 1) c.dataset.l = C[i] || ''; }); }));
+  t.classList.add('fich');
+  if (n > FICHAS && fichasTodo !== cl) r.insertAdjacentHTML('beforeend', '<button type="button" class="sec2 masfi" data-ac="masfi" data-id="' + cl + '">Mostrar las ' + (n - FICHAS) + ' restantes</button>');
+ });
+}
+/* devuelve true si la accion es solo del movil */
+function accionMovil(ac, id) {
+ if (ac === 'mas') { const a = document.body.classList.toggle('mas'); $('#tabs [data-ac=mas]').setAttribute('aria-expanded', a); return true; }
+ if (ac === 'toca') { cierraMas(); $('#' + id).click(); return true; }
+ if (ac === 'masfi') { fichasTodo = id; fichas(); return true; }
+ if (ac === 'ir') fichasTodo = '';
+ return false;
+}
+document.addEventListener('click', e => { if (document.body.classList.contains('mas') && !e.target.closest('#tabs [data-ac=mas],.utm') && (!e.target.closest('#modulos') || e.target.closest('.mod'))) cierraMas(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cierraMas(); });
+movil.addEventListener('change', () => { if (S && !profe) pinta(); });
 /* =============================================  comparar alternativas  */
 const altV = () => S.alt || (S.alt = {prio:{}, prov:{}, prev:{}, mesa:{}});
 /* ordenes que todavia se pueden mover en cada maquina, con las propuestas sin confirmar */
@@ -7188,7 +7266,7 @@ function pintaGM() {
  $('#barra').hidden = false; $('#modulos').hidden = false; $('#mesa0').hidden = false; $('#lateral').hidden = true; $('#latb').hidden = true;
  const M = menuGM(), m = M.find(x => x[0] === vista) || M[0], F = kFin(); vista = m[0];
  $('#logo').innerHTML = cabLogo();
- $('#nivn').textContent = KOS_NIV[S.nivel].nom + ' ' + S.car + (S.nombre ? ', ' + S.nombre : ''); $('#semana').innerHTML = kPr() ? 'Ejercicios' : 'Semana <b>' + S.sem + '</b> de ' + F;
+ $('#nivn').textContent = KOS_NIV[S.nivel].nom + ' ' + S.car + (S.nombre ? ', ' + S.nombre : ''); $('#semana').innerHTML = kPr() ? 'Ejercicios' : rotSem(F);
  pone($('#semanas'), kPr() ? '' : Array.from({length:F}, (_, i) => { const w = i + 1, l = kEqs().filter(t => KEQ[t].lim === w), p = kAv() && w === SEMP; return '<i class="' + (w < S.sem ? 'ya' : w === S.sem ? 'hoy' : '') + '" title="Semana ' + w + (l.length ? ': límite de ' + l.join(' y ') : '') + (p ? ': parada programada' : '') + '">' + (l.length ? '<u class="' + (S.venc.includes(l[0]) ? 'r' : S.eq[l[0]].hecho ? 'v' : 'n') + '"></u>' : '') + '</i>'; }).join(''));
  $('#atras').hidden = !historia.length || kPr(); $('#avanzar').hidden = kPr(); $('#avanzar').disabled = S.cerrado; $('#avanzar').textContent = S.cerrado ? 'Ejercicio cerrado' : 'Cerrar semana ›';
  $('#ruta').textContent = m[2]; $('#titulo').textContent = m[1];
@@ -7197,7 +7275,7 @@ function pintaGM() {
  pone($('#mesa'), (aviso || '') + (vista === 'correo' ? PANTALLAS.correo() : KPAN[vista]()) + pieTemario(vista), otra);
  if (otra) { const y = $('#mesa0').getBoundingClientRect().top, b = $('#barra').offsetHeight; if (y < b) window.scrollTo(0, Math.max(0, scrollY + y - b - 16)); }
  aviso = null; const pp = $('#pideP'); if (pp) pp.innerHTML = '';
- pone($('#modulos'), menuAreas(M, x => x[2], contaGM)); altoBarra(); fijaCab();
+ pone($('#modulos'), menuAreas(M, x => x[2], contaGM)); pintaTabs(M, contaGM); altoBarra(); fijaCab();
  guarda(); kArranca3();
 }
 let kFalla3 = false;
@@ -7338,6 +7416,7 @@ function avisaBeta() {
 
 /* salir de la empresa sin perder nada: el ejercicio queda guardado y la portada ofrece continuarlo.
    «Cambiar de nivel», en cambio, lo descarta */
+const rotSem = f => 'Sem<span class="sl">ana</span><span class="ss">.</span> <b>' + S.sem + '</b><span class="sl"> de </span><span class="ss">/</span>' + f;
 function salEmpresa() { if (!S) return; autoFin(); guarda(); S = null; profe = false; empSel = null; aviso = null; pinta(); scrollTo(0, 0); }
 
 function portada() {
@@ -7471,7 +7550,7 @@ function pinta() {
  pintaLateral();
  $('#logo').innerHTML = cabLogo();
  $('#nivn').textContent = (S.caso ? 'Caso práctico' : N_().nom) + (S.caso || N_().tutorial ? '' : ' ' + (S.car || 'A')) + (S.rep ? ', repetición' : '') + (S.nombre ? ', ' + S.nombre : '');
- $('#semana').innerHTML = 'Semana <b>' + S.sem + '</b> de ' + FIN_();
+ $('#semana').innerHTML = rotSem(FIN_());
  const PS = previsiones();
  pone($('#semanas'), Array.from({length:FIN_()}, (_, k) => { const w = k + 1, q = S.peds.filter(p => p.sem === w);
   const col = p => p.servido ? 'v' : !S.prop ? '' : p.sem < S.sem || tono(p, PS[p.num]) === 'rojo' ? 'r' : tono(p, PS[p.num]) === 'pend' ? '' : PS[p.num].estado === 'verde' ? 'v' : 'n';
@@ -7497,7 +7576,7 @@ function pinta() {
  if (vista === 'bom' && !parte) arrancaDesp();
  aviso = null; pintaPide(); marcaPista(false);
 
- pone($('#modulos'), menuAreas(M)); fijaCab();
+ pone($('#modulos'), menuAreas(M)); pintaTabs(M); fijaCab();
 
  guarda();
  pone($('#kpi'), kpis());
@@ -7524,6 +7603,7 @@ document.addEventListener('click', e => {
  const b = e.target.closest('[data-ac]'); if (!b) return;
  const ac = b.dataset.ac, id = b.dataset.id;
  if (ac === 'fuera') { salEmpresa(); return; }
+ if (accionMovil(ac, id)) return;
  if (S && S.gm && accionGM(ac, id, b)) return;
  if (accionNueva(ac, id)) return;
  if (ac === 'empresa') { empSel = id; cargaEmpresa(id); }
