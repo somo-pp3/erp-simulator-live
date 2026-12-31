@@ -952,6 +952,8 @@ body.guiado{padding-bottom:340px} body.guiado .guia{display:none}
 .vley{display:flex;flex-wrap:wrap;gap:4px 22px;margin:4px 0 12px;font-size:var(--l3)} .vley i{display:inline-block;width:26px;height:0;border-top:3px solid var(--azul);vertical-align:middle;margin-right:7px} .vley i.c0{border-top:3px dashed var(--suave)}
 .vgraf.psd path.p_gevs{stroke:#1F7FA8} .vgraf.psd path.p_spx{stroke:#D08A00} .vgraf.psd path{opacity:.6} .vgraf.psd path.on{opacity:1;stroke-width:3.6} .vgraf.psd path.mas{stroke-dasharray:7 5;stroke-width:2.2} .vley i.mas{border-top-style:dashed} .vley i.p_gevs{border-top-color:#1F7FA8} .vley i.p_spx{border-top-color:#D08A00}
 .inter{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 12px} .inter figure{margin:0} .inter img{display:block;width:220px;max-width:100%;height:auto;border-radius:8px} .inter figcaption{font-size:var(--l3);color:var(--suave);margin-top:5px;max-width:220px}
+.agsv{display:flex;gap:3px;margin:0 0 12px;min-width:max-content} .agsv span{flex:1 0 44px;height:46px;border:1px solid var(--linea);border-radius:5px;padding:3px 5px;font-size:var(--l3);font-weight:700;background:var(--lienzo)} .agsv small{display:block;font-size:var(--l3);font-weight:400;color:var(--suave)} .agsv .res{background:color-mix(in srgb,var(--azul) 20%,var(--lienzo));border-color:var(--azul)} .agsv .cur{background:color-mix(in srgb,var(--mora) 22%,var(--lienzo));border-color:var(--mora)}
+.ejes{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border:1px solid var(--linea);border-radius:8px;padding:10px 14px;margin:0 0 12px} .ejes small{display:block;color:var(--suave);font-size:var(--l3)} .ejb{display:flex;flex-wrap:wrap;gap:8px;align-items:center} .inter.chi img{width:120px} .infl{margin:12px 0 8px} .nw{white-space:nowrap} .rodillo+.infl{margin-top:14px}
 .ensa h5{margin:14px 0 6px;font-size:var(--l4)} .selp{font:inherit;padding:4px 6px;border:1px solid var(--linea);border-radius:6px;background:var(--lienzo);color:var(--tinta)}
 .edic{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px} .edic label{font-weight:700} .edic input{width:92px;font:inherit;padding:7px 10px;border:1px solid var(--linea);border-radius:6px;background:var(--lienzo);color:var(--tinta)} .edic small{color:var(--suave);font-size:var(--l3)} .emsg{color:var(--rojo);margin:0 0 10px}
 .conmet{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:0 14px;align-items:start;grid-template-rows:auto auto 1fr} .conmet>*{grid-column:1;min-width:0} .conmet>.metp{grid-column:2;grid-row:1 / span 3}
@@ -1776,7 +1778,7 @@ function nuevoEstado(emp, nivel, car) {
       maq:{}, prev:{}, inc:[], errSec:0, errVistos:{}, cerrado:false, recargo:0,
       buzon:[], sel:null, nCor:0, porque:nivel !== 'avanzado', serie:{}, plan0:null, resp:{},
       insp:[], nInsp:0, met:{}, rig:{}, rechazos:0, reg:[]};
- if (N.recep) Object.assign(S, {ret:{}, riesgo:[], ens:{}, lotes:[]});   /* recep.js */
+ if (N.recep) Object.assign(S, {ret:{}, riesgo:[], ejes:{}, lotes:[]});   /* recep.js */
  for (const k in ART) { if (S.lotes && ART[k].cad && ART[k].ini) S.lotes.push({art:k, cant:ART[k].ini, ent:0, cad:N.caduca, doc:'Existencias iniciales'});
   S.stock[k] = ART[k].ini; S.pmp[k] = ART[k].precio || ART[k].val || 0; }
  for (const m in MAQ) { S.maq[m] = {libre:0, averiada:0, hist:[],
@@ -1988,7 +1990,7 @@ function actaTexto(a) {
 const eur = n => {
  if (typeof n !== 'number' || !isFinite(n)) return '—';
  /* mismo criterio que ud(): se agrupa desde el millar, también con cuatro cifras */
- const neg = n < 0, x = Math.abs(n);
+ const neg = n < 0, x = Math.round(Math.abs(n) * 100) / 100;
  const dec = (Math.round(x * 100) % 100).toString().padStart(2, '0');
  return (neg ? '-' : '') + ud(Math.floor(x)) + ',' + dec;
 };
@@ -2267,6 +2269,7 @@ function lanzaOf(of) {
   if (!S.errVistos[of.id]) { S.errVistos[of.id] = 1; S.errSec++; }
   return {t:'No es posible lanzar ' + of.id, m:'Se necesitan <b>' + ud(f[0].nec) + ' ud. de '
     + f[0].art + '</b> y las existencias son <b>' + ud(f[0].hay) + '</b>. Una orden de fabricación solo puede lanzarse cuando todo el material está disponible en almacén.'}; }
+ const vr = vetoRes(of); if (vr) return vr;
  if (N_().taller) {
   const m = S.maq[of.maq];
   if (m.averiada > S.sem) return {t:'La máquina ' + of.maq + ' está averiada',
@@ -2294,6 +2297,7 @@ function lanzaOf(of) {
  return null;
 }
 function cierraOf(of) {
+ const fe = faltanEjes(of); if (fe.length) return {t:'Faltan ejes por ensayar en ' + of.id, m:'El parte se cierra con el ensayo completo. ' + (fe.length > 1 ? 'Quedan los ejes <b>' : 'Queda el eje <b>') + fe.join(', ') + '</b>, en Recepción y ensayos.'};
  apuntaReg('f', of.id);
  if (noSupera(of)) return;
  let coste = 0, cant = of.cant;
@@ -2423,7 +2427,7 @@ function pendientes() {
  }
  /* con capacidad finita solo entra UNA por maquina, asi que contar todas las
     que tienen material seria prometer al alumno algo que no puede hacer */
- const listas = S.of.filter(o => o.estado === 'Planificada' && !falta(o).length
+ const listas = S.of.filter(o => o.estado === 'Planificada' && !falta(o).length && !vetoRes(o)
    && (!N_().taller || (((S.maq[o.maq] || {}).libre || 0) <= S.sem
        && ((S.maq[o.maq] || {}).averiada || 0) <= S.sem)));
  const lanza = N_().taller
@@ -2431,14 +2435,16 @@ function pendientes() {
    : listas.length;
  if (lanza) L.push({n:lanza, t: lanza === 1 ? 'orden de fabricación con material y máquina disponibles, sin lanzar' : 'órdenes de fabricación con material y máquina disponibles, sin lanzar',
    ir:'fabricacion'});
- const partes = S.of.filter(o => o.estado === 'En curso' && S.sem >= o.llega).length;
+ const partes = S.of.filter(o => o.estado === 'En curso' && S.sem >= o.llega && !faltanEjes(o).length).length;
  if (partes) L.push({n:partes, t: partes === 1 ? 'parte de trabajo terminado, pendiente de cierre'
    : 'partes de trabajo terminados, pendientes de cierre', ir:'fabricacion'});
  const exp = S.peds.filter(x => !x.servido && S.stock[x.art] >= x.cant).length;
  if (exp) L.push({n:exp, t: exp === 1 ? 'pedido disponible para expedir'
    : 'pedidos disponibles para expedir', ir:'pedidos'});
  const en = ensPend().length;
- if (en) L.push({n:en, t:en === 1 ? 'ensayo de vibración sin dictamen' : 'ensayos de vibración sin dictamen', ir:'ensayo'});
+ if (en) L.push({n:en, t:en === 1 ? 'conjunto con ejes de vibración por ensayar' : 'conjuntos con ejes de vibración por ensayar', ir:'ensayo'});
+ const sr = sinRes().length;
+ if (sr) L.push({n:sr, t:sr === 1 ? 'orden próxima sin reserva de la mesa de vibración' : 'órdenes próximas sin reserva de la mesa de vibración', ir:'ensayo'});
  const cor = S.buzon.filter(c => c.pregunta && !S.resp[c.id]).length;
  if (cor) L.push({n:cor, t: cor === 1 ? 'correo pendiente de respuesta'
    : 'correos pendientes de respuesta', ir:'correo'});
@@ -2506,6 +2512,7 @@ function cierraSemana() {
  desgasta();
  S.sem++;
  bajaCaducados();
+ revisaRes();
  avisaRetraso();
  S.oc.filter(o => o.estado === 'Confirmada' && o.llega <= S.sem).forEach(recibeOC);
  S.inc.filter(i => !i.hecha && i.sem === S.sem).forEach(i => {
@@ -4406,10 +4413,10 @@ fabricacion: () => {
   S.of.map(o => {
    let b = '';
    if (o.estado === 'Planificada')
-    b = '<button class="sec2 mini" data-ac="lof" data-id="' + o.id + '">Lanzar</button>';
+    b = pideRes(o) && o.res !== S.sem ? '<button class="sec2 mini" data-ac="ir" data-id="ensayo">' + (o.res ? 'Reserva, sem. ' + o.res : 'Reservar mesa') + '</button>' : '<button class="sec2 mini" data-ac="lof" data-id="' + o.id + '">Lanzar</button>';
    else if (o.estado === 'En curso')
     b = S.sem >= o.llega
-     ? '<button class="ppal mini" data-ac="cof" data-id="' + o.id + '">Cerrar parte</button>'
+     ? faltanEjes(o).length ? '<button class="ppal mini" data-ac="ir" data-id="ensayo">Ensayar los ejes</button>' : '<button class="ppal mini" data-ac="cof" data-id="' + o.id + '">Cerrar parte</button>'
      : '<span class="peq">Termina en la sem. ' + o.llega + '</span>';
    return '<tr><td class="cod">' + o.id + (puesto(o) ? '<small class="puesto">Posición ' + puesto(o) + ' en ' + o.maq + '</small>' : '') + '</td><td class="cod">' + o.art + '</td><td class="n">'
     + ud(o.cant) + '</td><td class="peq">'
@@ -4681,7 +4688,12 @@ function casosPista() {
    'Módulo Planificación MRP, columna Lanzar y botones de confirmación.',
    (ya.length === 1 ? 'Hay <b>una propuesta</b> cuya' : 'Hay <b>' + ya.length + ' propuestas</b> cuya') + ' semana de lanzamiento ha llegado o ha vencido. Hasta su confirmación, la propuesta no se comunica ni al proveedor ni al taller, y cada semana de demora se suma al plazo.' + (N_().val ? ' La compra posterior a esa semana lleva un recargo del 20 %.' : ''));
  }
- const ci = S.of.filter(o => o.estado === 'En curso' && S.sem >= o.llega);
+ const ej = ensPend(), sr = sinRes();
+ if (ej.length) pon('ejes', 'Ejes de vibración por ensayar', '¿Está completo el ensayo del conjunto que ocupa la mesa de vibración?', 'ensayo', '[data-ac=eneje]',
+  'Módulo Recepción y ensayos, apartado Ensayo por ejes.', 'A <b>' + ej[0].id + '</b> le ' + (faltanEjes(ej[0]).length > 1 ? 'faltan los ejes ' : 'falta el eje ') + faltanEjes(ej[0]).join(', ') + '. El parte solo puede cerrarse con los tres ensayados, y mientras tanto el producto no puede entregarse.');
+ if (sr.length) pon('reserva', 'Mesa de vibración sin reservar', '¿Tienen turno en la mesa de vibración todas las órdenes que van a necesitarla?', 'ensayo', '[data-ac=resv]',
+  'Módulo Recepción y ensayos, apartado de reservas de la mesa de vibración.', '<b>' + sr.map(o => o.id).join(', ') + '</b> ' + (sr.length > 1 ? 'no tienen' : 'no tiene') + ' reserva. Conviene elegir la primera semana con el material disponible y dar preferencia al contrato con la entrega más próxima.');
+ const ci = S.of.filter(o => o.estado === 'En curso' && S.sem >= o.llega && !faltanEjes(o).length);
  if (ci.length) pon('parte', 'Parte pendiente de cierre', '¿Hay órdenes terminadas en el taller que todavía no figuren en almacén?', 'fabricacion', '[data-ac=cof]',
   'Módulo Órdenes de fabricación, órdenes que han alcanzado su semana de terminación.',
   '<b>' + ci.map(o => o.id).join(', ') + '</b> ' + (ci.length > 1 ? 'han' : 'ha') + ' finalizado. El producto no entra en almacén hasta que se cierra el parte. Conviene cerrarlo antes de lanzar otras órdenes, ya que puede aportar el material que necesitan.');
@@ -4689,7 +4701,7 @@ function casosPista() {
  if (ex) pon('expedir', 'Pedido disponible para expedir', '¿Hay producto terminado en almacén pendiente de expedir?', 'pedidos', '[data-ac=exp][data-id="' + ex.num + '"]',
   'Módulo Pedidos de cliente: comparar la cantidad pedida con las existencias.',
   'En almacén hay ' + ud(S.stock[ex.art]) + ' ud. de ' + ex.art + ' y <b>' + ex.num + '</b> pide ' + ud(ex.cant) + '. La fecha de entrega que se valora es la del albarán.');
- const li = S.of.filter(o => o.estado === 'Planificada' && !falta(o).length && libre(o.maq));
+ const li = S.of.filter(o => o.estado === 'Planificada' && !falta(o).length && libre(o.maq) && !vetoRes(o));
  const co = N_().taller && li.find(o => li.some(x => x !== o && x.maq === o.maq));
  if (co) { const g = li.filter(o => o.maq === co.maq), u = (S.maq[co.maq] || {}).ultimo;
   pon('orden', 'Secuencia de lanzamiento', 'En ' + co.maq + ' hay varias órdenes en espera. ¿Con qué criterio debe elegirse la primera?', 'fabricacion', 'th:Máquina',
@@ -4799,10 +4811,12 @@ function pista() {
           : '')
     + 'No se requiere ninguna acción en el módulo de compras.', reloj);
   }
+  if (vetoRes(plan)) return caja(3, 'Reservar la mesa de vibración', 'El material de ' + plan.id + ' está disponible. ' + vetoRes(plan).m, ir('ensayo', 'Ir a Recepción y ensayos'));
   return caja(3, 'Lanzar la orden de fabricación',
    'El material está disponible. Al lanzar ' + plan.id + ', el almacén descuenta los componentes y la orden pasa a estar en curso.', ir('fabricacion', 'Ir a \u00d3rdenes de fabricaci\u00f3n'));
  }
  const curso = S.of.find(o => o.estado === 'En curso');
+ if (curso && S.sem >= curso.llega && faltanEjes(curso).length) return caja(4, 'Ensayar los tres ejes de ' + curso.id, 'El conjunto está preparado en la mesa de vibración. Hay que ensayar los ejes ' + faltanEjes(curso).join(', ') + ' antes de cerrar el parte.', ir('ensayo', 'Ir a Recepción y ensayos'));
  if (curso) return S.sem >= curso.llega
   ? caja(4, 'Cerrar el parte de ' + curso.id,
      'La fabricación ha finalizado. Al cerrar el parte entran en almacén '
@@ -5343,8 +5357,9 @@ EMPRESAS.talde = Object.assign({}, EMPRESAS.talde, {dib:CBN_DIB, art:CBN_ART, bo
    la camara de observacion, que se vende suelta o dentro de un satelite completo.
    No hay mantenimiento (sinMant). Las decisiones propias son el proveedor, con su
    calendario y su puntualidad, la mesa de cada orden y los imprevistos de recepcion.
-   Mesas, calendarios, caducidad, recuento y ensayos estan en recep.js. Precios,
-   plazos, masas y rigideces son datos de ejemplo. */
+   Mesas, calendarios, caducidad, recuento y ensayos estan en recep.js. Los precios
+   siguen el orden de magnitud real indicado por el profesor (sensor, optomecánica y espejo
+   secundario, estimados). Plazos, masas y rigideces son datos de ejemplo. */
 /* logotipo facilitado por el profesor y pasado a trazo */
 const EUS_LOGO = {w:2034.1, h:300, bajo:true, d:'M232 5.3 231.1 6.5 231.1 196.4 232.3 209.3 237 230.2 241.7 242.6 247.3 252.6 255.5 264.1 266.1 274.4 277 282.3 295.3 291.5 308.2 295.6 317.4 297.6 338.6 300 350.6 300 369.8 297.9 384.5 294.4 393 291.5 405.7 285.6 412.8 281.5 427.2 270 439.3 255.5 445.1 245.8 450.7 233.5 453.4 226.1 456.9 210.8 458.7 191.7 458.4 5.9 457.5 5.3 411 5.3 409.5 6.8 409.5 190.5 408.6 200.2 406.9 208.4 403.6 218.4 397.4 229.9 391.3 237.6 383.3 244.7 374.2 250 362.1 254.4 349.8 256.4 338.6 256.4 325.6 254.4 316.2 251.1 307.4 246.4 300.3 241.1 293.8 234.3 287.9 226.1 284.4 219 280.3 205.8 278.8 192.8 278.8 6.2 277.3 5zM746.3 4.4 745.7 5.3 746 296.2 746.9 296.8 794 296.8 795.2 296.2 795.5 201.1 797.3 193.4 799.6 188.4 803.1 183.4 811.1 176.3 816.1 173.7 822.9 171.3 829 170.2 837.3 170.2 847.6 172.8 853.8 175.8 860.5 180.5 865.6 185.8 877.6 204 934.4 296.2 935.6 296.8 995.7 296.5 996 295 923.3 181.9 899.7 144 900.6 140.7 975.1 23.6 984.8 7.1 985.1 5 983.9 4.4 931.2 4.4 930 5 865.8 107.5 858.5 115.1 848.5 121 837.3 123.9 828.5 123.9 823.7 123.4 817.6 121.3 808.4 115.7 800.8 107.2 796.4 96.9 795.5 91.9 795.2 4.7 794.6 4.1zM0.6 4.7 0 6.2 0.3 295.9 1.5 296.8 196.7 296.5 197.3 295.3 197.3 255.3 196.4 253.8 84.8 253.5 78.9 252.3 71.5 249.1 67.4 246.4 61.8 241.4 58.3 237 53 225.8 51.2 219.9 50.6 214.3 51.2 201.1 53.6 192.8 57.1 185.5 60.1 181.4 66.2 175.5 70.7 172.5 77.1 169.6 84.8 167.8 175.5 167.8 177.2 166 177.2 128.4 176.3 127.2 84.5 126.9 77.7 125.7 73 123.9 63.3 117.5 59.2 113.1 55.3 106.9 52.1 98.6 50.6 90.4 50.9 82.1 52.4 75.4 58 63.6 63.9 57.1 69.2 53.3 76 50 84.2 48 194.9 47.7 195.8 46.8 196.1 37.1 195.8 5.3 194.3 4.1 2.4 4.1zM1777 4.4 1776.4 9.1 1776.7 41.8 1777.6 42.7 1792.6 44.2 1806.8 46.8 1825.9 53.3 1838 59.5 1849.5 67.4 1859.5 76.3 1870.7 89.5 1876.8 99.8 1881 108.3 1884.5 118.6 1886.6 126.9 1888.3 141.6 1888.3 295 1890.1 296.8 1936.6 296.5 1937.5 295 1937.2 65.4 1937.8 60.9 1940.7 53.6 1945.1 48.6 1951.6 44.7 1956.6 43.3 2033.2 42.7 2034.1 40.6 2034.1 10.6 2033.5 4.4 2032.3 3.8 1791.5 3.8zM1633.1 4.4 1513.2 295.9 1514.1 296.8 1563.3 296.8 1564.8 295.6 1596.6 215.8 1604.8 197 1616 168.4 1620.1 160.2 1628.4 149.9 1637.8 142.8 1651.3 137.5 1659.3 136.3 1664.9 136.3 1676.9 138.4 1687.8 143.4 1694.3 148.1 1699 152.8 1705.5 161.3 1714 180.5 1760.8 295.9 1762 296.8 1812.4 296.5 1812.7 295 1772.9 197.5 1767.3 185.5 1694.6 5.3 1693.4 4.1 1636.3 3.8zM1359 2.1 1339.5 7.1 1324.8 13.2 1318.6 16.8 1307.2 25 1300.4 31.8 1293.6 40.9 1286.6 55.1 1283.6 63.9 1281.6 73.9 1281 81.8 1281.3 96 1283.3 107.2 1286.3 116 1291.6 126.3 1300.1 136.9 1310.1 145.4 1321.9 152.2 1333.7 156.9 1350.4 161.9 1397.8 171.3 1420.2 176.9 1432 181.4 1438.8 185.5 1447.6 194 1452 202.8 1453.8 210.5 1453.8 218.2 1451.7 227.6 1448.5 234.9 1444.4 240.5 1438.5 246.1 1430.5 251.1 1420.5 255.5 1410.8 258.2 1400.2 259.7 1389.3 260 1376.3 258.5 1363.4 255.3 1349.9 248.8 1340.4 242 1333.7 234.9 1329.8 229.3 1325.4 220.2 1323.1 212 1321.9 203.7 1320.4 202 1277.1 202.3 1276.3 203.4 1276.3 208.4 1278.3 223.2 1284.8 242.6 1294.8 259.7 1307.2 272.6 1322.5 283.2 1334.8 289.1 1346.3 293.2 1367.2 297.9 1377.5 299.1 1393.7 299.7 1410.5 298.5 1423.2 296.5 1442.3 290.9 1462.3 280.9 1473.5 272.3 1480.6 265 1487.6 255.8 1493.2 245.5 1496.2 238.5 1500.3 220.2 1500.9 207.9 1500 197.3 1498.2 188.1 1495.3 179.3 1488.5 167.2 1484.4 161.9 1477.9 155.4 1469.4 149 1456.7 141.9 1445.8 137.8 1429.3 133.1 1409.3 128.7 1382.5 123.9 1362.2 119.2 1351.6 115.4 1344.8 111.9 1336.3 105.1 1331.6 98.9 1329.8 95.1 1327.8 87.1 1327.8 78 1329.2 70.1 1332.5 62.7 1335.7 58 1340.4 53.3 1347.8 48 1352.2 45.6 1361.6 42.4 1374.3 40 1381.6 39.7 1395.8 40.3 1409 43 1417 45.6 1428.8 52.4 1437.9 60.9 1442.9 68 1447 77.1 1449.7 88.9 1451.1 89.8 1493.8 89.8 1495 88.9 1495.3 87.1 1493.5 73.6 1490.6 63.3 1486.5 53.3 1477.9 39.5 1465 25.6 1450.2 15.6 1433.5 7.9 1422.9 4.7 1410.2 2.1 1390.2 0 1374.3 0.3zM1117.3 0 1101.7 1.5 1087.5 4.4 1072.5 10 1061.6 15.6 1052.8 21.2 1042.8 29.4 1030.1 43 1021.6 55.6 1015.7 67.1 1009.8 83 1006.9 94.2 1004.5 108 1003.3 129.2 1003.9 185.2 1005.7 200.5 1007.8 210.5 1011.9 224.3 1017.2 237.3 1027.2 254.4 1032.8 261.4 1042.8 271.7 1051 278.5 1059.3 283.8 1073.1 290.9 1086.7 295.6 1104.6 299.1 1114.9 300 1130.5 300 1142.3 298.8 1158.2 295.6 1170.6 291.2 1184.1 284.7 1192.6 279.1 1204.1 269.7 1215.3 257.3 1222.4 246.7 1233 224 1237.1 209.3 1239.5 197 1240.9 177.8 1240.6 116.6 1239.5 103.6 1236.5 88.9 1230 69.5 1223.6 56.5 1217.4 46.8 1211.2 38.9 1202.9 30.3 1188.5 19.1 1182 15.3 1166.1 7.9 1155 4.4 1144.1 2.1 1130.5 0.3zM1115.2 45 1129.6 45 1140.8 47.1 1150.2 50.6 1157 54.2 1166.1 61.2 1176.2 73 1182 83.9 1186.5 97.2 1189.7 119.2 1189.4 187.2 1186.5 205.2 1181.5 219.3 1177.9 226.1 1171.4 234.9 1162 244.1 1153.5 249.4 1145.5 252.9 1139.9 254.7 1129.6 256.4 1115.5 256.4 1103.7 254.4 1088.7 247.9 1080.5 242 1069.6 230.2 1062.2 217.3 1056.6 199.3 1054.9 185.5 1054.9 117.2 1056.6 102.2 1061.6 85.4 1067.5 74.2 1072.2 67.4 1083.1 57.1 1087.8 53.9 1099.9 48.3 1105.8 46.5zM581.5 1.2 561.1 5.3 548.2 10 538.8 14.4 523.5 25 516.4 32.1 510.5 39.7 502.8 54.2 499.9 63 497.5 74.2 497 92.4 498.7 104.5 501.7 114.5 506.4 124.2 517 137.5 526.1 145.1 537.6 151.9 551.7 157.5 568.5 162.2 614.4 171.3 633 176.1 643 179.3 653 184.6 661.8 192.5 665.4 197.8 667.7 204 668.9 210.5 668.9 218.4 665.7 230.8 662.1 237 655.9 244.1 650.6 248.2 640.9 253.5 629.7 257.3 620.6 259.1 613.5 259.7 597.4 259.4 586.5 257.6 576.7 254.7 565.6 249.1 555.8 241.7 548.8 233.8 542.9 223.5 540.2 215.8 537.9 203.4 536.7 202 493.1 202 492.2 202.8 492.2 208.7 493.4 218.4 495.2 226.4 499.6 239.6 509.3 257.3 512.9 262 522.6 272 537.3 282.6 555.5 291.2 567.9 295 582.6 297.9 607.9 299.7 623 298.8 637.1 296.8 649.2 293.5 659.8 289.7 674.8 282 688.9 271.4 697.4 262.3 705.7 249.7 710.4 239.4 713.9 226.7 715.1 219.6 715.1 200.2 713.9 191.7 710.7 180.5 703.6 167.2 699.8 162.2 693.3 155.7 682.7 147.8 671 141.6 659.5 137.2 645 133.1 628.9 129.2 605.9 125.4 580 119.8 567 115.1 557.9 109.8 552.9 105.7 549.4 101.6 546.1 96 544.4 91 543.5 80.1 545.2 69.8 549.1 61.5 553.8 55.6 560.8 49.8 568.2 45.6 578.5 42.1 590 40 607.9 40 618.5 41.5 630.9 45 640.6 50 647.7 55.3 654.2 62.1 658.6 68.9 663 80.1 664.5 88.3 665.9 89.8 708.3 89.8 709.8 88.6 708.6 76.3 706.3 66.2 703 57.7 699.5 50.3 693.9 41.2 681.3 27.4 665.9 16.5 647.1 7.9 638.9 5.3 625.6 2.4 606.8 0z'};
 const EUS_EMPRESA = {nom:'EuskoSat', logo:EUS_LOGO, raz:'EuskoSat', largo:'Cámaras y satélites de observación', aviso:'Simulación educativa, datos ficticios'};
@@ -5355,15 +5370,15 @@ const EUS_ART = {
  'CAQ-30':{nom:'Cámara de observación, ensayada y calificada', tipo:'fab', plazo:2, ini:0, precio:null, maq:'SV-5', util:'utillaje de cámara'},
  'CAM-30':{nom:'Cámara de observación montada, sin ensayar', tipo:'fab', plazo:2, ini:0, precio:null, maq:'MO-1', mesas:EUS_MESAS, util:'útil de cámara'},
  'OPT-30':{nom:'Telescopio montado y calibrado', tipo:'fab', plazo:2, ini:0, precio:null, maq:'MO-1', mesas:EUS_MESAS, util:'útil de telescopio'},
- 'EPR-30':{nom:'Espejo primario de ZERODUR', tipo:'com', plazo:3, ini:0, precio:14500},
- 'ESE-08':{nom:'Espejo secundario de ZERODUR', tipo:'com', plazo:3, ini:0, precio:4200},
- 'TUB-30':{nom:'Tubo de fibra de carbono', tipo:'com', plazo:2, ini:0, precio:5200},
- 'OPM-30':{nom:'Optomecánica: monturas, araña y brida', tipo:'com', plazo:2, ini:0, precio:6800},
- 'ADH-20':{nom:'Adhesivo para ópticas (jeringa)', tipo:'com', plazo:1, ini:16, precio:95, cad:14},
- 'SEN-12':{nom:'Sensor óptico con su electrónica', tipo:'com', plazo:3, ini:0, precio:14600},
- 'PLT-16':{nom:'Plataforma completa del satélite', tipo:'com', plazo:3, ini:0, precio:52000},
- 'PAN-60':{nom:'Panel solar desplegable', tipo:'com', plazo:3, ini:0, precio:3900},
- 'CON-M3':{nom:'Tornillería de titanio y conectores', tipo:'com', plazo:1, ini:360, precio:2.4, lote:100}};
+ 'EPR-30':{nom:'Espejo primario de ZERODUR, 400 mm', tipo:'com', plazo:3, ini:0, precio:100000},
+ 'ESE-08':{nom:'Espejo secundario de ZERODUR', tipo:'com', plazo:3, ini:0, precio:25000},
+ 'TUB-30':{nom:'Tubo de fibra de carbono', tipo:'com', plazo:2, ini:0, precio:30000},
+ 'OPM-30':{nom:'Optomecánica: monturas, araña y brida', tipo:'com', plazo:2, ini:0, precio:45000},
+ 'ADH-20':{nom:'Adhesivo para ópticas (jeringa)', tipo:'com', plazo:1, ini:16, precio:1200, cad:14},
+ 'SEN-12':{nom:'Sensor óptico con su electrónica', tipo:'com', plazo:3, ini:0, precio:85000},
+ 'PLT-16':{nom:'Plataforma completa del satélite', tipo:'com', plazo:3, ini:0, precio:300000},
+ 'PAN-60':{nom:'Panel solar desplegable', tipo:'com', plazo:3, ini:0, precio:60000},
+ 'CON-M3':{nom:'Tornillería de titanio lubricada y conectores', tipo:'com', plazo:1, ini:360, precio:7.9, lote:100}};
 const EUS_BOM = {
  'SAT-16':[['SIN-16', 1]],
  'SIN-16':[['CAM-30', 1], ['PLT-16', 1], ['PAN-60', 2], ['CON-M3', 40]],
@@ -5377,8 +5392,8 @@ const EUS_MAQ = {
  'MO-3':{nom:'Mesa óptica 3, con interferómetro', forma:'optica', cambio:'preparación de la mesa', igual:'Mesa ya preparada para el mismo trabajo', proceso:EUS_PROC_MO},
  'MD-4':{nom:'Mesa de integración y despliegue', forma:'despliegue', cambio:'preparación de la mesa', igual:'Mesa ya preparada para integrar satélites',
   proceso:'La cámara y los paneles solares se montan sobre la <b>plataforma completa</b>, que se compra con el ordenador, las baterías, el control de actitud y la radio. El resultado es el satélite integrado, SIN-16.|Después se hacen las pruebas funcionales y el <b>despliegue de los paneles solares</b>. Un carril superior sostiene su peso, porque están calculados para abrirse sin gravedad.|La orden solo puede lanzarse con <b>todos los elementos</b> en almacén.'},
- 'SV-5':{nom:'Mesa de vibración para calificación', forma:'vibra', cuello:true, cambio:'cambio de utillaje', igual:'Mismo utillaje que la orden anterior',
-  proceso:'La cámara o el satélite se fija a la <b>mesa de vibración</b>, que reproduce las vibraciones del lanzamiento. La cámara se ensaya con el perfil de <b>NASA GEVS</b> y el satélite, con el de <b>SpaceX</b>. Antes y después se mide la <b>frecuencia propia</b>: si cambia más de un 5 %, algo se ha aflojado o se ha dañado.|La unidad que supera el ensayo queda <b>calificada</b>: CAQ-30 la cámara y SAT-16 el satélite.|Solo hay una y por ella pasan todas las cámaras de venta suelta y todos los satélites. El <b>cambio de utillaje</b> entre unos y otros ocupa una semana, que se evita al agrupar órdenes del mismo tipo.'}};
+ 'SV-5':{nom:'Mesa de vibración para calificación', forma:'vibra', cuello:true, reserva:true, cambio:'cambio de utillaje', igual:'Mismo utillaje que la orden anterior',
+  proceso:'La cámara o el satélite se fija a la <b>mesa de vibración</b>, que reproduce las vibraciones del lanzamiento. La cámara se ensaya con el perfil de <b>NASA GEVS</b> y el satélite, con el de <b>SpaceX</b>. Se ensaya por separado en los tres ejes, <b>X, Y y Z</b>. Hay que <b>reservar la mesa</b> antes de lanzar la orden.|La unidad que supera los tres ejes queda <b>calificada</b>: CAQ-30 la cámara y SAT-16 el satélite.|Solo hay una y por ella pasan todas las cámaras de venta suelta y todos los satélites. El <b>cambio de utillaje</b> entre unos y otros ocupa una semana, que se evita al agrupar órdenes del mismo tipo.'}};
 /* cierre: semanas en que el proveedor no entrega. ret: retraso, en semanas, de sus entregas sucesivas */
 const EUS_PROV = {
  'EPR-30':[{id:'Óptica Larrun', f:1, k:1.00, p:3, cierre:[4, 6], nota:'Homologado, espejos medidos uno a uno'},
@@ -5413,18 +5428,18 @@ const EUS_PEDIDOS = [
  {num:'CT-3104', cli:'Instituto Klima', art:'SAT-16', cant:4, sem:15},
  {num:'CT-3105', cli:'Observatorio Izarraitz', art:'CAQ-30', cant:3, sem:15}];
 const EUS_PEDIDOS_INI = [
- {num:'CT-3101', cli:'Agencia Costera Kantauri', art:'SAT-16', cant:2, sem:10},
- {num:'CT-3102', cli:'Observatorio Izarraitz', art:'CAQ-30', cant:4, sem:9},
+ {num:'CT-3101', cli:'Agencia Costera Kantauri', art:'SAT-16', cant:2, sem:14},
+ {num:'CT-3102', cli:'Observatorio Izarraitz', art:'CAQ-30', cant:4, sem:10},
  {num:'CT-3103', cli:'Agrodatos Ebro', art:'CAQ-30', cant:3, sem:12}];
 /* Carteras elegidas con el robot de las pruebas, como en ARBEA */
 const EUS_CARTERAS = {
  inicial:{A:{},
-  B:{peds:[[2,9],[3,8],[7,13]],  extra:[4,18]},
-  C:{peds:[[3,10],[7,10],[5,12]], extra:[5,16]},
-  D:{peds:[[4,9],[3,10],[4,11]], extra:[4,16]}},
+  B:{peds:[[2,9],[3,14],[7,14]],  extra:[4,18]},
+  C:{peds:[[3,14],[7,10],[5,12]], extra:[5,16]},
+  D:{peds:[[4,12],[3,11],[4,11]], extra:[4,18]}},
  avanzado:{A:{ade:4},
   B:{peds:[[3,10],[2,9],[2,12],[3,14],[5,12]],  extra:[2,19], ade:4},
-  C:{peds:[[4,12],[2,10],[4,13],[3,14],[4,17]], extra:[3,18], ade:4},
+  C:{peds:[[4,15],[2,10],[4,14],[3,15],[4,17]], extra:[3,18], ade:4},
   D:{peds:[[3,10],[5,7],[2,13],[3,15],[4,14]],   extra:[3,19], ade:4}}};
 const EUS_PROVEEDORES = 'El proveedor más barato no siempre cumple la fecha. La <b>puntualidad</b> de cada uno y sus <b>semanas de cierre</b> figuran en Planificación MRP, junto al nombre.<br><br><b>Espejo primario</b>: Óptica Larrun cierra de la semana 4 a la 6. Espejos Jaizkibel entrega una semana antes, con un precio un 16 % superior. Vidrios Aitzgorri es un 16 % más barato y suele retrasarse.<br><b>Sensor óptico</b>: Sensores Adarra cierra de la 11 a la 13. Sensores Nerbioi ahorra una semana con un precio un 12 % superior.<br><b>Tubo, plataforma y paneles</b>: hay un proveedor homologado y otro más barato que incumple fechas.<br><br>Lo que debía llegar durante un cierre se entrega al terminar este. Puede evitarse si se confirma antes o si se elige otro proveedor.';
 const EUS_EXTRA = {tipo:'pedido', de:'Lucía Marín - Agrodatos Ebro', asunto:'Nuevo contrato de cámaras, CT-3107',
@@ -5436,6 +5451,7 @@ const EUS_OPS_CADUCA = [
 const EUS_CADUCA = {tipo:'aviso', de:EUS_GENTE.almacen, asunto:'Adhesivo próximo a caducar',
  cuerpo:'Las <b>16 jeringas</b> de adhesivo ADH-20 que hay en el congelador caducan al terminar la <b>semana 4</b>. El primer montaje empieza después de esa fecha.<br><br>El MRP cuenta con esas existencias mientras figuren en el sistema, por lo que no propone comprar más. Las fechas de cada lote están en <b>Movimientos, Lotes con caducidad</b>.' + firma('Beñat Iriondo', 'Almacén'),
  pregunta:{k:'caduca', texto:'¿Qué se hace con el adhesivo?', ops:EUS_OPS_CADUCA}};
+const EUS_RESERVA = 'Solo hay una mesa de vibración y por ella pasan todas las cámaras de venta y todos los satélites. Cada orden necesita una <b>reserva</b>, que se hace en <b>Recepción y ensayos</b>.<br><br>Conviene reservar cuando el material tenga fecha: si al llegar el turno falta algo, la reserva se pierde. Tiene preferencia el contrato con la entrega más próxima.<br><br>El ensayo se hace en los ejes X, Y y Z. Con los tres superados se cierra el parte y puede entregarse el pedido.';
 const EUS_CORREOS = {
  tutorial: [
   {sem:1, tipo:'interno', de:EUS_GENTE.gerencia, asunto:'Primer contrato',
@@ -5453,7 +5469,8 @@ const EUS_CORREOS = {
   {sem:1, tipo:'aviso', de:EUS_GENTE.compras, asunto:'Proveedores: precio, calendario y puntualidad', cuerpo:EUS_PROVEEDORES},
   Object.assign({sem:2}, EUS_CADUCA),
   {sem:3, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Imprevistos en la recepción',
-   cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Si el embalaje, los testigos o la documentación presentan alguna anomalía, el lote queda <b>retenido</b> hasta que se decida qué hacer con él.<br><br>Las opciones habituales son revisarlo, devolverlo o aceptarlo con reserva. Aceptar material dudoso ahorra tiempo ahora, pero el defecto aparece después: el de un espejo, en la <b>verificación con el interferómetro</b>; el de un sensor o un adhesivo, en el <b>ensayo de vibración</b>, con todo montado.' + firma('Lorea Uranga', 'Calidad y ensayos')},
+   cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Los espejos se miden con el <b>interferómetro</b>, que da su error de frente de onda. En las piezas de optomecánica se comprueban las <b>tolerancias del plano</b> y los <b>helicoils</b>, los insertos roscados. Si algo no cumple, el lote queda <b>retenido</b> y llega un informe con las medidas de cada unidad.<br><br>Hay que comparar cada medida con lo especificado y decidir. Aceptar material no conforme ahorra tiempo ahora, pero el defecto aparece después: el óptico, al verificar el telescopio; el mecánico, en el <b>ensayo de vibración</b>, con todo montado.' + firma('Lorea Uranga', 'Calidad y ensayos')},
+  {sem:4, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Reserva de la mesa de vibración', cuerpo:EUS_RESERVA},
   Object.assign({sem:5, ped:{num:'CT-3107', cli:'Agrodatos Ebro', art:'CAQ-30', cant:3, sem:16}}, EUS_EXTRA),
   {sem:9, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Agrodatos Ebro solicita fecha en firme',
    cuerpo:'Agrodatos Ebro solicita fecha en firme para el CT-3103, con objeto de reservar el lanzamiento. Debe consultarse la previsión antes de responder.',
@@ -5474,9 +5491,10 @@ const EUS_CORREOS = {
    pregunta:{k:'recuento', texto:'¿Qué se hace con la diferencia de inventario?', ops:[
      {id:'reg', txt:'Regularizar las existencias y revisar el MRP', accion:'regulariza', bien:true},
      {id:'esp', txt:'Esperar al próximo recuento', accion:'espera', bien:false}]}},
+  {sem:4, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Reserva de la mesa de vibración', cuerpo:EUS_RESERVA},
   Object.assign({sem:5, ped:{num:'CT-3107', cli:'Agrodatos Ebro', art:'CAQ-30', cant:4, sem:18}}, EUS_EXTRA),
   {sem:4, tipo:'interno', de:EUS_GENTE.calidad, asunto:'Imprevistos en la recepción',
-   cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Si el embalaje, los testigos o la documentación presentan alguna anomalía, el lote queda <b>retenido</b> hasta que se decida qué hacer con él.<br><br>El daño puede no verse: aparece después, en la verificación del telescopio o en el ensayo de vibración, cuando el elemento ya está montado.'},
+   cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Los espejos se miden con el interferómetro y en la optomecánica se comprueban tolerancias y helicoils. Si algo no cumple, o el embalaje o la documentación presentan anomalías, el lote queda <b>retenido</b> hasta que se decida qué hacer con él.<br><br>El defecto puede no verse: aparece después, en la verificación del telescopio o en el ensayo de vibración, cuando el elemento ya está montado.'},
   {sem:10, tipo:'interno', de:EUS_GENTE.gerencia, asunto:'Cierre de trimestre',
    cuerpo:'El informe recoge el valor del material comprado y no consumido, así como las horas empleadas en preparaciones evitables.'},
   {sem:13, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Consultas de clientes sobre fechas de entrega',
@@ -5492,26 +5510,26 @@ const EUS_NIVELES = {
        'Un solo proveedor, sin imprevistos ni ensayos',
        'Posibilidad de detener la demostración y continuar de forma manual']},
  inicial:{nom:'Inicial', final:'SAT-16', arts:null, fin:20, peds:EUS_PEDIDOS_INI, correos:EUS_CORREOS.inicial,
-  val:true, taller:false, prov:true, prep:1, inc:[], guia:true, margen:3, recep:['choque', 'faltan'], caduca:4,
+  val:true, taller:false, prov:true, prep:1, inc:[], guia:true, margen:3, recep:['wfe', 'tol', 'heli'], caduca:4,
   res:'Cámaras y satélites, con imprevistos en la recepción.',
   pts:['Un contrato de satélites y dos de cámaras; un cuarto se recibe por correo',
        'Todos los elementos se compran; montaje en mesas ópticas, dentro de una sala blanca',
        'Proveedores con distinto precio, plazo, calendario y puntualidad',
-       'Lotes retenidos en recepción: revisar, devolver o aceptar',
+       'Inspección en recepción: espejos medidos con interferómetro, tolerancias mecánicas y helicoils',
        'Adhesivo con fecha de caducidad en el almacén',
-       'Verificación con interferómetro y ensayo de vibración, con dictamen',
+       'Reserva de la mesa de vibración y ensayo en los ejes X, Y y Z',
        'Asistente disponible y tres semanas de margen en las entregas']},
  avanzado:{nom:'Avanzado', final:'SAT-16', arts:null, fin:24, peds:EUS_PEDIDOS, correos:EUS_CORREOS.avanzado,
-  calidad:true, val:true, taller:true, prov:true, prep:1, margen:3, inc:['adelanto'], recep:['choque', 'bolsa', 'papeles', 'faltan'], caduca:4,
+  calidad:true, val:true, taller:true, prov:true, prep:1, margen:3, inc:['adelanto'], recep:['wfe', 'tol', 'heli', 'bolsa', 'papeles', 'faltan'], caduca:4,
   res:'Reparto de las mesas, calendario de proveedores, imprevistos de recepción y ensayos.',
   pts:['Cinco contratos iniciales, de satélites y de cámaras, y un sexto recibido por correo',
        'Tres mesas ópticas intercambiables: una orden en cada una',
-       'Una sola mesa de vibración: agrupar por tipo evita el cambio de utillaje',
+       'Una sola mesa de vibración, con reserva: agrupar por tipo evita el cambio de utillaje',
        'Proveedores que cierran o se retrasan: elegir por precio, plazo y puntualidad',
-       'Cuatro imprevistos de recepción con decisión y consecuencias',
+       'Seis imprevistos de recepción con decisión: óptica, tolerancias, helicoils, embalaje, documentos y cantidades',
        'Control de almacén: caducidades y diferencias de inventario',
        'Integración detenida si falta un solo elemento',
-       'Verificación con interferómetro y ensayo con los perfiles de NASA GEVS y SpaceX',
+       'Ensayo de vibración en los ejes X, Y y Z antes de cada entrega',
        'Adelanto de la fecha de entrega por parte de un cliente',
        'Sin asistente, con ayuda a petición que no afecta a la calificación']}};
 const EUS_DIB = {
@@ -5546,15 +5564,15 @@ const EUS_SISTEMAS = {
 Object.assign(LECCION, {
  'Espejos de ZERODUR':'Ingeniería informa de que cada telescopio lleva un espejo primario y uno secundario, y de que su plazo de entrega es de tres semanas, lo que justifica la antelación del pedido.',
  'Existencias de adhesivo':'Almacén confirma que hay adhesivo suficiente, motivo por el que el MRP no propuso su compra. También recuerda que tiene fecha de caducidad.'});
-/* rigidez (N/m) y masa (kg): de ellas sale la frecuencia propia de cada conjunto */
-const EUS_VIBRA = {'CAQ-30':{que:'la cámara', perfil:'gevs', masa:14, rig:11.2e6, min:100}, 'SAT-16':{que:'el satélite', perfil:'spx', masa:92, rig:8.6e6, min:40}};
+/* conjuntos que se ensayan y perfil que se les aplica */
+const EUS_VIBRA = {'CAQ-30':{que:'la cámara', perfil:'gevs'}, 'SAT-16':{que:'el satélite', perfil:'spx'}};
 /* perfiles de vibracion aleatoria: [frecuencia en Hz, densidad en g2/Hz]. Son datos publicados.
    GEVS: GSFC-STD-7000, componentes de hasta 22,7 kg, calificacion.
    SpaceX: Rideshare Payload User's Guide, version 11 (agosto de 2026), tabla 4-6; el
    satelite que vuela se ensaya 3 dB por encima (tabla 6-1, protovuelo) */
 const EUS_PERFILES = {
- gevs:{nom:'NASA GEVS', doc:'norma GSFC-STD-7000', db:0, niv:'nivel de calificación', pts:[[20, .026], [50, .16], [800, .16], [2000, .026]], por:'Es la norma general de la NASA para componentes de hasta 22,7 kg. La cámara pesa @M@ kg y todavía no tiene un lanzador asignado.'},
- spx:{nom:'SpaceX', doc:'guía de lanzamientos compartidos, tabla 4-6', db:3, niv:'entorno de vuelo publicado', pts:[[20, .01], [50, .015], [700, .015], [800, .03], [925, .03], [2000, .00644]], por:'El satélite, de @M@ kg, viaja en un lanzamiento compartido y cumple el perfil publicado por el lanzador. La unidad que vuela se ensaya 3 dB por encima, es decir, al doble de densidad en cada frecuencia.'}};
+ gevs:{nom:'NASA GEVS', doc:'norma GSFC-STD-7000', db:0, niv:'nivel de calificación', pts:[[20, .026], [50, .16], [800, .16], [2000, .026]]},
+ spx:{nom:'SpaceX', doc:'guía de lanzamientos compartidos, tabla 4-6', db:3, niv:'entorno de vuelo publicado', pts:[[20, .01], [50, .015], [700, .015], [800, .03], [925, .03], [2000, .00644]]}};
 /* verificacion del telescopio: error del frente de onda, en nanometros */
 const EUS_VERIF = {'OPT-30':{que:'el telescopio', tipo:'optica', onda:632.8, div:14}};
 EMPRESAS.eus = {id:'eus', emp:EUS_EMPRESA, marca:'', dib:EUS_DIB, art:EUS_ART, bom:EUS_BOM, maq:EUS_MAQ, prov:EUS_PROV, peds:EUS_PEDIDOS, correos:EUS_CORREOS, niveles:EUS_NIVELES,
@@ -5576,11 +5594,12 @@ EMPRESAS.eus = {id:'eus', emp:EUS_EMPRESA, marca:'', dib:EUS_DIB, art:EUS_ART, b
    - Cada proveedor tiene su calendario: llegaCon() y lanzaCon() saltan sus semanas
      de cierre y avisaRetraso() aplica los retrasos previstos en el catalogo.
    - Las mesas opticas son intercambiables: mesaPara() propone y cambiaMesa() decide.
-   - Hay dos comprobaciones: la verificacion del telescopio con interferometro
-     (EMP.verif) y el ensayo de vibracion (EMP.vibra).
-   - El ensayo lo resuelve fallaEns(); el dictamen del alumnado se guarda en S.ens y
-     no interviene en el ejercicio ni en la calificacion. */
-const SEM_REPETIR = 3, SEM_REALINEAR = 2, VAR_MAX = 5;
+   - Tres imprevistos llevan informe de inspeccion con medidas de cada unidad (mideLote):
+     error de frente de onda de los espejos, tolerancias mecanicas e insertos helicoidales.
+   - El telescopio se verifica con interferometro (EMP.verif). El resultado es informativo.
+   - Mesa de vibracion: hay que reservarla (reservaSV) y ensayar los ejes X, Y y Z (ejeSV)
+     antes de cerrar el parte. El resultado lo resuelve fallaEns(). */
+const SEM_REPETIR = 3, SEM_REALINEAR = 2, EJES = ['X', 'Y', 'Z'];
 /* ------------------------------------------------ mantenimiento, solo donde lo hay */
 const MANT = () => N_().taller && !EMP.sinMant;
 
@@ -5636,7 +5655,50 @@ function pantallaMesas() {
   return '<tr><td class="cod">' + o.id + '</td><td class="cod">' + o.art + '</td><td class="n">' + ud(o.cant) + '</td><td class="c">Sem. ' + o.prevista + '</td><td class="c">' + (f.length ? chip('Falta ' + f[0].art, 'nara') : chip('Disponible', 'verde')) + '</td><td class="c">' + selMesa(o) + (libre ? '<small class="puesto">' + libre + ' está libre</small>' : '') + '</td><td class="c">' + (!N_().prep ? '-' : ah ? chip('Ya preparada', 'verde') : 'Una semana') + '</td></tr>'; }), 'No hay órdenes pendientes.');
  return h + '<h3 class="sec">Ocupación por semanas</h3><p class="nota">Las órdenes sin empezar aparecen en su semana prevista. Dos órdenes en la misma semana y en la misma mesa indican que una deberá esperar o cambiar de mesa.</p>' + linea();
 }
+/* ------------------------------------------------ informes de inspeccion */
+const ONDA = 632.8, c3 = v => v.toFixed(3).replace('.', ',');
+/* medidas de cada unidad de un lote. Dependen solo de la orden de compra */
+function mideLote(k, oc, cant) {
+ let s = 15485863 * +oc.split('-')[1] + 32452843 * k.length + cant; const az = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, r3 = x => Math.round(x * 1000) / 1000, f = faltanDe({cant}), p0 = Math.floor(az() * cant), L = [];
+ for (let i = 0; i < cant; i++) { const mal = (i - p0 + cant) % cant < f, u = {n:i + 1, mal, sem:s};
+  if (k === 'wfe') u.frac = r3(mal ? .062 + az() * .024 : .028 + az() * .018);
+  if (k === 'tol') { u.dia = r3(mal ? 79.972 + az() * .018 : 80.006 + az() * .018); u.pla = r3(.006 + az() * .01); }
+  if (k === 'heli') { u.hun = Math.round((mal ? -.06 + az() * .1 : .17 + az() * .16) * 100) / 100; u.cal = !mal; u.len = !mal; }
+  L.push(u); }
+ return L;
+}
+const INFORME = {
+ wfe:{tit:'Medida con interferómetro', pza:'Espejo', crit:'Error de frente de onda especificado: 0,050 longitudes de onda como máximo (λ/20). Con el láser de 632,8 nm equivale a 31,6 nm.',
+  col:[['Error (λ)', 'n'], ['Error (nm)', 'n']], fil:u => [c3(u.frac), n1(u.frac * ONDA)]},
+ tol:{tit:'Medida por coordenadas', pza:'Pieza', crit:'Según plano: asiento del espejo secundario, Ø 80 H7, de 80,000 a 80,030 mm. Planitud de la brida: 0,020 mm como máximo.',
+  col:[['Asiento (mm)', 'n'], ['Planitud (mm)', 'n']], fil:u => [c3(u.dia), c3(u.pla)]},
+ heli:{tit:'Inspección de los helicoils', pza:'Pieza', crit:'Según plano: insertos M3, hundidos entre 0,13 y 0,38 mm bajo la superficie, con la lengüeta de montaje retirada y con el calibre «pasa» entrando sin esfuerzo. Se anota el peor inserto de cada pieza.',
+  col:[['Hundimiento (mm)', 'n'], ['Lengüeta', 'c'], ['Calibre «pasa»', 'c']], fil:u => [u.hun.toFixed(2).replace('.', ',').replace('-', '−'), u.len ? 'Retirada' : 'Sin retirar', u.cal ? 'Entra' : 'No entra']}};
+/* con ver se muestra el veredicto de cada unidad: solo despues de decidir */
+function informeLote(k, oc, cant, ver) {
+ const I = INFORME[k], L = mideLote(k, oc, cant);
+ return '<p class="infl"><b>' + I.tit + '.</b> ' + I.crit + '</p>' + tabla([[I.pza]].concat(I.col, ver ? [['Resultado', 'c']] : []), L.map(u => '<tr><td class="cod">' + oc.slice(3) + '-' + u.n + '</td>' + I.fil(u).map((x, i) => '<td class="' + I.col[i][1] + '">' + x + '</td>').join('') + (ver ? '<td class="c">' + chip(u.mal ? 'No conforme' : 'Conforme', u.mal ? 'rojo' : 'verde') + '</td>' : '') + '</tr>'));
+}
 const RECEP = {
+ wfe:{art:'EPR-30', tit:'Espejos fuera de especificación óptica', de:'calidad',
+  cuerpo:o => 'En la sala de metrología se han medido con el <b>interferómetro</b> los espejos primarios de <b>' + o.id + '</b> (' + ud(o.cant) + ' ud.). El informe recoge el <b>error de frente de onda</b> de cada uno. Hay valores que no cumplen lo especificado en el pedido.' + informeLote('wfe', o.id, o.cant) + 'El lote queda en cuarentena hasta que se decida.',
+  texto:'¿Qué se hace con los espejos?', ops:[
+   {id:'ace', txt:'Aceptar todo el lote y compensar el error al alinear el telescopio', accion:'acepta', bien:false, res:'El lote entra en almacén. La alineación corrige la posición de un espejo, no la forma de su superficie: el error aparecerá al verificar el telescopio.'},
+   {id:'par', txt:'Aceptar los conformes y devolver los no conformes para repulido (dos semanas)', accion:'parcial', plazo:2, bien:true, res:'Los espejos conformes entran en almacén. El proveedor corrige la superficie de los demás y los devuelve medidos en dos semanas, sin coste.'},
+   {id:'rev', txt:'Repetir la medida hasta obtener valores conformes (una semana)', accion:'revisa', riesgo:true, bien:false, res:'Tras varias medidas se anotan los valores más favorables y el lote entra en almacén. La superficie de los espejos sigue siendo la misma.'}]},
+ tol:{art:'OPM-30', tit:'Piezas fuera de tolerancia mecánica', de:'calidad',
+  cuerpo:o => 'Se han medido las piezas de optomecánica de <b>' + o.id + '</b> (' + ud(o.cant) + ' ud.). No todas cumplen la <b>tolerancia del plano</b> en el asiento del espejo secundario.' + informeLote('tol', o.id, o.cant) + 'El lote queda en cuarentena hasta que se decida.',
+  texto:'¿Qué se hace con las piezas?', ops:[
+   {id:'par', txt:'Aceptar las conformes y devolver las demás para remecanizar el asiento (una semana)', accion:'parcial', plazo:1, bien:true, res:'Las piezas conformes entran en almacén. En las demás el asiento es demasiado pequeño y queda material: el proveedor lo repasa y las devuelve en una semana, sin coste.'},
+   {id:'ace', txt:'Aceptar todo el lote y reducir la capa de adhesivo', accion:'acepta', bien:false, res:'El lote entra en almacén. Sin holgura suficiente, el adhesivo no absorbe las deformaciones y la pieza aprieta el espejo: aparecerá al verificar el telescopio.'},
+   {id:'dev', txt:'Devolver el lote completo', accion:'devuelve', bien:false, res:'El proveedor lo repone con su plazo completo. Las piezas conformes podían haberse utilizado.'}]},
+ heli:{art:'OPM-30', tit:'Helicoils no conformes', de:'calidad',
+  cuerpo:o => 'Se han inspeccionado los <b>helicoils</b>, los insertos roscados de las piezas de optomecánica de <b>' + o.id + '</b> (' + ud(o.cant) + ' ud.). Refuerzan la rosca en el aluminio y sujetan los tornillos durante el lanzamiento. Algunos no están bien montados.' + informeLote('heli', o.id, o.cant) + 'El lote queda en cuarentena hasta que se decida.',
+  texto:'¿Qué se hace con las piezas?', ops:[
+   {id:'dev', txt:'Devolver el lote completo', accion:'devuelve', bien:false, res:'El proveedor lo repone con su plazo completo. Un helicoil puede extraerse y sustituirse en la propia empresa sin dañar la pieza.'},
+   {id:'ace', txt:'Aceptar el lote, porque el tornillo sujetará el inserto', accion:'acepta', bien:false, res:'El lote entra en almacén. Un inserto que sobresale no deja asentar la pieza y puede girar con el tornillo: la unión se aflojará en el ensayo de vibración.'},
+   {id:'cam', txt:'Extraer los no conformes, montar otros y repetir la inspección (una semana)', accion:'revisa', bien:true, res:'Se sustituyen los insertos no conformes y todos superan la segunda inspección. El lote entra en almacén con una semana de demora.'}]},
+ /* solo para ejercicios empezados con el catalogo anterior */
  choque:{art:'EPR-30', tit:'Testigo de impacto activado', de:'almacen',
   cuerpo:o => 'Ha llegado <b>' + o.id + '</b>, con ' + ud(o.cant) + ' ' + (o.cant === 1 ? 'espejo primario' : 'espejos primarios') + ' de ZERODUR, EPR-30. El <b>testigo de impacto</b> de la caja está en rojo: ha recibido un golpe durante el transporte. A simple vista, el vidrio está entero.<br><br>El lote queda en cuarentena. Puede medirse en la sala de metrología, lo que ocupa una semana, devolverse sin abrir o aceptarse tal como está.',
   texto:'¿Qué se hace con los espejos?', ops:[
@@ -5681,6 +5743,9 @@ function decideRecep(k, op) {
  if (op.accion === 'revisa') { o.llega = S.sem + 1; if (op.riesgo) S.riesgo.push({k, art:o.art, sem:S.sem + 1}); }
  if (op.accion === 'acepta') { S.riesgo.push({k, art:o.art, sem:S.sem}); o.llega = S.sem; recibeOC(o); }
  if (op.accion === 'devuelve') { o.estado = 'Rechazada'; o.recibida = 0; o.llega = S.sem; const p = reponeOC(o, o.cant); anota(S.sem, o.id + ' devuelta a ' + o.prov + '. Se repone con ' + p.id + ', llega en la semana ' + p.llega + '.', 'ojo'); }
+ if (op.accion === 'parcial') { const f = faltanDe(o); r.faltan = f; o.llega = S.sem;
+  if (f < o.cant) { o.serv = o.cant - f; recibeOC(o); } else { o.estado = 'Rechazada'; o.recibida = 0; }
+  const p = reponeOC(o, f, op.plazo); anota(S.sem, ud(f) + ' ud. de ' + o.art + ' no conformes vuelven a ' + o.prov + '. Llegan corregidas con ' + p.id + ' en la semana ' + p.llega + '.', 'ojo'); }
  if (op.accion === 'reserva' || op.accion === 'conforme') { const f = faltanDe(o), bien = op.accion === 'reserva'; o.llega = S.sem; o.serv = o.cant - f; r.faltan = f;
   if (!bien) o.precio = o.precio * o.cant / o.serv;   /* se paga lo que dice el albaran */
   recibeOC(o); if (bien) { const p = reponeOC(o, f, 1); anota(S.sem, 'Reclamadas ' + ud(f) + ' ud. de ' + o.art + '. Llegan con ' + p.id + ' en la semana ' + p.llega + '.', ''); } }
@@ -5727,28 +5792,29 @@ const esVer = of => !!(EMP.verif && EMP.verif[of.art]);
 const esEns = of => !!(S.riesgo && ((EMP.vibra && EMP.vibra[of.art]) || esVer(of)));
 function lleva(art, h) { return art === h || (BOM[art] || []).some(x => lleva(x[0], h)); }
 const pasaDe = of => of.pasadas || 1;
+/* lo que descubre el interferometro al verificar el telescopio, con su explicacion */
+const VISTO_OPT = {choque:'el espejo se deformó con el golpe y se aceptó sin medirlo', wfe:'el espejo se aceptó con un error de frente de onda superior al especificado', tol:'el asiento, fuera de tolerancia, aprieta el espejo y lo deforma'};
 /* el material dudoso aparece en la primera comprobacion que puede verlo: un espejo
    deformado, en la verificacion optica; lo demas, en el ensayo de vibracion */
-const fallaEns = (of, p) => S.riesgo.filter(r => r.of ? r.of === of.id && r.pas === (p || pasaDe(of)) : !p && of.estado === 'En curso' && r.sem < of.lanza && (r.k === 'choque') === esVer(of) && lleva(of.art, r.art));
+const fallaEns = (of, p) => S.riesgo.filter(r => r.of ? r.of === of.id && r.pas === (p || pasaDe(of)) : !p && of.estado === 'En curso' && r.sem < of.lanza && !!VISTO_OPT[r.k] === esVer(of) && lleva(of.art, r.art));
 /* true si el conjunto no supera el ensayo. Lo llama cierraOf() */
 function noSupera(of) {
  if (!esEns(of) || S.caso) return false; const R = fallaEns(of); if (!R.length) return false;
  const p = pasaDe(of), ver = esVer(of), mas = ver ? SEM_REALINEAR : SEM_REPETIR; R.forEach(r => { r.of = of.id; r.pas = p; });
  of.llega = S.sem + mas; of.dur = (of.dur || 0) + mas; of.pasadas = p + 1; if (N_().taller) S.maq[of.maq].libre = Math.max(S.maq[of.maq].libre, of.llega);
  const d = R.map(r => r.art + ' (' + titR(r.k).toLowerCase() + ')').join(' y '), v = ensayoDe(of, p);
- if (ver) { llega(GENTE.calidad, 'Verificación no superada - ' + of.id, 'El interferómetro mide en el telescopio un error de <b>' + n1(v.rms) + ' nm</b>. El máximo admitido es ' + n1(v.max) + ' nm.<br><br>El origen es <b>' + d + '</b>: el espejo se deformó con el golpe y se aceptó sin medirlo.<br><br>Hay que despegarlo, sustituirlo y volver a calibrar. ' + of.id + ' estará disponible en la <b>semana ' + of.llega + '</b>, ' + mas + ' semanas más tarde, y la mesa ' + of.maq + ' sigue ocupada.', 'aviso');
-  anota(S.sem, 'VERIFICACIÓN NO SUPERADA en ' + of.id + ': espejo deformado. Sustitución y nueva calibración hasta la semana ' + of.llega + '.', 'mal'); return true; }
- llega(GENTE.calidad, 'Ensayo no superado - ' + of.id, 'La frecuencia propia de ' + EMP.vibra[of.art].que + ' ha variado un <b>' + n1(v.dif) + ' %</b> tras la vibración. El máximo admitido es un ' + VAR_MAX + ' %.<br><br>Al desmontar se ha localizado el origen: <b>' + d + '</b>. Es material que se aceptó sin descartar la anomalía.<br><br>Hay que desmontar, sustituir el elemento dañado y repetir el ensayo. ' + of.id + ' estará disponible en la <b>semana ' + of.llega + '</b>, ' + SEM_REPETIR + ' semanas más tarde.', 'aviso');
- anota(S.sem, 'ENSAYO NO SUPERADO en ' + of.id + ': origen en ' + R.map(r => r.art).join(' y ') + '. Reparación y nuevo ensayo hasta la semana ' + of.llega + '.', 'mal');
+ if (ver) { llega(GENTE.calidad, 'Verificación no superada - ' + of.id, 'El interferómetro mide en el telescopio un error de <b>' + n1(v.rms) + ' nm</b>. El máximo admitido es ' + n1(v.max) + ' nm.<br><br>El origen es <b>' + d + '</b>: ' + R.map(r => VISTO_OPT[r.k]).join('; ') + '.<br><br>Hay que desmontar, sustituir el elemento y volver a calibrar. ' + of.id + ' estará disponible en la <b>semana ' + of.llega + '</b>, ' + mas + ' semanas más tarde, y la mesa ' + of.maq + ' sigue ocupada.', 'aviso');
+  anota(S.sem, 'VERIFICACIÓN NO SUPERADA en ' + of.id + ': origen en ' + R.map(r => r.art).join(' y ') + '. Sustitución y nueva calibración hasta la semana ' + of.llega + '.', 'mal'); return true; }
+ llega(GENTE.calidad, 'Ensayo no superado - ' + of.id, 'Se ha aflojado o dañado un elemento de ' + EMP.vibra[of.art].que + ' al vibrar en el <b>eje ' + v.eje + '</b>.<br><br>Al desmontar se ha localizado el origen: <b>' + d + '</b>. Es material que se aceptó sin descartar la anomalía.<br><br>Hay que desmontar, sustituir el elemento y repetir el ensayo en los tres ejes. ' + of.id + ' estará disponible en la <b>semana ' + of.llega + '</b>, ' + SEM_REPETIR + ' semanas más tarde.', 'aviso');
+ anota(S.sem, 'ENSAYO NO SUPERADO en ' + of.id + ': origen en ' + R.map(r => r.art).join(' y ') + '. Reparación y nuevo ensayo hasta la semana ' + of.llega + '.', 'mal'); revisaRes();
  return true;
 }
 /* medidas del ensayo. Dependen solo de la orden y de la pasada: siempre las mismas */
 function ensayoDe(of, p) {
  const ver = esVer(of), m = ver ? EMP.verif[of.art] : EMP.vibra[of.art], n = +of.id.split('-')[1]; let s = 7919 * n + 104729 * p + of.cant; const az = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
- const mal = fallaEns(of, p < pasaDe(of) || of.estado === 'Cerrada' ? p : 0).length > 0, r2 = x => Math.round(x * 10) / 10;
+ const mal = fallaEns(of, p < pasaDe(of) || of.estado === 'Cerrada' ? p : 0).length > 0;
  if (ver) { const frac = Math.round((mal ? .1 + az() * .045 : .036 + az() * .022) * 1000) / 1000, rms = frac * m.onda; return {ver, frac, rms, max:m.onda / m.div, mal, m, sem:s}; }
- const f0 = r2(Math.sqrt(m.rig / m.masa) / (2 * Math.PI) * (.97 + az() * .06)), f1 = r2(f0 * (1 - (mal ? .075 + az() * .055 : .004 + az() * .03)));
- return {f0, f1, dif:Math.abs(f0 - f1) / f0 * 100, min:m.min, mal, z:.028 + az() * .01, m};
+ return {mal, eje:EJES[(n + of.cant) % 3], m};
 }
 const claveE = (of, p) => of.id + '/' + p;
 /* ensayos con medidas disponibles: los terminados y los ya cerrados */
@@ -5757,21 +5823,52 @@ function ensayos() {
  S.of.filter(esEns).forEach(of => { const tope = pasaDe(of); for (let p = 1; p <= tope; p++) if (p < tope || of.estado === 'Cerrada' || (of.estado === 'En curso' && S.sem >= of.llega)) L.push({of, p, k:claveE(of, p), abierto:p === tope && of.estado === 'En curso'}); });
  return L;
 }
-const ensPend = () => S.riesgo && S.ens && !S.cerrado ? ensayos().filter(e => e.abierto && !S.ens[e.k]) : [];
-let verEns = null, ensMsg = '';
-/* respuesta de la estructura: dos modos, amplificacion frente a frecuencia */
-const respV = (f, fn, z) => { const u = (g, a) => { const r = f / g; return a * Math.sqrt((1 + 4 * z * z * r * r) / ((1 - r * r) ** 2 + 4 * z * z * r * r)); }; return Math.hypot(u(fn, 1), u(fn * 2.35, .45)); };
-function grafE(d) {
- const W = 640, H = 270, x0 = 46, y0 = 14, x1 = W - 12, y1 = H - 40, a = Math.min(d.f0, d.f1), fa = a * .45, fb = d.f0 * 3, LX = Math.log(fb / fa), px = f => x0 + Math.log(f / fa) / LX * (x1 - x0), ya = .3, yb = 30, py = g => y1 - Math.log(Math.max(ya, Math.min(yb, g)) / ya) / Math.log(yb / ya) * (y1 - y0);
- const cur = fn => { let s = ''; for (let i = 0; i <= 420; i++) { const f = fa * Math.exp(LX * i / 420); s += (i ? 'L' : 'M') + px(f).toFixed(1) + ' ' + py(respV(f, fn, d.z)).toFixed(1); } return s; };
- const paso = d.f0 > 80 ? 50 : 20, eje = []; for (let f = Math.ceil(fa / paso) * paso; f < fb; f += paso) if (!eje.length || px(f) - px(eje[eje.length - 1]) > 34) eje.push(f);
- return '<svg class="vgraf" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Respuesta antes y después del ensayo. Frecuencia propia antes: ' + n1(d.f0) + ' hercios. Después: ' + n1(d.f1) + ' hercios.">'
-  + [1, 3, 10, 30].map(g => '<line x1="' + x0 + '" x2="' + x1 + '" y1="' + py(g) + '" y2="' + py(g) + '" class="rej"/><text x="' + (x0 - 7) + '" y="' + (py(g) + 4) + '" text-anchor="end">' + g + '</text>').join('')
-  + eje.map(f => '<text x="' + px(f) + '" y="' + (y1 + 16) + '" text-anchor="middle">' + f + '</text>').join('') + '<text x="' + (x0 + x1) / 2 + '" y="' + (H - 6) + '" text-anchor="middle">Frecuencia (Hz)</text>'
-  + '<line x1="' + px(d.f0) + '" x2="' + px(d.f0) + '" y1="' + y0 + '" y2="' + y1 + '" class="g0"/><line x1="' + px(d.f1) + '" x2="' + px(d.f1) + '" y1="' + y0 + '" y2="' + y1 + '" class="g1"/>'
-  + '<path d="' + cur(d.f0) + '" class="c0"/><path d="' + cur(d.f1) + '" class="c1"/></svg>'
-  + '<p class="vley"><span><i class="c0"></i>Antes: <b>' + n1(d.f0) + ' Hz</b></span><span><i class="c1"></i>Después: <b>' + n1(d.f1) + ' Hz</b></span><span class="peq">Eje vertical: amplificación</span></p>';
+/* ------------------------------------------------ reserva de la mesa de vibracion y ejes */
+/* o.res: semana reservada. S.ejes: ejes ya ensayados de cada orden y pasada. */
+const conRes = m => !!(S.ejes && (MAQ[m] || {}).reserva), pideRes = o => conRes(o.maq) && o.estado === 'Planificada';
+const libreRes = m => S.of.filter(o => o.maq === m && o.estado === 'En curso').reduce((t, o) => Math.max(t, o.llega), 0);
+/* reservas de la mesa en orden. Con id y w prueba ademas esa orden en esa semana. Las marcadas con mal no caben */
+function agendaRes(m, id, w) {
+ const L = S.of.filter(o => o.maq === m && o.estado === 'Planificada' && o.res && o.id !== id).map(o => ({o, ini:o.res}));
+ if (id) L.push({o:S.of.find(o => o.id === id), ini:w}); L.sort((a, b) => a.ini - b.ini || (a.o.id === id ? -1 : 1));
+ let fin = libreRes(m), ult = S.maq[m].ultimo;
+ L.forEach(x => { x.dur = Math.max(1, plazoDe(x.o.art, x.o.cant) - ahorroDe(ult, x.o.art, x.o.cant)); x.fin = x.ini + x.dur; x.mal = x.ini < fin; if (!x.mal) { fin = x.fin; ult = x.o.art; } });
+ return L;
 }
+const cabeRes = (o, w) => w >= S.sem && w < FIN_() && !agendaRes(o.maq, o.id, w).some(x => x.mal || (x.o === o && x.fin > FIN_()));
+function reservaSV(id, w) {
+ const o = S.of.find(x => x.id === id); if (!o || !pideRes(o) || (w ? !cabeRes(o, w) : !o.res)) return false;
+ apuntaReg('b', id, w); if (!w) { delete o.res; anota(S.sem, 'Reserva de ' + o.maq + ' anulada para ' + id + '.', ''); revisaRes(); return true; }
+ o.res = w; const x = agendaRes(o.maq).find(q => q.o === o); o.lanza = w; o.llega = x.fin; anota(S.sem, o.maq + ' reservada para ' + id + ': semanas ' + w + ' a ' + (x.fin - 1) + '.', ''); return true;
+}
+/* se pierden las reservas vencidas y las que ya no caben porque la mesa sigue ocupada */
+function revisaRes() {
+ Object.keys(MAQ).filter(conRes).forEach(m => { for (;;) { const x = agendaRes(m).find(q => q.ini < S.sem || q.mal); if (!x) break; const w = x.o.res; delete x.o.res;
+  anota(S.sem, 'RESERVA PERDIDA: ' + x.o.id + ' tenía ' + m + ' en la semana ' + w + (w < S.sem ? ' y no se lanzó' : ' y la mesa sigue ocupada') + '. Es necesario reservar otra semana.', 'mal'); } });
+}
+const sinRes = () => !S.ejes || S.cerrado ? [] : S.of.filter(o => pideRes(o) && !o.res && o.lanza <= S.sem + 2);
+/* motivo por el que no puede lanzarse hoy. Lo llama lanzaOf() */
+function vetoRes(of) {
+ if (!conRes(of.maq)) return null; const l = libreRes(of.maq);
+ if (l > S.sem) return {t:'La mesa ' + of.maq + ' está ocupada', m:'Hay otro ensayo en curso hasta la semana <b>' + l + '</b>.'};
+ if (of.res !== S.sem) return {t:of.id + ' no tiene la mesa reservada esta semana', m:(of.res ? 'Su reserva de ' + of.maq + ' es para la semana <b>' + of.res + '</b>.' : 'Antes de lanzar la orden hay que <b>reservar la mesa de vibración</b>.') + ' Las reservas se gestionan en Recepción y ensayos.'};
+ return null;
+}
+const ejesDe = of => (S.ejes && S.ejes[claveE(of, pasaDe(of))]) || '';
+const faltanEjes = of => conRes(of.maq) && of.estado === 'En curso' ? EJES.filter(e => !ejesDe(of).includes(e)) : [];
+function ejeSV(id, e) {
+ const o = S.of.find(x => x.id === id); if (!o || S.sem < o.llega || !faltanEjes(o).includes(e)) return false;
+ apuntaReg('e', id, e); const k = claveE(o, pasaDe(o)), d = ensayoDe(o, pasaDe(o)), mal = d.mal && d.eje === e; S.ejes[k] = ejesDe(o) + e;
+ anota(S.sem, id + ': eje ' + e + ' ensayado, ' + (mal ? 'no supera.' : 'supera.'), mal ? 'mal' : ''); return true;
+}
+const ensayaTodo = of => faltanEjes(of).forEach(e => ejeSV(of.id, e));
+const ensPend = () => S.ejes && !S.cerrado ? S.of.filter(o => S.sem >= o.llega && faltanEjes(o).length) : [];
+/* semana en que estara el material de cada orden de L, repartido en ese orden; null si nadie lo ha pedido */
+function semMat(L) {
+ const usa = {}, r = {}; L.forEach(o => { r[o.id] = (BOM[o.art] || []).reduce((t, [h, c]) => { const n = usa[h] = (usa[h] || 0) + o.cant * c; let hay = S.stock[h] || 0; if (hay >= n) return t;
+  const e = S.of.filter(x => x.art === h && x.estado !== 'Cerrada').concat(S.oc.filter(x => x.art === h && x.estado === 'Confirmada')).sort((a, b) => a.llega - b.llega).find(x => (hay += x.cant) >= n); return t === null || !e ? null : Math.max(t, e.llega, S.sem + 1); }, S.sem); }); return r;
+}
+let verEns = null, verRet = null;
 /* --- perfiles de vibracion aleatoria: tramos rectos en escala doble logaritmica --- */
 const dbE = (p, f) => { const P = p.pts; for (let i = 1; i < P.length; i++) if (f <= P[i][0]) { const [a, b] = P[i - 1], [c, d] = P[i]; return b * (f / a) ** (Math.log(d / b) / Math.log(c / a)); } return P[P.length - 1][1]; };
 /* valor eficaz total: raiz del area bajo la curva */
@@ -5788,9 +5885,6 @@ function grafPSD(sel) {
   + Object.keys(E).map(k => { const c = db => E[k].pts.map((q, i) => (i ? 'L' : 'M') + px(q[0]).toFixed(1) + ' ' + py(q[1] * 10 ** (db / 10)).toFixed(1)).join(''), z = (cl, db) => '<path class="p_' + k + (k === sel ? ' on' : '') + cl + '" d="' + c(db) + '"/>'; return z('', 0) + (E[k].db && k === sel ? z(' mas', E[k].db) : ''); }).join('') + '</svg>'
   + '<p class="vley">' + Object.keys(E).map(k => '<span><i class="p_' + k + '"></i>' + E[k].nom + ', ' + E[k].niv + ': <b>' + n2g(grms(E[k], 0)) + ' g eficaces</b></span>' + (E[k].db && k === sel ? '<span><i class="p_' + k + ' mas"></i>Nivel de ensayo, 3 dB más: <b>' + n2g(grms(E[k], E[k].db)) + ' g eficaces</b></span>' : '')).join('') + '<span class="peq">Eje vertical: densidad espectral (g²/Hz)</span></p>';
 }
-const perfilDe = m => { const p = EMP.perfiles[m.perfil]; return {p, min:m.perfil === 'gevs' ? 2 : 1, t:p.por.replace('@M@', ud(m.masa))}; };
-function hojaPerfil(m) { const q = perfilDe(m);
- return '<h5>Perfil aplicado: ' + q.p.nom + '</h5><p>' + q.t + ' El ensayo dura <b>' + (q.min === 1 ? 'un minuto' : 'dos minutos') + ' en cada uno de los tres ejes</b>, con ' + n2g(grms(q.p, q.p.db)) + ' g eficaces.</p>' + grafPSD(m.perfil) + tablaPSD(q.p); }
 /* --- interferograma y mapa del error, dibujados a partir de la medida --- */
 const interM = {};
 function interfero(d) {
@@ -5802,42 +5896,40 @@ function interfero(d) {
   B.data[p] = u > 0 ? 245 : 245 + u * 210; B.data[p + 1] = 245 - Math.abs(u) * (u > 0 ? 165 : 120); B.data[p + 2] = u > 0 ? 245 - u * 215 : 245 + u * 40; B.data[p + 3] = 255; }
  ga.putImageData(A, 0, 0); gb.putImageData(B, 0, 0); return interM[k] = [a.toDataURL(), b.toDataURL()];
 }
-function hojaVer(e, d, g, cab) {
- const I = interfero(d), fin = g || !e.abierto, f3 = v => v.toFixed(3).replace('.', ',');
- let h = cab + '<p>Antes de soltar el telescopio de la mesa se comprueba que está <b>bien montado</b>. El interferómetro compara la luz que atraviesa la óptica con una referencia perfecta. Las franjas deben ser rectas: donde se curvan hay un error de forma o de alineación.</p><div class="inter"><figure><img src="' + I[0] + '" alt="Interferograma con ' + (d.mal ? 'franjas deformadas en una zona' : 'franjas casi rectas') + '" width="220" height="220"><figcaption>Franjas de interferencia</figcaption></figure><figure><img src="' + I[1] + '" alt="Mapa del error, en naranja las zonas altas y en azul las bajas" width="220" height="220"><figcaption>Mapa del error: naranja, alto; azul, bajo</figcaption></figure></div>'
-  + '<p class="ecri"><b>Medida.</b> Error medio de la óptica: ' + f3(d.frac) + ' longitudes de onda. El láser tiene una longitud de onda de ' + n1(d.m.onda) + ' nm.<br><b>Criterio.</b> Error máximo: 1/' + d.m.div + ' de la longitud de onda, es decir, ' + n1(d.max) + ' nm.</p>';
- if (!fin) return h + '<div class="edic"><label for="envar">Error de la óptica (nm)</label><input id="envar" type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-k="envar"><small>error medido × longitud de onda</small></div>' + ensMsg + '<div class="barrabot"><button type="button" class="ppal" data-ac="endic" data-id="' + e.k + '|1">Montaje correcto</button><button type="button" class="ppal rech" data-ac="endic" data-id="' + e.k + '|0">Montaje no válido</button></div></section>';
- const res = f3(d.frac) + ' × ' + n1(d.m.onda) + ' = <b>' + n1(d.rms) + ' nm</b>. ' + (d.mal ? 'Supera el máximo de ' + n1(d.max) + ' nm: el montaje <b>no es válido</b>.' : 'No supera el máximo de ' + n1(d.max) + ' nm: el montaje <b>es correcto</b>.');
- if (g) { const bv = g.v === !d.mal, bn = Math.abs(g.n - d.rms) < .16; h += av(bv && bn ? 'ok' : 'ojo', bv ? bn ? 'Dictamen correcto' : 'Decisión correcta, cálculo incorrecto' : 'Dictamen incorrecto', 'Dictamen emitido: montaje ' + (g.v ? 'correcto' : 'no válido') + ', con un error de ' + n1(g.n) + ' nm. ' + res); } else h += av('inf', 'Verificación sin dictamen', res);
- return h;
+const cabHoja = (t, ac) => '<section class="ensa" id="ensa"><h4>' + t + '<button type="button" class="cierra" data-ac="' + ac + '">Cerrar</button></h4>';
+function hojaVer(e) {
+ const d = ensayoDe(e.of, e.p), I = interfero(d);
+ return cabHoja(e.of.id + ', ' + ud(e.of.cant) + ' ud. de ' + e.of.art + (e.p > 1 ? ', verificación repetida' : ''), 'encierra') + '<div class="inter"><figure><img src="' + I[0] + '" alt="Interferograma con ' + (d.mal ? 'franjas deformadas en una zona' : 'franjas casi rectas') + '" width="220" height="220"><figcaption>Franjas de interferencia. Donde se curvan hay un error</figcaption></figure><figure><img src="' + I[1] + '" alt="Mapa del error, en naranja las zonas altas y en azul las bajas" width="220" height="220"><figcaption>Mapa del error: naranja, alto; azul, bajo</figcaption></figure></div>'
+  + '<p class="ecri">' + c3(d.frac) + ' × ' + n1(d.m.onda) + ' = <b>' + n1(d.rms) + ' nm</b>. Máximo para el telescopio completo: ' + n1(d.max) + ' nm (λ/' + d.m.div + '). ' + chip(d.mal ? 'No válido' : 'Correcto', d.mal ? 'rojo' : 'verde') + '</p></section>';
 }
-const pieEns = (e, que) => (e.abierto ? '<p>Al cerrar el parte de ' + e.of.id + ' se aplica el resultado.</p><div class="barrabot"><button type="button" class="ppal" data-ac="ir" data-id="fabricacion">Ir a las órdenes</button></div>' : '') + '<p class="peq">El dictamen es un ejercicio de aplicación. No modifica el resultado ' + que + ' ni la calificación.</p></section>';
-function hojaEns(e) {
- const d = ensayoDe(e.of, e.p), g = S.ens[e.k], m = d.m, fin = g || !e.abierto;
- const cab = '<section class="ensa" id="ensa"><h4>' + e.of.id + ', ' + ud(e.of.cant) + ' ud. de ' + e.of.art + (e.p > 1 ? ', ensayo repetido' : '') + '<button type="button" class="cierra" data-ac="encierra">Cerrar</button></h4>';
- if (d.ver) { const t = hojaVer(e, d, g, cab); return fin ? t + pieEns(e, 'de la verificación') : t; }
- let h = cab + hojaPerfil(m) + '<h5>Resultado</h5><p>Se ha hecho vibrar ' + m.que + ' sobre la mesa como en un lanzamiento. Antes y después se ha medido su <b>frecuencia propia</b>, la frecuencia a la que más vibra. Depende de la rigidez y de la masa: si algo se afloja o se rompe, la rigidez baja y la frecuencia también.</p>' + grafE(d)
-  + '<p class="ecri"><b>Criterios.</b> Variación máxima: ' + VAR_MAX + ' %. Frecuencia mínima después del ensayo: ' + m.min + ' Hz.</p>';
- if (!fin) return h + '<div class="edic"><label for="envar">Variación de la frecuencia (%)</label><input id="envar" type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-k="envar"><small>(antes − después) / antes × 100</small></div>' + ensMsg
-  + '<div class="barrabot"><button type="button" class="ppal" data-ac="endic" data-id="' + e.k + '|1">Supera el ensayo</button><button type="button" class="ppal rech" data-ac="endic" data-id="' + e.k + '|0">No supera el ensayo</button></div></section>';
- const cta = '(' + n1(d.f0) + ' − ' + n1(d.f1) + ') / ' + n1(d.f0) + ' × 100 = <b>' + n1(d.dif) + ' %</b>', res = cta + '. ' + (d.mal ? 'Supera el máximo del ' + VAR_MAX + ' %: el conjunto <b>no queda calificado</b>.' : 'No supera el ' + VAR_MAX + ' % y la frecuencia queda por encima de ' + m.min + ' Hz: el conjunto <b>queda calificado</b>.');
- if (g) { const bv = g.v === !d.mal, bn = Math.abs(g.n - d.dif) < .16; h += av(bv && bn ? 'ok' : 'ojo', bv ? bn ? 'Dictamen correcto' : 'Decisión correcta, cálculo incorrecto' : 'Dictamen incorrecto', 'Dictamen emitido: ' + (g.v ? 'supera' : 'no supera') + ' el ensayo, con una variación del ' + n1(g.n) + ' %. ' + res); }
- else h += av('inf', 'Ensayo sin dictamen', res);
- return h + pieEns(e, 'del ensayo');
+function hojaRet(k) {
+ const r = S.ret[k], c = RECEP[k], o = r.op && c.ops.find(q => q.id === r.op); let h = cabHoja('Informe de inspección de ' + r.oc + ', ' + ud(r.cant) + ' ud. de ' + c.art, 'retcierra');
+ if (k === 'wfe') h += '<div class="inter chi">' + mideLote(k, r.oc, r.cant).map(u => '<figure><img src="' + interfero(u)[0] + '" alt="Interferograma del espejo ' + u.n + '" width="120" height="120"><figcaption>' + r.oc.slice(3) + '-' + u.n + '</figcaption></figure>').join('') + '</div>';
+ return h + informeLote(k, r.oc, r.cant, !!o) + (o ? av(o.bien ? 'ok' : 'ojo', o.txt, o.res) : '<div class="barrabot"><button type="button" class="ppal" data-ac="enmail" data-id="' + k + '">Decidir sobre el lote</button></div>') + '</section>';
+}
+/* mesa de vibracion: ocupacion, reservas y ejes */
+function bloqueMesaV() {
+ const m = Object.keys(MAQ).find(conRes); if (!m) return ''; const F = FIN_(), A = agendaRes(m), cur = S.of.filter(o => o.maq === m && o.estado === 'En curso'), P = S.of.filter(o => o.maq === m && o.estado === 'Planificada').sort((a, b) => (a.res || a.prevista) - (b.res || b.prevista)), V = vincula(), M_ = semMat(P), W = []; for (let w = S.sem; w < F; w++) W.push(w);
+ const perf = o => EMP.perfiles[EMP.vibra[o.art].perfil], ocupa = w => { const c = cur.find(o => w >= o.lanza && w < o.llega), r = A.find(x => w >= x.ini && w < x.fin); return c ? [c.id, 'cur'] : r ? [r.o.id, 'res'] : null; };
+ let h = '<h3 class="sec">Mesa de vibración ' + m + ': reservas</h3><p class="nota">Hay una sola mesa y admite <b>una orden a la vez</b>. Cada orden necesita su reserva, y si al llegar la semana reservada falta material, el turno se pierde. La fecha que manda es la de <b>entrega al cliente</b>. Dos órdenes seguidas con el mismo utillaje ahorran una semana.</p>';
+ h += '<div class="rodillo"><div class="agsv" role="img" aria-label="Ocupación de ' + m + ': ' + (W.filter(ocupa).map(w => 'semana ' + w + ', ' + ocupa(w)[0]).join('; ') || 'libre') + '">' + W.map(w => { const q = ocupa(w); return '<span class="' + (q ? q[1] : '') + '"><small>' + w + '</small>' + (q ? q[0].replace('OM-', '') : '') + '</span>'; }).join('') + '</div></div>';
+ h += tabla([['Orden'], ['Ref.'], ['Cantidad', 'n'], ['Material', 'c'], ['Entrega al cliente', 'c'], ['Reserva', 'c'], ['Disponible', 'c']], P.map(o => {
+  const s = M_[o.id], pd = S.peds.filter(p => V[o.id] && V[o.id].has(p.num)).sort((a, b) => a.sem - b.sem)[0], ops = W.filter(w => w === o.res || cabeRes(o, w));
+  return '<tr><td class="cod">' + o.id + '</td><td class="cod">' + o.art + '</td><td class="n">' + ud(o.cant) + '</td><td class="c">' + (s === null ? chip('Sin pedir', 'rojo') : s <= S.sem ? chip('Disponible', 'verde') : chip('Sem. ' + s, o.res && s > o.res ? 'rojo' : 'gris')) + '</td><td class="c">' + (pd ? pd.num + ', sem. ' + pd.sem : '-') + '</td><td class="c"><select class="selp" data-ac="resv" data-id="' + o.id + '" aria-label="Semana reservada para ' + o.id + '"' + (S.cerrado ? ' disabled' : '') + '><option value="0">Sin reserva</option>' + ops.map(w => '<option value="' + w + '"' + (w === o.res ? ' selected' : '') + '>Semana ' + w + '</option>').join('') + '</select></td><td class="c">' + (o.res ? chip('Sem. ' + o.llega, pd && o.llega > pd.sem ? 'rojo' : 'verde') : '-') + '</td></tr>'; }), 'No hay órdenes pendientes de ensayo.');
+ h += '<h3 class="sec">Ensayo por ejes</h3><p class="nota">Cada conjunto vibra por separado en los tres ejes, <b>X, Y y Z</b>. El parte solo puede cerrarse con los tres ensayados.</p>';
+ h += cur.map(o => { const y = S.sem >= o.llega, d = ensayoDe(o, pasaDe(o)), hh = ejesDe(o), f = faltanEjes(o); return '<div class="ejes"><div><b>' + o.id + '</b><small>' + ud(o.cant) + ' ud. de ' + o.art + (pasaDe(o) > 1 ? ', ensayo repetido' : '') + '. Perfil ' + perf(o).nom + '</small></div>' + (y ? '<div class="ejb">' + EJES.map(e => hh.includes(e) ? chip('Eje ' + e + ': ' + (d.mal && d.eje === e ? 'no supera' : 'supera'), d.mal && d.eje === e ? 'rojo' : 'verde') : '<button type="button" class="ppal mini" data-ac="eneje" data-id="' + o.id + '|' + e + '">Ensayar eje ' + e + '</button>').join('') + '</div>' + (f.length ? '' : '<button type="button" class="sec2 mini" data-ac="cof" data-id="' + o.id + '">Cerrar parte</button>') : '<span class="peq">En preparación. Los ejes pueden ensayarse en la semana ' + o.llega + '</span>') + '</div>'; }).join('') || '<p class="nota">No hay ningún conjunto en la mesa.</p>';
+ const H = ensayos().filter(e => !esVer(e.of) && !e.abierto).reverse();
+ if (H.length) h += tabla([['Orden'], ['Ref.'], ['Cantidad', 'n'], ['Perfil']].concat(EJES.map(e => ['Eje ' + e, 'c'])), H.map(e => { const d = ensayoDe(e.of, e.p); return '<tr><td class="cod">' + e.of.id + (e.p > 1 ? '<small class="puesto">Repetición ' + (e.p - 1) + '</small>' : '') + '</td><td class="cod">' + e.of.art + '</td><td class="n">' + ud(e.of.cant) + '</td><td>' + perf(e.of).nom + '</td>' + EJES.map(x => '<td class="c">' + (d.mal && d.eje === x ? chip('No supera', 'rojo') : chip('Supera', 'verde')) + '</td>').join('') + '</tr>'; }));
+ return h + '<details class="pliega"><summary>Perfiles de vibración aplicados</summary><p class="nota">La cámara se ensaya con la norma general de la NASA, dos minutos por eje. El satélite, con el entorno que publica el lanzador más 3 dB, un minuto por eje.</p>' + grafPSD('spx') + Object.values(EMP.perfiles).map(tablaPSD).join('') + '</details>';
 }
 const pantallaRecep = () => {
- let h = '<p class="nota">La empresa compra todos los elementos. Un lote con alguna anomalía queda <b>retenido</b> hasta que se decide qué hacer con él, cada telescopio se <b>verifica con el interferómetro</b> y cada cámara o satélite pasa por el <b>ensayo de vibración</b> antes de entregarse.</p>';
+ let h = '<p class="nota">Cada lote comprado se <b>inspecciona</b> antes de entrar en almacén. Si no cumple lo especificado, queda <b>retenido</b> hasta que se decide qué hacer con él.</p>';
  const K = Object.keys(S.ret || {}), sin = K.filter(k => !S.ret[k].op);
- if (sin.length) h += av('ojo', sin.length === 1 ? 'Un lote retenido en recepción' : sin.length + ' lotes retenidos en recepción', 'El material no puede utilizarse hasta que se responda al correo de almacén.<div class="barrabot" style="margin:9px 0 0"><button type="button" class="ppal mini" data-ac="enmail" data-id="' + sin[0] + '">Decidir sobre ' + S.ret[sin[0]].oc + '</button></div>');
- h += '<h3 class="sec">Imprevistos en la recepción</h3>' + tabla([['Sem.', 'c'], ['Documento'], ['Ref.'], ['Anomalía'], ['Decisión'], ['Valoración', 'c']], K.map(k => { const r = S.ret[k], c = RECEP[k], o = r.op && c.ops.find(q => q.id === r.op); return '<tr><td class="c">' + r.sem + '</td><td class="cod">' + r.oc + '</td><td class="cod">' + c.art + '</td><td>' + c.tit + '</td><td>' + (o ? o.txt : 'Pendiente') + '</td><td class="c">' + (o ? chip(o.bien ? 'Adecuada' : 'Mejorable', o.bien ? 'verde' : 'rojo') : chip('Retenido', 'nara')) + '</td></tr>'; }), 'Ningún lote ha presentado anomalías por ahora.');
- const L = ensayos().reverse(), sel = L.find(e => e.k === verEns);
- const fila = e => { const d = ensayoDe(e.of, e.p), ve = S.ens[e.k] || !e.abierto; return '<tr><td class="cod">' + e.of.id + (e.p > 1 ? '<small class="puesto">Repetición ' + (e.p - 1) + '</small>' : '') + '</td><td class="cod">' + e.of.art + '</td><td class="n">' + ud(e.of.cant) + '</td>' + (d.ver ? '<td class="n">' + d.frac.toFixed(3).replace('.', ',') + '</td>' : '<td>' + EMP.perfiles[d.m.perfil].nom + '</td><td class="n">' + n1(d.f0) + ' Hz</td><td class="n">' + n1(d.f1) + ' Hz</td>') + '<td class="c">' + (ve ? chip(d.ver ? d.mal ? 'No válido' : 'Correcto' : d.mal ? 'No supera' : 'Supera', d.mal ? 'rojo' : 'verde') : chip('Sin dictamen', 'nara')) + '</td><td class="c"><button type="button" class="' + (ve ? 'sec2' : 'ppal') + ' mini" data-ac="enve" data-id="' + e.k + '">' + (ve ? 'Ver la hoja' : 'Emitir dictamen') + '</button></td></tr>'; }, dV = L.filter(e => esVer(e.of)), dE = L.filter(e => !esVer(e.of));
- h += '<h3 class="sec">Verificación del montaje</h3>'; if (sel && esVer(sel.of)) h += hojaEns(sel);
- h += tabla([['Orden'], ['Ref.'], ['Cantidad', 'n'], ['Error medido', 'n'], ['Resultado', 'c'], ['', 'c']], dV.map(fila), 'Los resultados aparecen cuando un telescopio termina en una mesa óptica.');
- h += '<h3 class="sec">Ensayos de vibración</h3>'; if (sel && !esVer(sel.of)) h += hojaEns(sel);
- h += tabla([['Orden'], ['Ref.'], ['Cantidad', 'n'], ['Perfil'], ['Antes', 'n'], ['Después', 'n'], ['Resultado', 'c'], ['', 'c']], dE.map(fila), 'Los resultados aparecen cuando una orden termina en la mesa de vibración.');
- if (!sel) h += '<details class="pliega" open><summary>Perfiles de vibración aleatoria</summary><p class="nota">La cámara se califica con la norma general de la NASA. El satélite se ensaya con el entorno que publica el lanzador, aumentado para la unidad que vuela.</p>' + grafPSD('') + '</details>';
- return h;
+ if (sin.length) h += av('ojo', sin.length === 1 ? 'Un lote retenido en recepción' : sin.length + ' lotes retenidos en recepción', 'El material no puede utilizarse hasta que se responda al correo.<div class="barrabot" style="margin:9px 0 0"><button type="button" class="ppal mini" data-ac="enmail" data-id="' + sin[0] + '">Decidir sobre ' + S.ret[sin[0]].oc + '</button></div>');
+ h += '<h3 class="sec">Inspección e imprevistos en la recepción</h3>' + (verRet && S.ret && S.ret[verRet] ? hojaRet(verRet) : '') + tabla([['Sem.', 'c'], ['Documento'], ['Ref.'], ['Anomalía'], ['Decisión'], ['Valoración', 'c'], ['', 'c']], K.map(k => { const r = S.ret[k], c = RECEP[k], o = r.op && c.ops.find(q => q.id === r.op); return '<tr><td class="c">' + r.sem + '</td><td class="cod">' + r.oc + '</td><td class="cod">' + c.art + '</td><td>' + c.tit + '</td><td>' + (o ? o.txt : 'Pendiente') + '</td><td class="c">' + (o ? chip(o.bien ? 'Adecuada' : 'Mejorable', o.bien ? 'verde' : 'rojo') : chip('Retenido', 'nara')) + '</td><td class="c">' + (INFORME[k] ? '<button type="button" class="sec2 mini nw" data-ac="retve" data-id="' + k + '">Ver informe</button>' : '') + '</td></tr>'; }), 'Ningún lote ha presentado anomalías por ahora.');
+ h += bloqueMesaV();
+ const L = ensayos().filter(e => esVer(e.of)).reverse(), sel = L.find(e => e.k === verEns);
+ return h + '<h3 class="sec">Verificación de los telescopios</h3>' + (sel ? hojaVer(sel) : '') + tabla([['Orden'], ['Ref.'], ['Cantidad', 'n'], ['Error medido (nm)', 'n'], ['Resultado', 'c'], ['', 'c']], L.map(e => { const d = ensayoDe(e.of, e.p); return '<tr><td class="cod">' + e.of.id + (e.p > 1 ? '<small class="puesto">Repetición ' + (e.p - 1) + '</small>' : '') + '</td><td class="cod">' + e.of.art + '</td><td class="n">' + ud(e.of.cant) + '</td><td class="n">' + n1(d.rms) + '</td><td class="c">' + chip(d.mal ? 'No válido' : 'Correcto', d.mal ? 'rojo' : 'verde') + '</td><td class="c"><button type="button" class="sec2 mini" data-ac="enve" data-id="' + e.k + '">Ver la hoja</button></td></tr>'; }), 'Los resultados aparecen cuando un telescopio termina en una mesa óptica.');
 };
 /* tabla de lotes, dentro de Movimientos */
 function bloqueLotes() {
@@ -5846,18 +5938,19 @@ function bloqueLotes() {
   + tabla([['Ref.'], ['Entrada'], ['Quedan', 'n'], ['Uso hasta', 'c'], ['Estado', 'c']], L.map(l => { const q = l.cad - S.sem; return '<tr><td class="cod">' + l.art + '</td><td>' + l.doc + '</td><td class="n">' + ud(l.cant) + '</td><td class="c">Sem. ' + l.cad + '</td><td class="c">' + (l.baja ? chip('Baja de ' + ud(l.baja) + ' ud.', 'rojo') : q <= 1 ? chip(q ? 'Caduca la semana próxima' : 'Última semana de uso', 'nara') : chip('En plazo', 'verde')) + '</td></tr>'; }), 'No quedan lotes con caducidad.');
 }
 function informeRecep() {
- if (!S.ret || !N_().recep) return ''; const K = Object.keys(S.ret), E = ensayos().filter(e => S.ens[e.k]); let h = '';
- if (K.length) h += '<h3 class="sec">Imprevistos en la recepción</h3>' + tabla([['Sem.', 'c'], ['Documento'], ['Anomalía'], ['Decisión'], ['Consecuencia']], K.map(k => { const r = S.ret[k], c = RECEP[k], o = r.op && c.ops.find(q => q.id === r.op), g = S.riesgo.find(q => q.k === k); return '<tr><td class="c">' + r.sem + '</td><td class="cod">' + r.oc + '</td><td>' + c.tit + '</td><td>' + (o ? o.txt : 'Sin decidir') + '</td><td>' + (!o ? 'El lote no llegó a entrar en almacén.' : g && g.of ? (k === 'choque' ? 'La verificación de ' + g.of + ' no se superó: ' + SEM_REALINEAR : 'El ensayo de ' + g.of + ' no se superó: ' + SEM_REPETIR) + ' semanas más.' : o.res) + '</td></tr>'; }));
- if (E.length) { const b = E.filter(e => S.ens[e.k].v === !ensayoDe(e.of, e.p).mal).length; h += '<h3 class="sec">Dictámenes de verificación y ensayo</h3><p class="nota">Decisiones correctas: <b>' + b + ' de ' + E.length + '</b>. No interviene en la calificación.</p>'; }
+ if (!S.ret || !N_().recep) return ''; const K = Object.keys(S.ret); let h = '';
+ if (K.length) h += '<h3 class="sec">Imprevistos en la recepción</h3>' + tabla([['Sem.', 'c'], ['Documento'], ['Anomalía'], ['Decisión'], ['Consecuencia']], K.map(k => { const r = S.ret[k], c = RECEP[k], o = r.op && c.ops.find(q => q.id === r.op), g = S.riesgo.find(q => q.k === k); return '<tr><td class="c">' + r.sem + '</td><td class="cod">' + r.oc + '</td><td>' + c.tit + '</td><td>' + (o ? o.txt : 'Sin decidir') + '</td><td>' + (!o ? 'El lote no llegó a entrar en almacén.' : g && g.of ? (VISTO_OPT[k] ? 'La verificación de ' + g.of + ' no se superó: ' + SEM_REALINEAR : 'El ensayo de ' + g.of + ' no se superó: ' + SEM_REPETIR) + ' semanas más.' : o.res) + '</td></tr>'; }));
+ const T = ensayos().filter(e => !esVer(e.of) && !e.abierto), R = T.filter(e => ensayoDe(e.of, e.p).mal).length;
+ if (T.length) h += '<h3 class="sec">Ensayos de vibración</h3><p class="nota">Ensayos completos en los tres ejes: <b>' + T.length + '</b>. Repetidos por no superar un eje: <b>' + R + '</b>.</p>';
  return h;
 }
 function accionEns(ac, id) {
- ensMsg = '';
- if (ac === 'enve') { verEns = verEns === id ? null : id; vista = 'ensayo'; pinta(); const q = $('#ensa'); if (q) q.scrollIntoView({block:'nearest'}); return; }
- if (ac === 'encierra') { verEns = null; pinta(); return; }
+ const baja = () => { const q = $('#ensa'); if (q) q.scrollIntoView({block:'nearest'}); };
+ if (ac === 'enve') { verEns = verEns === id ? null : id; verRet = null; vista = 'ensayo'; pinta(); baja(); return; }
+ if (ac === 'retve') { verRet = verRet === id ? null : id; verEns = null; vista = 'ensayo'; pinta(); baja(); return; }
+ if (ac === 'encierra' || ac === 'retcierra') { verEns = verRet = null; pinta(); return; }
  if (ac === 'enmail') { const c = S.buzon.find(q => q.pregunta && q.pregunta.k === id); if (c) { S.sel = c.id; c.leido = true; corF = 'todos'; vista = 'correo'; } pinta(); return; }
- if (ac === 'endic') { const [k, v] = id.split('|'), t = $('#envar').value.trim().replace(',', '.'), n = parseFloat(t); if (!/^\d+(\.\d+)?$/.test(t)) { ensMsg = '<p class="emsg" role="alert">Falta el cálculo. Escribir solo la cifra, por ejemplo: 2,4.</p>'; pinta(); const q = $('#envar'); if (q) q.focus(); return; }
-  S.ens[k] = {v:v === '1', n, sem:S.sem}; pinta(); }
+ if (ac === 'eneje') { const [o, e] = id.split('|'); ejeSV(o, e); guarda(); pinta(); }
 }
 
 /* ------------------------------------------------ vocabulario del montaje */
@@ -5898,22 +5991,22 @@ function vincula() {
    la secuencia de una maquina, el proveedor de una propuesta o el preventivo. */
 function proyecta(alt) {
  alt = alt || {}; const pri = alt.prio || {}, prv = alt.prov || {}, pre = alt.prev || {}, st = Object.assign({}, S.stock), T_ = N_().taller, tope = FIN_() + 12;
- const oc = S.oc.filter(o => o.estado === 'Confirmada').map(o => ({art:o.art, n:o.cant, w:o.llega})), of = S.of.filter(o => o.estado !== 'Cerrada').map(o => ({id:o.id, art:o.art, n:o.cant, maq:o.maq, prev:o.prevista, ini:o.estado === 'En curso' ? o.lanza : null, fin:o.estado === 'En curso' ? o.llega : null}));
+ const oc = S.oc.filter(o => o.estado === 'Confirmada').map(o => ({art:o.art, n:o.cant, w:o.llega})), of = S.of.filter(o => o.estado !== 'Cerrada').map(o => ({id:o.id, art:o.art, n:o.cant, maq:o.maq, prev:o.prevista, res:o.res, ini:o.estado === 'En curso' ? o.lanza : null, fin:o.estado === 'En curso' ? o.llega : null}));
  if (alt.mesa) of.forEach(o => { if (alt.mesa[o.id]) o.maq = alt.mesa[o.id]; });
  const mp = mesasProp(); let coste = 0, recargo = 0;
  (S.prop || []).filter(p => !p.hecha).forEach(p => {
   if (p.tipo === 'com') { const pr = provDe(p.art, N_().prov ? (prv[p.id] !== undefined ? prv[p.id] : p.prov) : 0), l0 = lanzaCon(pr, p.llega), l = Math.max(S.sem, l0), b = p.neta * ART[p.art].precio * pr.k; coste += b; if (l > l0) recargo += b * RECARGO; oc.push({art:p.art, n:p.neta, w:llegaCon(pr, l), l}); }
   else of.push({id:'P-' + p.id, art:p.art, n:p.neta, maq:mp[p.id], prev:p.llega, ini:null, fin:null, prop:true}); });
- const mq = {}; Object.keys(MAQ).forEach(m => { const e = S.maq[m] || {}; mq[m] = {libre:Math.max(e.libre || 0, e.averiada || 0), ult:e.ultimo}; if (pre[m] && T_) mq[m].libre = Math.max(mq[m].libre, S.sem + 1); });
+ const mq = {}; Object.keys(MAQ).forEach(m => { const e = S.maq[m] || {}; mq[m] = {uno:T_ || conRes(m), libre:Math.max(e.libre || 0, e.averiada || 0, conRes(m) ? libreRes(m) : 0), ult:e.ultimo}; if (pre[m] && T_) mq[m].libre = Math.max(mq[m].libre, S.sem + 1); });
  const cola = {}; Object.keys(MAQ).forEach(m => { const L = of.filter(o => o.maq === m && o.ini === null).sort((a, b) => a.prev - b.prev), q = pri[m] || (S.secu && S.secu[m]); cola[m] = {fija:!!q, L:q ? L.sort((a, b) => (q.indexOf(a.id) + 1 || 99) - (q.indexOf(b.id) + 1 || 99)) : L}; });
  const ped = {}, P = S.peds.filter(p => !p.servido).sort((a, b) => a.sem - b.sem); let quedan = P.length;
  for (let w = S.sem; w <= tope && quedan; w++) {
   oc.forEach(o => { if (!o.ya && o.w <= w) { o.ya = 1; st[o.art] = (st[o.art] || 0) + o.n; } });
   of.forEach(o => { if (!o.ya && o.fin !== null && o.fin <= w) { o.ya = 1; st[o.art] = (st[o.art] || 0) + o.n; } });
   P.forEach(p => { if (!ped[p.num] && st[p.art] >= p.cant) { st[p.art] -= p.cant; ped[p.num] = w; quedan--; } });
-  Object.keys(cola).forEach(m => { const c = cola[m]; for (let i = 0; i < c.L.length; i++) { const o = c.L[i]; if (T_ && mq[m].libre > w) break;
+  Object.keys(cola).forEach(m => { const c = cola[m]; for (let i = 0; i < c.L.length; i++) { const o = c.L[i]; if (mq[m].uno && mq[m].libre > w) break; if (o.res > w && !pri[m]) continue;
     if ((BOM[o.art] || []).some(([h, k]) => (st[h] || 0) < o.n * k)) { if (c.fija && T_) break; continue; }
-    (BOM[o.art] || []).forEach(([h, k]) => { st[h] -= o.n * k; }); const ah = ahorroDe(mq[m].ult, o.art, o.n); o.ini = w; o.fin = w + Math.max(1, plazoDe(o.art, o.n) - ah); mq[m].ult = o.art; if (T_) mq[m].libre = o.fin; c.L.splice(i--, 1); } });
+    (BOM[o.art] || []).forEach(([h, k]) => { st[h] -= o.n * k; }); const ah = ahorroDe(mq[m].ult, o.art, o.n); o.ini = w; o.fin = w + Math.max(1, plazoDe(o.art, o.n) - ah); mq[m].ult = o.art; if (mq[m].uno) mq[m].libre = o.fin; c.L.splice(i--, 1); } });
  }
  let ret = 0, enf = 0; P.forEach(p => { const w = ped[p.num]; if (w && w <= p.sem) enf++; ret += w ? Math.max(0, w - p.sem) : tope - p.sem; });
  S.peds.forEach(p => { if (p.servido) { if (p.alb.retraso) ret += p.alb.retraso; else enf++; } });
@@ -6140,6 +6233,8 @@ function aplicaAlt() {
  Object.keys(a.mesa || {}).forEach(id => { const o = S.of.find(x => x.id === id); if (o && o.maq !== a.mesa[id]) { cambiaMesa(id, a.mesa[id]); T.push(id + ' a ' + o.maq); } });
  S.secu = S.secu || {}; Object.keys(a.prio).forEach(m => { S.secu[m] = a.prio[m]; T.push('secuencia en ' + m + ': ' + a.prio[m].map(x => { const p = x.startsWith('P-') && S.prop[+x.slice(2)]; return p ? 'propuesta de ' + ud(p.neta) + ' ' + p.art : x; }).join(', ')); });
  if (Object.keys(a.prio).length) apuntaReg('s', JSON.stringify(S.secu));
+ /* cambiar la secuencia de una mesa con turnos obliga a reservar de nuevo */
+ Object.keys(a.prio).filter(conRes).forEach(m => { const L = S.of.filter(o => o.maq === m && o.res); L.forEach(o => reservaSV(o.id, 0)); if (L.length) T.push('reservas de ' + m + ' anuladas: hay que reservar según la nueva secuencia'); });
  Object.keys(a.prev).forEach(m => { const r = hazPreventivo(m); if (!r) T.push('preventivo en ' + m); });
  S.alt = null; if (!T.length) return; anota(S.sem, 'Alternativa aplicada: ' + T.join('; ') + '.'); aviso = av('ok', 'Alternativa aplicada', T.map(x => x.charAt(0).toUpperCase() + x.slice(1)).join('. ') + '.'); pideMotivo('Alternativa: ' + T.join('; '));
 }
@@ -6366,6 +6461,8 @@ function aplicaReg(a) {
  else if (q === 'c') { if (y !== null && y !== undefined) S.prop[x].prov = y; confirma(S.prop[x]); }
  else if (q === 'v') S.prop[x].prov = y;
  else if (q === 'k') cambiaMesa(x, y);
+ else if (q === 'b') reservaSV(x, y);
+ else if (q === 'e') ejeSV(x, y);
  else if (q === 'l') lanzaOf(of());
  else if (q === 'f') cierraOf(of());
  else if (q === 'x') expide(S.peds.find(p => p.num === x));
@@ -6380,7 +6477,7 @@ function enEnsayo(f) {
 }
 const costeOC = () => S.oc.reduce((t, o) => t + (o.estado === 'Confirmada' ? o.cant : o.recibida) * o.precio, 0);
 const resultado = () => { const e = evalua(); return {ret:e.retraso, enf:e.enFecha, coste:costeOC(), sem:S.sem, ped:S.peds.map(p => p.num + '>' + p.servido).join(' ')}; };
-const libreM = m => !N_().taller || (S.maq[m].libre <= S.sem && S.maq[m].averiada <= S.sem);
+const libreM = m => (!conRes(m) || libreRes(m) <= S.sem) && (!N_().taller || (S.maq[m].libre <= S.sem && S.maq[m].averiada <= S.sem));
 
 /* 1. Lo ocurrido: ordenes, semanas de cada accion y necesidades que quedaron
    sin confirmar al final de cada semana */
@@ -6419,6 +6516,8 @@ function leeRegistro(R) {
 /* 2. Vuelve a jugar el ejercicio con el motor. Con guia, cada accion se hace en
    su semana real y se mide la demora desde que fue posible. Sin guia, se
    respeta esa demora y X lleva la decision que cambia. */
+/* la reserva no es una decision aparte: lo que cuenta es la semana en que se lanza */
+const lanzaRes = o => { if (pideRes(o) && o.res !== S.sem) reservaSV(o.id, S.sem); return lanzaOf(o); };
 function juega(D, X, guia) {
  return enEnsayo(() => {
   nuevoEstado(D.emp, D.nivel, D.car);
@@ -6437,13 +6536,13 @@ function juega(D, X, guia) {
     confirma({id:-1, tipo:d.tipo, art:d.art, neta:d.neta, lanzar:d.lanzar, llega:d.llega, prov:prov[d.k] === undefined ? d.prov : prov[d.k]}); if (!d.com) { const o = S.of[S.of.length - 1]; o.k = d.k; if (ART[d.art].mesas) o.maq = (X.maq || {})[d.k] || d.maq; } });
    if (X.mrp === S.sem) { lanzaMrp(); S.prop.slice().forEach(confirma); }
    if (!D.prevTras) prevHoy();
-   S.of.filter(o => o.estado === 'En curso' && S.sem >= o.llega).forEach(o => { const n = o.nc || 0, k = o.k + '/' + n; if (toca('f', k, (D.cie[o.k] || [])[n])) { o.nc = n + 1; cierraOf(o); } });
+   S.of.filter(o => o.estado === 'En curso' && S.sem >= o.llega).forEach(o => { const n = o.nc || 0, k = o.k + '/' + n; if (toca('f', k, (D.cie[o.k] || [])[n])) { o.nc = n + 1; ensayaTodo(o); cierraOf(o); } });
    if (D.prevTras) prevHoy();
    const parada = {}, listo = o => !falta(o).length && libreM(o.maq);
    ord.forEach(k => { const o = S.of.find(x => x.k === k); if (!o || o.estado !== 'Planificada' || parada[o.maq]) return;
     if (guia ? D.lan[k] === undefined : dem('l', k) === Infinity) return;   /* no lanzada: no bloquea la cola */
-    if (listo(o) && toca('l', k, D.lan[k])) lanzaOf(o); else if (T_) parada[o.maq] = 1; });
-   S.of.filter(o => o.k === undefined && o.estado === 'Planificada').sort((a, b) => a.prevista - b.prevista).forEach(o => { if (listo(o)) lanzaOf(o); });
+    if (listo(o) && toca('l', k, D.lan[k])) lanzaRes(o); else if (T_) parada[o.maq] = 1; });
+   S.of.filter(o => o.k === undefined && o.estado === 'Planificada').sort((a, b) => a.prevista - b.prevista).forEach(o => { if (listo(o)) lanzaRes(o); });
    if (guia) ord.forEach(k => { const o = S.of.find(x => x.k === k); if (o && o.estado === 'Planificada' && D.lan[k] === undefined && listo(o)) toca('l', k); });
    S.peds.filter(p => !p.servido).sort((a, b) => a.sem - b.sem).forEach(p => { if (S.stock[p.art] >= p.cant && toca('x', p.num, D.exp[p.num])) expide(p); });
   };
@@ -7182,7 +7281,7 @@ function contador(id) {
  if (id === 'correo') { const k = S.buzon.filter(c => !c.leido || (c.pregunta && !S.resp[c.id])).length;
                         return k ? {n:k, urge:true} : null; }
  if (id === 'taller') return retoPend() ? {n:1, urge:true} : null;
- if (id === 'ensayo') { const k = ensPend().length; return k ? {n:k, urge:true} : null; }
+ if (id === 'ensayo') { const k = ensPend().length + sinRes().length; return k ? {n:k, urge:true} : null; }
  if (id === 'calidad' && metPend().length) return {n:metPend().length};
  if (id === 'calidad' && S.insp.length)
   return S.rechazos ? {n:S.rechazos, urge:true} : {n:S.insp.length};
@@ -7418,7 +7517,7 @@ document.addEventListener('click', e => {
  if (ac === 'tirar')  { olvida(); }
  if (ac === 'salir')  { S = null; profe = false; olvida(); }
  if (ac === 'profe')  { profe = true; }
- if (ac === 'ir')     { vista = id; verMet = null; verEns = null; }
+ if (ac === 'ir')     { vista = id; verMet = null; verEns = verRet = null; }
  if (ac === 'singuia') { S.sinGuia = !S.sinGuia; S.pista = null; }
  if (ac === 'pide' || ac === 'piotra') { sacaPista(); pinta(); const cP = $('#pistaC'); if (cP) cP.scrollIntoView({block:'nearest'}); return; }
  if (ac === 'pimas') { const x = pistaViva(); if (x) { S.pista.esc = Math.min(3, S.pista.esc + 1); apuntaPista(x, S.pista.esc); if (S.pista.esc === 2) { vista = x.ir; parte = null; } } pinta(); marcaPista(true); return; }
@@ -7436,7 +7535,7 @@ document.addEventListener('click', e => {
  if (ac === 'p3mas' || ac === 'p3menos') { Nave3D.acerca(ac === 'p3mas' ? .82 : 1.22); return; }
  if (ac.startsWith('p3maq|')) { Nave3D.enfoca(ac.slice(6)); return; }
  if (ac.startsWith('p3sala|')) { S.verMaq = null; if (ac === 'p3sala|metrologia' && hayMet()) { accionMet('mtve'); return; } if (verMet) { verMet = null; pinta(); } Nave3D.plano(ac.slice(7)); return; }
- if (/^en(ve|cierra|mail|dic)$/.test(ac)) { accionEns(ac, id); return; }
+ if (/^(en(ve|cierra|mail|eje)|ret(ve|cierra))$/.test(ac)) { accionEns(ac, id); return; }
  if (/^mt(ve|sin|cierra|n|mide|dic)$/.test(ac)) { accionMet(ac, id); return; }
  if (ac === 'cove') { if (verMet || S.verMaq) { verMet = null; S.verMaq = null; pinta(); } Nave3D.plano(id); $('#p3caja').scrollIntoView({block:'nearest'}); return; }
  if (ac === 'p3full') { const c = $('#p3caja'); if (c) c.requestFullscreen().catch(() => {}); return; }
@@ -7488,7 +7587,7 @@ document.addEventListener('click', e => {
                         'El centro <b>' + o.maq + '</b> acababa de procesar ' + (ART[o.art].util ? 'una orden con ' + (MAQ[o.maq].cambio === 'cambio de color' ? 'el mismo color' : EMP.soloMontaje ? 'el mismo utillaje' : 'el mismo molde') : 'la misma pieza') + ', por lo que no se requiere ' + (MAQ[o.maq].cambio || 'cambio de utillaje') + ': ' + o.id + ' termina en la semana <b>'
                         + o.llega + '</b>, <b>' + o.ahorro + ' semana'
                         + (o.ahorro > 1 ? 's' : '') + ' antes</b> de lo planificado. El plazo de catálogo incluye siempre la preparación.'); }
- if (ac === 'cof')    cierraOf(S.of.find(x => x.id === id));
+ if (ac === 'cof')  { const r = cierraOf(S.of.find(x => x.id === id)); if (r) aviso = av('err', r.t, r.m); }
  if (ac === 'prev') { const r = hazPreventivo(id); if (r) aviso = av('err', r.t, r.m); else pideMotivo('Preventivo de ' + id + ' en la semana ' + S.sem); }
  if (ac === 'exp')  { const r = expide(S.peds.find(x => x.num === id));
                       if (r) aviso = av('err', r.t, r.m); }
@@ -7528,6 +7627,7 @@ function seleccion(t) {
  if (c) c.innerHTML = 'No se ha podido copiar automáticamente. El texto puede seleccionarse y copiarse de forma manual:<div class="codigo" style="margin-top:7px;white-space:pre-wrap">' + t + '</div>';
 }
 document.addEventListener('change', e => {
+ const sv = e.target.closest('select[data-ac="resv"]'); if (sv) { reservaSV(sv.dataset.id, +sv.value); guarda(); pinta(); return; }
  const sm = e.target.closest('select[data-ac="mesa"]'); if (sm) { cambiaMesa(sm.dataset.id, sm.value); guarda(); pinta(); return; }
  const sel = e.target.closest('select[data-ac="prov"]');
  if (!sel || !S || !S.prop) return;
