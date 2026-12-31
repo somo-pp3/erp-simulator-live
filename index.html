@@ -1133,7 +1133,7 @@ img { max-width: 100%; }
  </aside>
  <div id="portada"></div>
 </div>
-<p class="pie">Simulación educativa para prácticas de aula: pedidos, clientes, precios y resultados ficticios. No está elaborada ni avalada por las empresas representadas.
+<p class="pie">Simulación educativa para prácticas de aula: pedidos, clientes, precios y resultados ficticios. No está elaborada ni avalada por las empresas representadas ni por las organizaciones citadas como clientes.
  <button class="sec2" data-ac="profe">Vista de profesor</button></p>
 
 <script>
@@ -5418,20 +5418,20 @@ const EUS_CONTACTO = {
  'Nordvarg Komposit':'Elin Sandgren - Nordvarg Komposit', 'Valdarena Compositi':'Matteo Bellandi - Valdarena Compositi', 'Mecánica Oiz':'Joanes Aranburu - Mecánica Oiz', 'Thornmere Adhesives':'Oliver Whitcombe - Thornmere Adhesives',
  'Kestrelmoor Sensors':'Harriet Colwell - Kestrelmoor Sensors', 'Seelicht Sensorik':'Reto Amstalden - Seelicht Sensorik', 'Skagvik Space':'Mette Kjeldgaard - Skagvik Space', 'Ardenelle Space':'Luc Dehasse - Ardenelle Space',
  'Soleryn Spatial':'Étienne Marchal - Soleryn Spatial', 'Zonnevaal Space':'Sanne Verhoek - Zonnevaal Space', 'Montclarel Visserie':'Hélène Castaing - Montclarel Visserie',
- 'Observatorio Izarraitz':'Haizea Urrestarazu - Observatorio Izarraitz', 'Agencia Costera Kantauri':'Daniel Cueto - Agencia Costera Kantauri',
- 'Agrodatos Ebro':'Lucía Marín - Agrodatos Ebro', 'Instituto Klima':'Ander Etxezarreta - Instituto Klima'};
+ /* clientes reales por decision del profesor: firma el departamento, nunca una persona */
+ 'ESA':'Oficina de contratos - ESA', 'NASA':'Oficina de contratos - NASA', 'Airbus':'Departamento de compras - Airbus', 'OHB':'Departamento de compras - OHB', 'Indra':'Departamento de compras - Indra'};
 const EUS_GENTE = {gerencia:'Maialen Etxaniz - Dirección', taller:'Oihan Zabala - Responsable de laboratorios', oficina:'Nahia Arrieta - Ingeniería', compras:'Ekaitz Salaberria - Compras', comercial:'Irati Olano - Comercial',
  almacen:'Beñat Iriondo - Almacén', calidad:'Lorea Uranga - Calidad y ensayos'};
 const EUS_PEDIDOS = [
- {num:'CT-3101', cli:'Agencia Costera Kantauri', art:'SAT-16', cant:2, sem:12},
- {num:'CT-3102', cli:'Observatorio Izarraitz', art:'CAQ-30', cant:5, sem:8},
- {num:'CT-3103', cli:'Agrodatos Ebro', art:'CAQ-30', cant:2, sem:13},
- {num:'CT-3104', cli:'Instituto Klima', art:'SAT-16', cant:4, sem:15},
- {num:'CT-3105', cli:'Observatorio Izarraitz', art:'CAQ-30', cant:3, sem:15}];
+ {num:'CT-3101', cli:'ESA', art:'SAT-16', cant:2, sem:12},
+ {num:'CT-3102', cli:'Airbus', art:'CAQ-30', cant:5, sem:8},
+ {num:'CT-3103', cli:'Indra', art:'CAQ-30', cant:2, sem:13},
+ {num:'CT-3104', cli:'NASA', art:'SAT-16', cant:4, sem:15},
+ {num:'CT-3105', cli:'OHB', art:'CAQ-30', cant:3, sem:15}];
 const EUS_PEDIDOS_INI = [
- {num:'CT-3101', cli:'Agencia Costera Kantauri', art:'SAT-16', cant:2, sem:14},
- {num:'CT-3102', cli:'Observatorio Izarraitz', art:'CAQ-30', cant:4, sem:10},
- {num:'CT-3103', cli:'Agrodatos Ebro', art:'CAQ-30', cant:3, sem:12}];
+ {num:'CT-3101', cli:'ESA', art:'SAT-16', cant:2, sem:14},
+ {num:'CT-3102', cli:'Airbus', art:'CAQ-30', cant:4, sem:10},
+ {num:'CT-3103', cli:'Indra', art:'CAQ-30', cant:3, sem:12}];
 /* Carteras elegidas con el robot de las pruebas, como en ARBEA */
 const EUS_CARTERAS = {
  inicial:{A:{},
@@ -5443,7 +5443,7 @@ const EUS_CARTERAS = {
   C:{peds:[[4,15],[2,10],[4,14],[3,15],[4,17]], extra:[3,18], ade:4},
   D:{peds:[[3,10],[5,7],[2,13],[3,15],[4,14]],   extra:[3,19], ade:4}}};
 const EUS_PROVEEDORES = 'El proveedor más barato no siempre cumple la fecha. La <b>puntualidad</b> de cada uno y sus <b>semanas de cierre</b> figuran en Planificación MRP, junto al nombre.<br><br>Todas las compras se hacen a proveedores <b>extranjeros</b>, salvo la <b>optomecánica</b>, que se mecaniza en España.<br><br><b>Espejo primario</b>: Falkental Optik cierra de la semana 4 a la 6. Aurelac Optique entrega una semana antes, con un precio un 16 % superior. Moravin Optika es un 16 % más barato y suele retrasarse.<br><b>Sensor óptico</b>: Kestrelmoor Sensors cierra de la 11 a la 13. Seelicht Sensorik ahorra una semana con un precio un 12 % superior.<br><b>Tubo, plataforma y paneles</b>: hay un proveedor homologado y otro más barato que incumple fechas.<br><br>Lo que debía llegar durante un cierre se entrega al terminar este. Puede evitarse si se confirma antes o si se elige otro proveedor.';
-const EUS_EXTRA = {tipo:'pedido', de:'Lucía Marín - Agrodatos Ebro', asunto:'Nuevo contrato de cámaras, CT-3107',
+const EUS_EXTRA = {tipo:'pedido', de:'Departamento de compras - Indra', asunto:'Nuevo contrato de cámaras, CT-3107',
  cuerpo:'Buenos días:<br><br>Necesitamos <b>@CANT@ cámaras CAQ-30</b>, ensayadas y calificadas, para la <b>semana @SEM@</b>. Se instalarán en satélites de otro integrador.<br><br><b>Nota de administración:</b> el contrato está dado de alta. Es necesario volver a lanzar el MRP. Al hacerlo se revisan también las existencias, por si ha habido bajas desde el último cálculo.'};
 const EUS_OPS_CADUCA = [
  {id:'rep', txt:'Dar de baja el lote y comprar ahora la misma cantidad', accion:'repone', bien:true},
@@ -5461,9 +5461,9 @@ const EUS_CORREOS = {
    cuerpo:'Cada telescopio lleva un <b>espejo primario</b>, EPR-30, y uno <b>secundario</b>, ESE-08. Son de ZERODUR, una vitrocerámica que casi no se dilata con la temperatura. Se pulen y se miden uno a uno, por lo que el plazo de entrega es de tres semanas.<br><br>El montaje y la calibración ocupan dos semanas más. La fecha de lanzamiento se obtiene restando esos plazos a la fecha de entrega.'},
   {sem:3, tipo:'interno', de:EUS_GENTE.almacen, asunto:'Existencias de adhesivo',
    cuerpo:'Hay jeringas de adhesivo ADH-20 suficientes para el contrato y no es necesario comprar más. Se conservan en congelador y tienen fecha de caducidad: se consume primero el lote más antiguo.'},
-  {sem:5, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Consulta del Observatorio Izarraitz sobre el CT-3101',
-   cuerpo:'El Observatorio Izarraitz solicita confirmación de la fecha de entrega.<br><br>La fecha prevista figura en <b>Pedidos de cliente</b>, columna Previsión. Se solicita indicación sobre la respuesta que debe darse.',
-   pregunta:{ped:'CT-3101', texto:'¿Qué respuesta corresponde al Observatorio Izarraitz?', ops:ARB_OPS}}],
+  {sem:5, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Consulta de Airbus sobre el CT-3101',
+   cuerpo:'Airbus solicita confirmación de la fecha de entrega.<br><br>La fecha prevista figura en <b>Pedidos de cliente</b>, columna Previsión. Se solicita indicación sobre la respuesta que debe darse.',
+   pregunta:{ped:'CT-3101', texto:'¿Qué respuesta corresponde a Airbus?', ops:ARB_OPS}}],
  inicial: [
   {sem:1, tipo:'interno', de:EUS_GENTE.gerencia, asunto:'Contratos del trimestre',
    cuerpo:'La cartera reúne un contrato de <b>satélites</b> y dos de <b>cámaras de observación</b>. Todas las cámaras se montan en las mesas ópticas, también las que van dentro de un satélite.<br><br>La empresa compra todos los elementos: el plazo de los contratos depende de que cada compra llegue a tiempo y en buen estado.' + firma('Maialen Etxaniz', 'Dirección')},
@@ -5472,9 +5472,9 @@ const EUS_CORREOS = {
   {sem:3, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Imprevistos en la recepción',
    cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Los espejos se miden con el <b>interferómetro</b>, que da su error de frente de onda RMS. En las piezas de optomecánica se comprueban las <b>tolerancias del plano</b> y los <b>helicoils</b>, los insertos roscados. Si algo no cumple, el lote queda <b>retenido</b> y llega un informe con las medidas de cada unidad.<br><br>Hay que comparar cada medida con lo especificado y decidir. Aceptar material no conforme ahorra tiempo ahora, pero el defecto aparece después: el óptico, al verificar el telescopio; el mecánico, en el <b>ensayo de vibración</b>, con todo montado.' + firma('Lorea Uranga', 'Calidad y ensayos')},
   {sem:4, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Reserva de la mesa de vibración', cuerpo:EUS_RESERVA},
-  Object.assign({sem:5, ped:{num:'CT-3107', cli:'Agrodatos Ebro', art:'CAQ-30', cant:3, sem:16}}, EUS_EXTRA),
-  {sem:9, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Agrodatos Ebro solicita fecha en firme',
-   cuerpo:'Agrodatos Ebro solicita fecha en firme para el CT-3103, con objeto de reservar el lanzamiento. Debe consultarse la previsión antes de responder.',
+  Object.assign({sem:5, ped:{num:'CT-3107', cli:'Indra', art:'CAQ-30', cant:3, sem:16}}, EUS_EXTRA),
+  {sem:9, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Indra solicita fecha en firme',
+   cuerpo:'Indra solicita fecha en firme para el CT-3103, con objeto de reservar el lanzamiento. Debe consultarse la previsión antes de responder.',
    pregunta:{ped:'CT-3103', texto:'¿Se confirma la fecha en firme?', ops:ARB_OPS}},
   {sem:12, tipo:'interno', de:EUS_GENTE.gerencia, asunto:'Cierre de trimestre',
    cuerpo:'El material comprado y no consumido se contabiliza como inmovilizado. En esta empresa pesa mucho: un solo espejo primario cuesta más que toda la tornillería del año.'}],
@@ -5493,18 +5493,18 @@ const EUS_CORREOS = {
      {id:'reg', txt:'Regularizar las existencias y revisar el MRP', accion:'regulariza', bien:true},
      {id:'esp', txt:'Esperar al próximo recuento', accion:'espera', bien:false}]}},
   {sem:4, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Reserva de la mesa de vibración', cuerpo:EUS_RESERVA},
-  Object.assign({sem:5, ped:{num:'CT-3107', cli:'Agrodatos Ebro', art:'CAQ-30', cant:4, sem:18}}, EUS_EXTRA),
+  Object.assign({sem:5, ped:{num:'CT-3107', cli:'Indra', art:'CAQ-30', cant:4, sem:18}}, EUS_EXTRA),
   {sem:4, tipo:'interno', de:EUS_GENTE.calidad, asunto:'Imprevistos en la recepción',
    cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Los espejos se miden con el interferómetro, que da su error de frente de onda RMS, y en la optomecánica se comprueban tolerancias y helicoils. Si algo no cumple, o el embalaje o la documentación presentan anomalías, el lote queda <b>retenido</b> hasta que se decida qué hacer con él.<br><br>El defecto puede no verse: aparece después, en la verificación del telescopio o en el ensayo de vibración, cuando el elemento ya está montado.'},
   {sem:10, tipo:'interno', de:EUS_GENTE.gerencia, asunto:'Cierre de trimestre',
    cuerpo:'El informe recoge el valor del material comprado y no consumido, así como las horas empleadas en preparaciones evitables.'},
   {sem:13, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Consultas de clientes sobre fechas de entrega',
-   cuerpo:'Agrodatos Ebro y el Instituto Klima solicitan confirmación de fechas. Debe consultarse la previsión e indicar qué respuesta corresponde al <b>CT-3103</b>.',
+   cuerpo:'Indra y la NASA solicitan confirmación de fechas. Debe consultarse la previsión e indicar qué respuesta corresponde al <b>CT-3103</b>.',
    pregunta:{ped:'CT-3103', texto:'¿Qué respuesta corresponde al CT-3103?', ops:ARB_OPS}}]};
 const EUS_NIVELES = {
  tutorial:{nom:'Tutorial', final:'OPT-30', arts:['OPT-30', 'EPR-30', 'ESE-08', 'TUB-30', 'OPM-30', 'ADH-20'], correos:EUS_CORREOS.tutorial,
   fin:10, guia:true, tutorial:true, lotes:false, val:false, taller:false, prov:false, inc:[],
-  peds:[{num:'CT-3101', cli:'Observatorio Izarraitz', art:'OPT-30', cant:6, sem:7}],
+  peds:[{num:'CT-3101', cli:'Airbus', art:'OPT-30', cant:6, sem:7}],
   res:'Demostración guiada: el sistema realiza y explica cada paso.',
   pts:['Un contrato: 6 telescopios de cámara para la semana 7',
        'Compra de los elementos y montaje en sala blanca',
@@ -5577,6 +5577,17 @@ const gevsPts = kg => { const r = Math.min(1, 22.7 / kg), e = Math.max(.01, .026
 const EUS_PERFILES = {
  gevs:{nom:'NASA GEVS', doc:'norma GSFC-STD-7000', db:0, niv:'calificación, ' + EUS_KG + ' kg', col:'Nivel de ensayo', nota:'Hasta 22,7 kg, el nivel central es de 0,16 g²/Hz. La cámara pesa unos <b>' + EUS_KG + ' kg</b> y la norma permite reducirlo en proporción: 0,16 × 22,7 / ' + EUS_KG + '.', pts:gevsPts(EUS_KG)},
  spx:{nom:'SpaceX', doc:'guía de lanzamientos compartidos, tabla 4-6', db:3, niv:'entorno de vuelo publicado', pts:[[20, .01], [50, .015], [700, .015], [800, .03], [925, .03], [2000, .00644]]}};
+/* respuesta en la mesa, para las pantallas del 3D: por eje, modos [frecuencia en Hz, peso, factor Q].
+   La medida se obtiene de la prediccion con las desviaciones de EUS_DESV. Datos de ejemplo */
+const EUS_MODOS = {
+ 'CAQ-30':{X:[[112, 1.0, 14], [268, .42, 18], [640, .22, 20]], Y:[[126, 1.0, 13], [305, .38, 18], [720, .2, 20]], Z:[[184, 1.0, 12], [430, .4, 16], [910, .2, 20]]},
+ 'SAT-16':{X:[[46, 1.0, 12], [118, .45, 16], [290, .25, 18]], Y:[[52, 1.0, 12], [134, .42, 16], [330, .22, 18]], Z:[[88, 1.0, 11], [215, .4, 15], [480, .22, 18]]}};
+const EUS_DESV = [[.91, .8], [1.07, 1.25], [.92, .7]];   /* por modo: frecuencia y Q medidos respecto a los previstos */
+const modosV = (art, eje, medida) => EUS_MODOS[art][eje].map(([f, g, q], i) => medida ? [f * EUS_DESV[i][0], g, q * EUS_DESV[i][1]] : [f, g, q]);
+/* amplificacion: respuesta del conjunto dividida entre la vibracion de la mesa */
+function amplifica(art, eje, f, medida) { let re = 1, im = 0; modosV(art, eje, medida).forEach(([f0, g, q]) => { const r = f / f0, a = 1 - r * r, b = r / q, d = a * a + b * b; re += g * r * r * a / d; im -= g * r * r * b / d; }); return Math.hypot(re, im); }
+/* maximo de la curva alrededor de cada modo */
+const picosV = (art, eje, medida) => modosV(art, eje, medida).map(([f0]) => { let p = {f:f0, v:0}; for (let k = .92; k <= 1.08; k += .002) { const v = amplifica(art, eje, f0 * k, medida); if (v > p.v) p = {f:f0 * k, v}; } return p; });
 /* verificacion del telescopio: error RMS del frente de onda, en nanometros */
 const EUS_VERIF = {'OPT-30':{que:'el telescopio', tipo:'optica', onda:632.8, div:14}};
 EMPRESAS.eus = {id:'eus', emp:EUS_EMPRESA, marca:'', dib:EUS_DIB, art:EUS_ART, bom:EUS_BOM, maq:EUS_MAQ, prov:EUS_PROV, peds:EUS_PEDIDOS, correos:EUS_CORREOS, niveles:EUS_NIVELES,
@@ -13444,12 +13455,20 @@ var NaveEUS = k => {
  const SITIO = {'MO-1':-19.5, 'MO-2':-12.5, 'MO-3':-5.5, 'MD-4':4.2, 'SV-5':17};
  const brilla = (m, i) => { m.material.emissive = new T.Color('#FFFFFF'); m.material.emissiveMap = m.material.map; m.material.emissiveIntensity = i || .8; m.material.roughness = .3; return m; };
  const cartel = (g, txt, w, x, y, z, ry, sub) => { const r = rotuloG(w, sub ? .62 : .42, AMA, TINTA, (q, a, b) => { q.textAlign = 'center'; let f = b * (sub ? .46 : .62); do { q.font = '700 ' + f + 'px ' + LETRA; f *= .95; } while (q.measureText(txt).width > a * .94); q.fillText(txt, a / 2, b * (sub ? .33 : .54)); if (sub) { q.font = '600 ' + b * .27 + 'px ' + LETRA; q.fillText(sub, a / 2, b * .76); } }); r.position.set(x, y, z); r.rotation.y = ry || 0; g.add(r); return r; };
- /* ---- pantallas: franjas de interferencia y perfiles de vibración aleatoria, dibujados con sus datos */
+ /* ---- pantallas: franjas de interferencia y respuesta a la vibración, dibujadas con sus datos */
  const franjas = (g, a, b, n) => { g.fillStyle = '#0B1626'; g.fillRect(0, 0, a, b); const R = Math.min(a, b) * .43, cx = a * .5, cy = b * .5, d = g.getImageData(0, 0, a, b), D = d.data;
   for (let y = 0; y < b; y++) for (let x = 0; x < a; x++) { const u = (x - cx) / R, v = (y - cy) / R, r2 = u * u + v * v; if (r2 > 1 || r2 < .075) continue; const f = .5 + .5 * Math.cos(2 * Math.PI * (n * .9 * u + .8 * r2 * v + .5 * (u * u - v * v))), i = (y * a + x) * 4; D[i] = 60 + 195 * f; D[i + 1] = 26 + 60 * f; D[i + 2] = 30 + 40 * f; } g.putImageData(d, 0, 0); };
- const perfil = (g, a, b, ids) => { const P = EUS_PERFILES, x = f => a * (.09 + .87 * Math.log(f / 20) / Math.log(100)), y = v => b * (.88 - .66 * (Math.log10(v) + 2.4) / 2.0);
-  g.fillStyle = '#0B1626'; g.fillRect(0, 0, a, b); g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 2; for (const f of [20, 50, 100, 200, 500, 1000, 2000]) { g.beginPath(); g.moveTo(x(f), b * .2); g.lineTo(x(f), b * .9); g.stroke(); } for (const v of [.004, .01, .04, .1, .3]) { g.beginPath(); g.moveTo(a * .09, y(v)); g.lineTo(a * .96, y(v)); g.stroke(); }
-  g.textAlign = 'left'; ids.forEach((id, i) => { const p = P[id], c = i ? '#FFC21A' : '#59D0F5'; g.strokeStyle = g.fillStyle = c; g.lineWidth = b * .018; g.beginPath(); p.pts.forEach((q, j) => g[j ? 'lineTo' : 'moveTo'](x(q[0]), y(q[1]))); g.stroke(); }); };
+ /* respuesta de un conjunto en un eje: predicción del modelo, medida y frecuencia de cada pico. Sin cifras de amplificación, por decisión del profesor */
+ const respuesta = (g, a, b, art, eje, mini) => { const x = f => a * (.1 + .86 * Math.log(f / 20) / Math.log(100)), y = v => b * (.88 - .6 * (Math.log10(Math.max(v, .1)) + 1) / 2.6), F = [];
+  for (let i = 0; i <= 420; i++) F.push(20 * 100 ** (i / 420));
+  g.fillStyle = '#0B1626'; g.fillRect(0, 0, a, b); g.strokeStyle = 'rgba(255,255,255,.15)'; g.lineWidth = 2; g.fillStyle = 'rgba(255,255,255,.72)'; g.font = '600 ' + b * (mini ? .075 : .06) + 'px ' + LETRA; g.textBaseline = 'middle';
+  for (const f of [20, 50, 100, 200, 500, 1000, 2000]) { g.beginPath(); g.moveTo(x(f), y(39)); g.lineTo(x(f), y(.1)); g.stroke(); g.textAlign = f === 2000 ? 'right' : 'center'; if (!mini || f === 20 || f === 200 || f === 2000) g.fillText(f + (f === 2000 ? ' Hz' : ''), x(f), b * .94); }
+  for (const v of [.1, 1, 10]) { g.beginPath(); g.moveTo(a * .1, y(v)); g.lineTo(a * .96, y(v)); g.stroke(); }
+  const linea = (m, c, w, d) => { g.save(); g.beginPath(); g.rect(a * .1, y(39), a * .86, y(.1) - y(39)); g.clip(); g.strokeStyle = c; g.lineWidth = b * w; g.lineJoin = 'round'; g.setLineDash(d); g.beginPath(); F.forEach((f, i) => g[i ? 'lineTo' : 'moveTo'](x(f), y(amplifica(art, eje, f, m)))); g.stroke(); g.restore(); };
+  linea(false, '#59D0F5', mini ? .02 : .014, [b * .04, b * .022]); linea(true, '#FFC21A', mini ? .024 : .017, []);
+  g.textAlign = 'left'; g.fillStyle = '#FFFFFF'; g.font = '700 ' + b * (mini ? .12 : .1) + 'px ' + LETRA; g.fillText('Eje ' + eje, a * .04, b * .09);
+  g.font = '600 ' + b * (mini ? .085 : .075) + 'px ' + LETRA; g.fillStyle = '#59D0F5'; g.fillText('- -  Predicción', a * (mini ? .28 : .42), b * .09); g.fillStyle = '#FFC21A'; g.fillText('—  Medida', a * (mini ? .68 : .74), b * .09);
+  picosV(art, eje, true).forEach(p => { g.fillStyle = '#FF6B5E'; g.beginPath(); g.arc(x(p.f), y(p.v), b * .02, 0, 7); g.fill(); g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.font = '700 ' + b * (mini ? .1 : .085) + 'px ' + LETRA; g.fillText(Math.round(p.f) + ' Hz', x(p.f), y(p.v) - b * .075); }); };
  /* ---- suelo continuo: resina blanca, juntas soldadas, líneas amarillas y el nombre de cada sala */
  const mapa = lienzo(4096, 2731, (g, w, h) => { const q = w / NX, X = x => (x + NX / 2) * q, Z = z => (z + NZ / 2) * q;
   g.fillStyle = '#EEF1F3'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(120,135,148,.20)'; g.lineWidth = 3; for (let x = -22; x < 24; x += 2) { g.beginPath(); g.moveTo(X(x), 0); g.lineTo(X(x), h); g.stroke(); } for (let z = -14; z < 16; z += 4) { g.beginPath(); g.moveTo(0, Z(z)); g.lineTo(w, Z(z)); g.stroke(); }
@@ -13553,7 +13572,8 @@ var NaveEUS = k => {
    for (const [x, z] of [[1.6, -2.4], [1.6, 1.7], [4.9, -2.4], [4.9, 1.7]]) o.caja('alu', .09, 2.6, .09, x, 0, z); o.caja('blancoSala', 3.4, .12, 1.7, 3.25, 2.6, -1.6, .02); o.caja('blancoSala', 3.3, 2.55, .05, 3.25, .0, -2.42); o.caja('vidrio', .012, 2.55, 4.0, 1.6, .02, -.35); o.caja('vidrio', .012, 2.55, 4.0, 4.9, .02, -.35); o.caja('alu', 3.36, .07, .07, 3.25, 2.55, 1.7); for (const x of [1.6, 4.9]) o.caja('alu', .07, .07, 4.1, x, 2.55, -.35);
    o.caja('blancoSala', 2.8, .05, .8, 3.25, .76, -1.7, .01); for (const x of [1.95, 4.55]) o.caja('blanco', .05, .76, .7, x, 0, -1.7); for (const x of [2.55, 3.95]) o.caja('oscuro', 1.24, .76, .04, x, .92, -1.95, .01); persona(o, 2.6, 0, -.95, Math.PI, {pose:'trabaja'}); persona(o, 3.95, 0, -.9, Math.PI - .1, {pose:'tableta'}); if (w !== 'nada') persona(o, X + 1.6, .16, 1.05, -2.2, {pose:'tableta'});
    for (const x of [-1.95, 1.95]) o.caja('alu', .07, 2.25, .07, X + x, 0, -2.95); o.caja('oscuro', 4.1, 1.75, .06, X, 2.1, -2.95, .02); G.add(o.fin());
-   ['gevs', 'spx'].forEach((p, i) => { const r = brilla(rotuloG(1.18, .7, '#0B1626', '#FFFFFF', (g, a, b) => perfil(g, a, b, [p]))); r.position.set(2.55 + i * 1.4, 1.3, -1.925); G.add(r); }); const gr = brilla(rotuloG(3.96, 1.61, '#0B1626', '#FFFFFF', (g, a, b) => perfil(g, a, b, ['gevs', 'spx']))); gr.position.set(X, 2.975, -2.91); G.add(gr);
+   /* pantalla grande, eje X; en los puestos, los ejes Y y Z. Sin orden en curso se muestra la cámara */
+  const art = w === 'SAT' ? 'SAT-16' : 'CAQ-30'; ['Y', 'Z'].forEach((e, i) => { const r = brilla(rotuloG(1.18, .7, '#0B1626', '#FFFFFF', (g, a, b) => respuesta(g, a, b, art, e, true))); r.position.set(2.55 + i * 1.4, 1.3, -1.925); G.add(r); }); const gr = brilla(rotuloG(3.96, 1.61, '#0B1626', '#FFFFFF', (g, a, b) => respuesta(g, a, b, art, 'X'))); gr.position.set(X, 2.975, -2.91); G.add(gr);
    const L = baliza(G, 4.75, 2.65, 1.6), tl = tiraLuz(G, 3.1, 3.25, 2.6, 1.75);
    const me = suelta(G, q => { q.cil('acero', .5, .1, 0, .05, 0, 'y', 48); q.cil('grafito', .3, .06, 0, .13, 0, 'y', 36); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; q.cil('cromo', .022, .03, Math.cos(a) * .42, .115, Math.sin(a) * .42, 'y', 8); }
     if (w === 'SAT') satel(q, 0, .16, 0, .4, 0, 1.15); else if (w === 'CAQ') { q.caja('acero', .5, .06, .5, 0, .16, 0, .01); camara(q, 0, .2, 0, 1.4, 1, .4); }
