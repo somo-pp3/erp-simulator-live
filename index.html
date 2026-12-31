@@ -5470,7 +5470,7 @@ const EUS_CORREOS = {
   {sem:1, tipo:'aviso', de:EUS_GENTE.compras, asunto:'Proveedores: precio, calendario y puntualidad', cuerpo:EUS_PROVEEDORES},
   Object.assign({sem:2}, EUS_CADUCA),
   {sem:3, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Imprevistos en la recepción',
-   cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Los espejos se miden con el <b>interferómetro</b>, que da su error de frente de onda. En las piezas de optomecánica se comprueban las <b>tolerancias del plano</b> y los <b>helicoils</b>, los insertos roscados. Si algo no cumple, el lote queda <b>retenido</b> y llega un informe con las medidas de cada unidad.<br><br>Hay que comparar cada medida con lo especificado y decidir. Aceptar material no conforme ahorra tiempo ahora, pero el defecto aparece después: el óptico, al verificar el telescopio; el mecánico, en el <b>ensayo de vibración</b>, con todo montado.' + firma('Lorea Uranga', 'Calidad y ensayos')},
+   cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Los espejos se miden con el <b>interferómetro</b>, que da su error de frente de onda RMS. En las piezas de optomecánica se comprueban las <b>tolerancias del plano</b> y los <b>helicoils</b>, los insertos roscados. Si algo no cumple, el lote queda <b>retenido</b> y llega un informe con las medidas de cada unidad.<br><br>Hay que comparar cada medida con lo especificado y decidir. Aceptar material no conforme ahorra tiempo ahora, pero el defecto aparece después: el óptico, al verificar el telescopio; el mecánico, en el <b>ensayo de vibración</b>, con todo montado.' + firma('Lorea Uranga', 'Calidad y ensayos')},
   {sem:4, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Reserva de la mesa de vibración', cuerpo:EUS_RESERVA},
   Object.assign({sem:5, ped:{num:'CT-3107', cli:'Agrodatos Ebro', art:'CAQ-30', cant:3, sem:16}}, EUS_EXTRA),
   {sem:9, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Agrodatos Ebro solicita fecha en firme',
@@ -5495,7 +5495,7 @@ const EUS_CORREOS = {
   {sem:4, tipo:'aviso', de:EUS_GENTE.calidad, asunto:'Reserva de la mesa de vibración', cuerpo:EUS_RESERVA},
   Object.assign({sem:5, ped:{num:'CT-3107', cli:'Agrodatos Ebro', art:'CAQ-30', cant:4, sem:18}}, EUS_EXTRA),
   {sem:4, tipo:'interno', de:EUS_GENTE.calidad, asunto:'Imprevistos en la recepción',
-   cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Los espejos se miden con el interferómetro y en la optomecánica se comprueban tolerancias y helicoils. Si algo no cumple, o el embalaje o la documentación presentan anomalías, el lote queda <b>retenido</b> hasta que se decida qué hacer con él.<br><br>El defecto puede no verse: aparece después, en la verificación del telescopio o en el ensayo de vibración, cuando el elemento ya está montado.'},
+   cuerpo:'Un elemento de vuelo no entra en almacén solo porque haya llegado. Los espejos se miden con el interferómetro, que da su error de frente de onda RMS, y en la optomecánica se comprueban tolerancias y helicoils. Si algo no cumple, o el embalaje o la documentación presentan anomalías, el lote queda <b>retenido</b> hasta que se decida qué hacer con él.<br><br>El defecto puede no verse: aparece después, en la verificación del telescopio o en el ensayo de vibración, cuando el elemento ya está montado.'},
   {sem:10, tipo:'interno', de:EUS_GENTE.gerencia, asunto:'Cierre de trimestre',
    cuerpo:'El informe recoge el valor del material comprado y no consumido, así como las horas empleadas en preparaciones evitables.'},
   {sem:13, tipo:'interno', de:EUS_GENTE.comercial, asunto:'Consultas de clientes sobre fechas de entrega',
@@ -5577,7 +5577,7 @@ const gevsPts = kg => { const r = Math.min(1, 22.7 / kg), e = Math.max(.01, .026
 const EUS_PERFILES = {
  gevs:{nom:'NASA GEVS', doc:'norma GSFC-STD-7000', db:0, niv:'calificación, ' + EUS_KG + ' kg', col:'Nivel de ensayo', nota:'Hasta 22,7 kg, el nivel central es de 0,16 g²/Hz. La cámara pesa unos <b>' + EUS_KG + ' kg</b> y la norma permite reducirlo en proporción: 0,16 × 22,7 / ' + EUS_KG + '.', pts:gevsPts(EUS_KG)},
  spx:{nom:'SpaceX', doc:'guía de lanzamientos compartidos, tabla 4-6', db:3, niv:'entorno de vuelo publicado', pts:[[20, .01], [50, .015], [700, .015], [800, .03], [925, .03], [2000, .00644]]}};
-/* verificacion del telescopio: error del frente de onda, en nanometros */
+/* verificacion del telescopio: error RMS del frente de onda, en nanometros */
 const EUS_VERIF = {'OPT-30':{que:'el telescopio', tipo:'optica', onda:632.8, div:14}};
 EMPRESAS.eus = {id:'eus', emp:EUS_EMPRESA, marca:'', dib:EUS_DIB, art:EUS_ART, bom:EUS_BOM, maq:EUS_MAQ, prov:EUS_PROV, peds:EUS_PEDIDOS, correos:EUS_CORREOS, niveles:EUS_NIVELES,
  gente:EUS_GENTE, contacto:EUS_CONTACTO, carteras:EUS_CARTERAS, gs1:'4530', sector:'Espacio', tipo:'Montaje y ensayo de elementos comprados', soloMontaje:true, sinMant:true, orden:'OM-', vibra:EUS_VIBRA, verif:EUS_VERIF, perfiles:EUS_PERFILES, sistemas:EUS_SISTEMAS,
@@ -5672,8 +5672,8 @@ function mideLote(k, oc, cant) {
  return L;
 }
 const INFORME = {
- wfe:{tit:'Medida con interferómetro', pza:'Espejo', crit:'Error de frente de onda especificado: 0,050 longitudes de onda como máximo (λ/20). Con el láser de 632,8 nm equivale a 31,6 nm.',
-  col:[['Error (λ)', 'n'], ['Error (nm)', 'n']], fil:u => [c3(u.frac), n1(u.frac * ONDA)]},
+ wfe:{tit:'Medida con interferómetro', pza:'Espejo', crit:'Error de frente de onda especificado: λ/20 RMS como máximo, es decir, 0,050 longitudes de onda. Con el láser de 632,8 nm equivale a 31,6 nm RMS. El valor RMS, o cuadrático medio, resume el error de toda la superficie, no solo el del punto peor.',
+  col:[['Error RMS (λ)', 'n'], ['Error RMS (nm)', 'n']], fil:u => [c3(u.frac), n1(u.frac * ONDA)]},
  tol:{tit:'Medida por coordenadas', pza:'Pieza', crit:'Según plano: asiento del espejo secundario, Ø 80 H7, de 80,000 a 80,030 mm. Planitud de la brida: 0,020 mm como máximo.',
   col:[['Asiento (mm)', 'n'], ['Planitud (mm)', 'n']], fil:u => [c3(u.dia), c3(u.pla)]},
  heli:{tit:'Inspección de los helicoils', pza:'Pieza', crit:'Según plano: insertos M3, hundidos entre 0,13 y 0,38 mm bajo la superficie, con la lengüeta de montaje retirada y con el calibre «pasa» entrando sin esfuerzo. Se anota el peor inserto de cada pieza.',
@@ -5685,7 +5685,7 @@ function informeLote(k, oc, cant, ver) {
 }
 const RECEP = {
  wfe:{art:'EPR-30', tit:'Espejos fuera de especificación óptica', de:'calidad',
-  cuerpo:o => 'En la sala de metrología se han medido con el <b>interferómetro</b> los espejos primarios de <b>' + o.id + '</b> (' + ud(o.cant) + ' ud.). El informe recoge el <b>error de frente de onda</b> de cada uno. Hay valores que no cumplen lo especificado en el pedido.' + informeLote('wfe', o.id, o.cant) + 'El lote queda en cuarentena hasta que se decida.',
+  cuerpo:o => 'En la sala de metrología se han medido con el <b>interferómetro</b> los espejos primarios de <b>' + o.id + '</b> (' + ud(o.cant) + ' ud.). El informe recoge el <b>error de frente de onda RMS</b> de cada uno. Hay valores que no cumplen lo especificado en el pedido.' + informeLote('wfe', o.id, o.cant) + 'El lote queda en cuarentena hasta que se decida.',
   texto:'¿Qué se hace con los espejos?', ops:[
    {id:'ace', txt:'Aceptar todo el lote y compensar el error al alinear el telescopio', accion:'acepta', bien:false, res:'El lote entra en almacén. La alineación corrige la posición de un espejo, no la forma de su superficie: el error aparecerá al verificar el telescopio.'},
    {id:'par', txt:'Aceptar los conformes y devolver los no conformes para repulido (dos semanas)', accion:'parcial', plazo:2, bien:true, res:'Los espejos conformes entran en almacén. El proveedor corrige la superficie de los demás y los devuelve medidos en dos semanas, sin coste.'},
@@ -5797,7 +5797,7 @@ const esEns = of => !!(S.riesgo && ((EMP.vibra && EMP.vibra[of.art]) || esVer(of
 function lleva(art, h) { return art === h || (BOM[art] || []).some(x => lleva(x[0], h)); }
 const pasaDe = of => of.pasadas || 1;
 /* lo que descubre el interferometro al verificar el telescopio, con su explicacion */
-const VISTO_OPT = {choque:'el espejo se deformó con el golpe y se aceptó sin medirlo', wfe:'el espejo se aceptó con un error de frente de onda superior al especificado', tol:'el asiento, fuera de tolerancia, aprieta el espejo y lo deforma'};
+const VISTO_OPT = {choque:'el espejo se deformó con el golpe y se aceptó sin medirlo', wfe:'el espejo se aceptó con un error de frente de onda RMS superior al especificado', tol:'el asiento, fuera de tolerancia, aprieta el espejo y lo deforma'};
 /* el material dudoso aparece en la primera comprobacion que puede verlo: un espejo
    deformado, en la verificacion optica; lo demas, en el ensayo de vibracion */
 const fallaEns = (of, p) => S.riesgo.filter(r => r.of ? r.of === of.id && r.pas === (p || pasaDe(of)) : !p && of.estado === 'En curso' && r.sem < of.lanza && !!VISTO_OPT[r.k] === esVer(of) && lleva(of.art, r.art));
@@ -5807,7 +5807,7 @@ function noSupera(of) {
  const p = pasaDe(of), ver = esVer(of), mas = ver ? SEM_REALINEAR : SEM_REPETIR; R.forEach(r => { r.of = of.id; r.pas = p; });
  of.llega = S.sem + mas; of.dur = (of.dur || 0) + mas; of.pasadas = p + 1; if (N_().taller) S.maq[of.maq].libre = Math.max(S.maq[of.maq].libre, of.llega);
  const d = R.map(r => r.art + ' (' + titR(r.k).toLowerCase() + ')').join(' y '), v = ensayoDe(of, p);
- if (ver) { llega(GENTE.calidad, 'Verificación no superada - ' + of.id, 'El interferómetro mide en el telescopio un error de <b>' + n1(v.rms) + ' nm</b>. El máximo admitido es ' + n1(v.max) + ' nm.<br><br>El origen es <b>' + d + '</b>: ' + R.map(r => VISTO_OPT[r.k]).join('; ') + '.<br><br>Hay que desmontar, sustituir el elemento y volver a calibrar. ' + of.id + ' estará disponible en la <b>semana ' + of.llega + '</b>, ' + mas + ' semanas más tarde, y la mesa ' + of.maq + ' sigue ocupada.', 'aviso');
+ if (ver) { llega(GENTE.calidad, 'Verificación no superada - ' + of.id, 'El interferómetro mide en el telescopio un error de <b>' + n1(v.rms) + ' nm RMS</b>. El máximo admitido es ' + n1(v.max) + ' nm RMS.<br><br>El origen es <b>' + d + '</b>: ' + R.map(r => VISTO_OPT[r.k]).join('; ') + '.<br><br>Hay que desmontar, sustituir el elemento y volver a calibrar. ' + of.id + ' estará disponible en la <b>semana ' + of.llega + '</b>, ' + mas + ' semanas más tarde, y la mesa ' + of.maq + ' sigue ocupada.', 'aviso');
   anota(S.sem, 'VERIFICACIÓN NO SUPERADA en ' + of.id + ': origen en ' + R.map(r => r.art).join(' y ') + '. Sustitución y nueva calibración hasta la semana ' + of.llega + '.', 'mal'); return true; }
  llega(GENTE.calidad, 'Ensayo no superado - ' + of.id, 'Se ha aflojado o dañado un elemento de ' + EMP.vibra[of.art].que + ' al vibrar en el <b>eje ' + v.eje + '</b>.<br><br>Al desmontar se ha localizado el origen: <b>' + d + '</b>. Es material que se aceptó sin descartar la anomalía.<br><br>Hay que desmontar, sustituir el elemento y repetir el ensayo en los tres ejes. ' + of.id + ' estará disponible en la <b>semana ' + of.llega + '</b>, ' + SEM_REPETIR + ' semanas más tarde.', 'aviso');
  anota(S.sem, 'ENSAYO NO SUPERADO en ' + of.id + ': origen en ' + R.map(r => r.art).join(' y ') + '. Reparación y nuevo ensayo hasta la semana ' + of.llega + '.', 'mal'); revisaRes();
@@ -5904,7 +5904,7 @@ const cabHoja = (t, ac) => '<section class="ensa" id="ensa"><h4>' + t + '<button
 function hojaVer(e) {
  const d = ensayoDe(e.of, e.p), I = interfero(d);
  return cabHoja(e.of.id + ', ' + ud(e.of.cant) + ' ud. de ' + e.of.art + (e.p > 1 ? ', verificación repetida' : ''), 'encierra') + '<div class="inter"><figure><img src="' + I[0] + '" alt="Interferograma con ' + (d.mal ? 'franjas deformadas en una zona' : 'franjas casi rectas') + '" width="220" height="220"><figcaption>Franjas de interferencia. Donde se curvan hay un error</figcaption></figure><figure><img src="' + I[1] + '" alt="Mapa del error, en naranja las zonas altas y en azul las bajas" width="220" height="220"><figcaption>Mapa del error: naranja, alto; azul, bajo</figcaption></figure></div>'
-  + '<p class="ecri">' + c3(d.frac) + ' × ' + n1(d.m.onda) + ' = <b>' + n1(d.rms) + ' nm</b>. Máximo para el telescopio completo: ' + n1(d.max) + ' nm (λ/' + d.m.div + '). ' + chip(d.mal ? 'No válido' : 'Correcto', d.mal ? 'rojo' : 'verde') + '</p></section>';
+  + '<p class="ecri">' + c3(d.frac) + ' × ' + n1(d.m.onda) + ' = <b>' + n1(d.rms) + ' nm RMS</b>. Máximo para el telescopio completo: ' + n1(d.max) + ' nm RMS (λ/' + d.m.div + '). ' + chip(d.mal ? 'No válido' : 'Correcto', d.mal ? 'rojo' : 'verde') + '</p></section>';
 }
 function hojaRet(k) {
  const r = S.ret[k], c = RECEP[k], o = r.op && c.ops.find(q => q.id === r.op); let h = cabHoja('Informe de inspección de ' + r.oc + ', ' + ud(r.cant) + ' ud. de ' + c.art, 'retcierra');
@@ -5933,7 +5933,7 @@ const pantallaRecep = () => {
  h += '<h3 class="sec">Inspección e imprevistos en la recepción</h3>' + (verRet && S.ret && S.ret[verRet] ? hojaRet(verRet) : '') + tabla([['Sem.', 'c'], ['Documento'], ['Ref.'], ['Anomalía'], ['Decisión'], ['Valoración', 'c'], ['', 'c']], K.map(k => { const r = S.ret[k], c = RECEP[k], o = r.op && c.ops.find(q => q.id === r.op); return '<tr><td class="c">' + r.sem + '</td><td class="cod">' + r.oc + '</td><td class="cod">' + c.art + '</td><td>' + c.tit + '</td><td>' + (o ? o.txt : 'Pendiente') + '</td><td class="c">' + (o ? chip(o.bien ? 'Adecuada' : 'Mejorable', o.bien ? 'verde' : 'rojo') : chip('Retenido', 'nara')) + '</td><td class="c">' + (INFORME[k] ? '<button type="button" class="sec2 mini nw" data-ac="retve" data-id="' + k + '">Ver informe</button>' : '') + '</td></tr>'; }), 'Ningún lote ha presentado anomalías por ahora.');
  h += bloqueMesaV();
  const L = ensayos().filter(e => esVer(e.of)).reverse(), sel = L.find(e => e.k === verEns);
- return h + '<h3 class="sec">Verificación de los telescopios</h3>' + (sel ? hojaVer(sel) : '') + tabla([['Orden'], ['Ref.'], ['Cantidad', 'n'], ['Error medido (nm)', 'n'], ['Resultado', 'c'], ['', 'c']], L.map(e => { const d = ensayoDe(e.of, e.p); return '<tr><td class="cod">' + e.of.id + (e.p > 1 ? '<small class="puesto">Repetición ' + (e.p - 1) + '</small>' : '') + '</td><td class="cod">' + e.of.art + '</td><td class="n">' + ud(e.of.cant) + '</td><td class="n">' + n1(d.rms) + '</td><td class="c">' + chip(d.mal ? 'No válido' : 'Correcto', d.mal ? 'rojo' : 'verde') + '</td><td class="c"><button type="button" class="sec2 mini" data-ac="enve" data-id="' + e.k + '">Ver la hoja</button></td></tr>'; }), 'Los resultados aparecen cuando un telescopio termina en una mesa óptica.');
+ return h + '<h3 class="sec">Verificación de los telescopios</h3>' + (sel ? hojaVer(sel) : '') + tabla([['Orden'], ['Ref.'], ['Cantidad', 'n'], ['Error RMS (nm)', 'n'], ['Resultado', 'c'], ['', 'c']], L.map(e => { const d = ensayoDe(e.of, e.p); return '<tr><td class="cod">' + e.of.id + (e.p > 1 ? '<small class="puesto">Repetición ' + (e.p - 1) + '</small>' : '') + '</td><td class="cod">' + e.of.art + '</td><td class="n">' + ud(e.of.cant) + '</td><td class="n">' + n1(d.rms) + '</td><td class="c">' + chip(d.mal ? 'No válido' : 'Correcto', d.mal ? 'rojo' : 'verde') + '</td><td class="c"><button type="button" class="sec2 mini" data-ac="enve" data-id="' + e.k + '">Ver la hoja</button></td></tr>'; }), 'Los resultados aparecen cuando un telescopio termina en una mesa óptica.');
 };
 /* tabla de lotes, dentro de Movimientos */
 function bloqueLotes() {
