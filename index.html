@@ -5393,7 +5393,7 @@ const EUS_MAQ = {
  'MD-4':{nom:'Mesa de integración y despliegue', forma:'despliegue', cambio:'preparación de la mesa', igual:'Mesa ya preparada para integrar satélites',
   proceso:'La cámara y los paneles solares se montan sobre la <b>plataforma completa</b>, que se compra con el ordenador, las baterías, el control de actitud y la radio. El resultado es el satélite integrado, SIN-16.|Después se hacen las pruebas funcionales y el <b>despliegue de los paneles solares</b>. Un carril superior sostiene su peso, porque están calculados para abrirse sin gravedad.|La orden solo puede lanzarse con <b>todos los elementos</b> en almacén.'},
  'SV-5':{nom:'Mesa de vibración para calificación', forma:'vibra', cuello:true, reserva:true, cambio:'cambio de utillaje', igual:'Mismo utillaje que la orden anterior',
-  proceso:'La cámara o el satélite se fija a la <b>mesa de vibración</b>, que reproduce las vibraciones del lanzamiento. La cámara se ensaya con el perfil de <b>NASA GEVS</b> y el satélite, con el de <b>SpaceX</b>. Se ensaya por separado en los tres ejes, <b>X, Y y Z</b>. Hay que <b>reservar la mesa</b> antes de lanzar la orden.|La unidad que supera los tres ejes queda <b>calificada</b>: CAQ-30 la cámara y SAT-16 el satélite.|Solo hay una y por ella pasan todas las cámaras de venta suelta y todos los satélites. El <b>cambio de utillaje</b> entre unos y otros ocupa una semana, que se evita al agrupar órdenes del mismo tipo.'}};
+  proceso:'La cámara o el satélite se fija a la <b>mesa de vibración</b>, que reproduce las vibraciones del lanzamiento. La cámara, de unos 60 kg, se ensaya con el perfil de <b>NASA GEVS</b> y el satélite, con el de <b>SpaceX</b>. Se ensaya por separado en los tres ejes, <b>X, Y y Z</b>. Hay que <b>reservar la mesa</b> antes de lanzar la orden.|La unidad que supera los tres ejes queda <b>calificada</b>: CAQ-30 la cámara y SAT-16 el satélite.|Solo hay una y por ella pasan todas las cámaras de venta suelta y todos los satélites. El <b>cambio de utillaje</b> entre unos y otros ocupa una semana, que se evita al agrupar órdenes del mismo tipo.'}};
 /* todos extranjeros salvo el de optomecanica, por decision del profesor. Nombres inventados, buscados para que no coincidan con empresas reales.
    cierre: semanas en que el proveedor no entrega. ret: retraso, en semanas, de sus entregas sucesivas */
 const EUS_PROV = {
@@ -5568,11 +5568,14 @@ Object.assign(LECCION, {
 /* conjuntos que se ensayan y perfil que se les aplica */
 const EUS_VIBRA = {'CAQ-30':{que:'la cámara', perfil:'gevs'}, 'SAT-16':{que:'el satélite', perfil:'spx'}};
 /* perfiles de vibracion aleatoria: [frecuencia en Hz, densidad en g2/Hz]. Son datos publicados.
-   GEVS: GSFC-STD-7000, componentes de hasta 22,7 kg, calificacion.
+   GEVS: GSFC-STD-7000, calificacion. Hasta 22,7 kg la meseta es de 0,16 g2/Hz; por encima se
+   reduce en proporcion al peso, 0,16 x 22,7/W. A partir de 59 kg los extremos no bajan de 0,01.
    SpaceX: Rideshare Payload User's Guide, version 11 (agosto de 2026), tabla 4-6; el
    satelite que vuela se ensaya 3 dB por encima (tabla 6-1, protovuelo) */
+const EUS_KG = 60;   /* camara con espejo primario de 400 mm, dato del profesor */
+const gevsPts = kg => { const r = Math.min(1, 22.7 / kg), e = Math.max(.01, .026 * r); return [[20, e], [50, .16 * r], [800, .16 * r], [2000, e]]; };
 const EUS_PERFILES = {
- gevs:{nom:'NASA GEVS', doc:'norma GSFC-STD-7000', db:0, niv:'nivel de calificación', pts:[[20, .026], [50, .16], [800, .16], [2000, .026]]},
+ gevs:{nom:'NASA GEVS', doc:'norma GSFC-STD-7000', db:0, niv:'calificación, ' + EUS_KG + ' kg', col:'Nivel de ensayo', nota:'Hasta 22,7 kg, el nivel central es de 0,16 g²/Hz. La cámara pesa unos <b>' + EUS_KG + ' kg</b> y la norma permite reducirlo en proporción: 0,16 × 22,7 / ' + EUS_KG + '.', pts:gevsPts(EUS_KG)},
  spx:{nom:'SpaceX', doc:'guía de lanzamientos compartidos, tabla 4-6', db:3, niv:'entorno de vuelo publicado', pts:[[20, .01], [50, .015], [700, .015], [800, .03], [925, .03], [2000, .00644]]}};
 /* verificacion del telescopio: error del frente de onda, en nanometros */
 const EUS_VERIF = {'OPT-30':{que:'el telescopio', tipo:'optica', onda:632.8, div:14}};
@@ -5877,7 +5880,7 @@ function grms(p, db) { let s = 0; for (let i = 1; i < p.pts.length; i++) { const
 const n2g = v => (Math.round(v * 100) / 100).toLocaleString('es-ES', {maximumFractionDigits:2});
 /* tabla del perfil publicado y, si procede, del nivel de ensayo */
 function tablaPSD(p) { const v = x => x.toLocaleString('es-ES', {maximumSignificantDigits:3}), f = 10 ** (p.db / 10);
- return '<p class="nota"><b>' + p.nom + '</b>, ' + p.doc + '. Densidad espectral en g²/Hz, igual en los tres ejes.</p>' + tabla([['Frecuencia (Hz)', 'n'], ['Perfil publicado', 'n']].concat(p.db ? [['Nivel de ensayo', 'n']] : []), p.pts.map(q => '<tr><td class="n">' + ud(q[0]) + '</td><td class="n">' + v(q[1]) + '</td>' + (p.db ? '<td class="n">' + (q[1] * f).toLocaleString('es-ES', {maximumSignificantDigits:2}) + '</td>' : '') + '</tr>').concat('<tr><td class="n"><b>g eficaces</b></td><td class="n"><b>' + n2g(grms(p, 0)) + '</b></td>' + (p.db ? '<td class="n"><b>' + n2g(grms(p, p.db)) + '</b></td>' : '') + '</tr>')); }
+ return '<p class="nota"><b>' + p.nom + '</b>, ' + p.doc + '. Densidad espectral en g²/Hz, igual en los tres ejes.' + (p.nota ? ' ' + p.nota : '') + '</p>' + tabla([['Frecuencia (Hz)', 'n'], [p.col || 'Perfil publicado', 'n']].concat(p.db ? [['Nivel de ensayo', 'n']] : []), p.pts.map(q => '<tr><td class="n">' + ud(q[0]) + '</td><td class="n">' + v(q[1]) + '</td>' + (p.db ? '<td class="n">' + (q[1] * f).toLocaleString('es-ES', {maximumSignificantDigits:2}) + '</td>' : '') + '</tr>').concat('<tr><td class="n"><b>g eficaces</b></td><td class="n"><b>' + n2g(grms(p, 0)) + '</b></td>' + (p.db ? '<td class="n"><b>' + n2g(grms(p, p.db)) + '</b></td>' : '') + '</tr>')); }
 function grafPSD(sel) {
  const E = EMP.perfiles, W = 640, H = 290, x0 = 58, y0 = 14, x1 = W - 14, y1 = H - 42, px = f => x0 + Math.log(f / 20) / Math.log(100) * (x1 - x0), ya = .005, yb = .5, py = g => y1 - Math.log(g / ya) / Math.log(yb / ya) * (y1 - y0), num = v => String(v).replace('.', ',');
  return '<svg class="vgraf psd" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Perfiles de vibración aleatoria. ' + Object.values(E).map(p => p.nom + ': ' + n2g(grms(p, 0)) + ' g eficaces').join('. ') + '.">'
