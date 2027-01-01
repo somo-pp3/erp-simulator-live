@@ -808,11 +808,11 @@ body.port{background:#0A1E37} body.port .pie{color:#D5DEE8} body.port .pie butto
 body.port .marco.solo{max-width:1180px;padding-block:clamp(26px,7vh,76px) 26px;min-height:calc(100vh - 62px);align-content:center}
 .pcab{color:#fff;max-width:660px;margin:0 0 26px}
 .pcab h1{margin:0;font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
-/* niveles: texto a la izquierda y logotipo a la derecha, alineado con las tarjetas */
-.pcab.pemc{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'v l' 't l';grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,64px);align-items:center;max-width:none}
-.pemc .volver{grid-area:v;justify-self:start} .pemc .plogoh{grid-area:l} .pcab.pemc p{grid-area:t;align-self:start;margin:0;max-width:78ch}
-.pemc .plogoh[style]{width:min(32vw,350px,calc(132px*var(--ar)))} .plogoh svg{display:block;width:100%;height:auto}
-@media (max-width:700px){.pcab.pemc{grid-template-areas:'v l' 't t';grid-template-rows:auto auto;column-gap:16px;row-gap:16px} .pemc .volver{margin:0} .pemc .plogoh[style]{width:min(42vw,calc(64px*var(--ar)))}}
+/* niveles: logotipo sobre la columna del alumnado y explicacion sobre las tarjetas de nivel */
+.pcab.pemc{display:grid;grid-template-columns:310px minmax(0,1fr);grid-template-areas:'v v' 'l t';column-gap:18px;row-gap:16px;align-items:center;max-width:none}
+.pemc .volver{grid-area:v;justify-self:start;margin:0} .pemc .plogoh{grid-area:l} .pcab.pemc p{grid-area:t;margin:0;max-width:86ch;text-wrap:pretty}
+.pemc .plogoh[style]{width:min(282px,calc(120px*var(--ar)))} .plogoh svg{display:block;width:100%;height:auto}
+@media (max-width:800px){.pcab.pemc{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'l v' 't t'} .pemc .plogoh[style]{width:min(46vw,calc(64px*var(--ar)))}}
 .pcab p{margin:12px 0 0;font-size:var(--l5);line-height:1.45;color:#DCE5EF;max-width:54ch}
 .pcab .volver{margin:0 0 14px;background:rgba(255,255,255,.14);color:#fff;border:0}
 .pcab .volver:hover{background:rgba(255,255,255,.26)}
