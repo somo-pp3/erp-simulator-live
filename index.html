@@ -1085,6 +1085,13 @@ td .sec2.mini{color:var(--azul)} td .ppal:disabled{background:none;border-color:
 .tarjeta.alerta,.tarjeta.bien{border-color:var(--linea)}
 @media (min-width:1201px){.marco:not(.ancha) .lateral{max-height:calc(100vh - var(--hb,74px) - 32px);top:calc(env(safe-area-inset-top,0px) + var(--hb,74px) + 16px);overflow-y:auto;scrollbar-width:thin}}
 @media (max-width:700px){.fila-c{grid-template-columns:minmax(0,1fr) 56px}}
+/* ---- trazabilidad y dossier */
+.nsa,.nsa ul{list-style:none;margin:0;padding:0} .nsa ul{margin-left:13px;padding-left:13px;border-left:1px solid var(--linea)} .nsu{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:6px} .nsu.on{background:var(--celda);outline:1px solid var(--azul)} .nsu>span:not(.chip){flex:1 1 auto;min-width:0} .nsu small{display:block;color:var(--suave);font-size:var(--l2)} .nsu>.cod{flex:none;min-width:92px;text-align:left}
+.nsb{font:700 var(--l3)/1.4 var(--ui);color:var(--azul);background:none;border:0;padding:4px 2px;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.dfic{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin:0 0 6px} .dfic dt{font-size:var(--l2);color:var(--suave)} .dfic dd{margin:0;font-weight:600} .dosier h5{margin:20px 0 8px;padding-top:12px;border-top:1px solid var(--linea)} .dosier .pliega .nsa{padding:4px 10px 10px}
+.dosier td small.peq{display:block;margin-top:4px} .trz>span{font-size:var(--l3);font-weight:600} .trz{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px} .trz select{max-width:100%;min-height:36px}
+@media (max-width:700px){.nsu{flex-wrap:wrap;gap:2px 8px;padding:6px 4px} .nsu>span:not(.chip){flex-basis:100%;order:3} .nsa ul{margin-left:6px;padding-left:9px} .nsb{min-height:40px} .trz select{width:100%}}
+@media print{body.impd .mesa>header,body.impd #mesa>*:not(.dosier),body.impd .pie,body.impd .noimp,body.impd .dosier .cierra{display:none!important} body.impd .dosier{border:0;padding:0} body.impd .dosier .aviso{display:block!important}}
 /* ---- movil: cabecera en una linea, modulos abajo y tablas en fichas */
 #tabs{display:none} .utm{display:none} .sem .ss,.solom{display:none}
 @media (max-width:700px){
@@ -4212,6 +4219,7 @@ correo: () => {
  return '<div class="cfil" role="group" aria-label="Filtrar la bandeja">' + f('todos', 'Todos') + f('nuevos', 'Sin leer') + f('pte', 'Por responder') + '</div><div class="buz' + (ab ? ' lee' : '') + '"><div class="blis" id="blis">' + (lista || '<p class="nada">' + (corF === 'pte' ? 'No hay correos pendientes de respuesta.' : corF === 'nuevos' ? 'No hay correos sin leer.' : 'La bandeja de entrada está vacía.') + '</p>') + '</div><div class="blee">' + lee + '</div></div>';
 },
 ensayo:() => pantallaRecep(),
+traza:() => pantTraza(),
 calidad: () => {
  let h = '<p class="nota">Todos los lotes pasan por control antes de su entrada en almacén. Se inspecciona una <b>muestra</b> y la decisión afecta al lote completo: se acepta si el número de unidades defectuosas no supera <b>Ac</b> y se rechaza si alcanza <b>Re</b>. El control es automático. La calidad de los lotes depende de la selección de proveedores' + (MANT() ? ' y del mantenimiento de las máquinas' : '') + '.</p>';
 
@@ -4393,7 +4401,7 @@ pedidos: () => { const V = previsiones(); return '<p class="nota">Pedidos de cli
       : chip(S.sem > p.sem ? 'Retrasado' : 'Pendiente', S.sem > p.sem ? 'rojo' : 'azul'))
    + '</td><td class="c">' + (p.servido
      ? '<button class="sec2 mini" data-ac="alb" data-id="' + p.num + '">'
-       + (S.verAlb === p.num ? 'Ocultar' : 'Albar\u00e1n') + '</button>'
+       + (S.verAlb === p.num ? 'Ocultar' : 'Albar\u00e1n') + '</button>' + (hayTraza() ? ' <button type="button" class="sec2 mini" data-ac="dos" data-id="' + p.num + '">Dossier</button>' : '')
      : '<button class="ppal mini" data-ac="exp" data-id="' + p.num + '"'
      + (S.stock[p.art] < p.cant ? ' disabled' : '') + '>Expedir</button>') + '</td></tr>'
    + (S.verAlb === p.num ? '<tr class="porq"><td colspan="8">' + albaran(p)
@@ -5550,6 +5558,7 @@ const EUS_NIVELES = {
        'Inspección en recepción: espejos medidos con interferómetro, tolerancias mecánicas y helicoils',
        'Adhesivo con fecha de caducidad en el almacén',
        'Reserva de la mesa de vibración y ensayo en los ejes X, Y y Z',
+       'Números de serie y dossier de entrega de cada contrato',
        'Asistente disponible y tres semanas de margen en las entregas']},
  avanzado:{nom:'Avanzado', final:'SAT-16', arts:null, fin:24, peds:EUS_PEDIDOS, correos:EUS_CORREOS.avanzado,
   calidad:true, val:true, taller:true, prov:true, prep:1, margen:3, inc:['adelanto'], recep:['wfe', 'tol', 'heli', 'bolsa', 'papeles', 'faltan'], caduca:4,
@@ -5562,6 +5571,7 @@ const EUS_NIVELES = {
        'Control de almacén: caducidades y diferencias de inventario',
        'Integración detenida si falta un solo elemento',
        'Ensayo de vibración en los ejes X, Y y Z antes de cada entrega',
+       'Trazabilidad por número de serie y dossier de entrega de cada contrato',
        'Adelanto de la fecha de entrega por parte de un cliente',
        'Sin asistente, con ayuda a petición que no afecta a la calificación']}};
 const EUS_DIB = {
@@ -5627,6 +5637,7 @@ EMPRESAS.eus = {id:'eus', emp:EUS_EMPRESA, marca:'', dib:EUS_DIB, art:EUS_ART, b
   taller:     [['UD6', '6.6 Programación con capacidad finita e infinita']],
   bom:        [['UD0', '0.3 Tipos de producción'], ['UD2', '2.5 MRP: planificación de necesidades de material']],
   almacen:    [['UD2', '2.1 Dos formas de gestionar el stock'], ['UD2', '2.2 El punto de pedido']],
+  traza:      [['UD2', '2.4 Muestreo de aceptación']],
   ensayo:     [['UD1', '1.4 Selección de proveedores'], ['UD2', '2.4 Muestreo de aceptación']]},
  intro:'Cámaras de observación y satélites completos. No fabrica piezas: compra las ópticas, los tubos de carbono, los sensores y la plataforma, los monta en una sala blanca y los califica en una mesa de vibración. El contenido principal es la <b>elección de proveedores y el reparto de las mesas</b>: qué comprar a quién, cuándo llega y dónde se monta.'};
 /* =========  recepcion, control de almacen y ensayos (EuskoSat)  ============
@@ -5703,9 +5714,9 @@ function pantallaMesas() {
 }
 /* ------------------------------------------------ informes de inspeccion */
 const ONDA = 632.8, c3 = v => v.toFixed(3).replace('.', ',');
-/* medidas de cada unidad de un lote. Dependen solo de la orden de compra */
-function mideLote(k, oc, cant) {
- let s = 15485863 * +oc.split('-')[1] + 32452843 * k.length + cant; const az = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, r3 = x => Math.round(x * 1000) / 1000, f = faltanDe({cant}), p0 = Math.floor(az() * cant), L = [];
+/* medidas de cada unidad de un lote. Dependen solo de la orden de compra. Con sano, todas cumplen */
+function mideLote(k, oc, cant, sano) {
+ let s = 15485863 * +oc.split('-')[1] + 32452843 * k.length + cant; const az = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }, r3 = x => Math.round(x * 1000) / 1000, f = sano ? 0 : faltanDe({cant}), p0 = Math.floor(az() * cant), L = [];
  for (let i = 0; i < cant; i++) { const mal = (i - p0 + cant) % cant < f, u = {n:i + 1, mal, sem:s};
   if (k === 'wfe') u.frac = r3(mal ? .062 + az() * .024 : .028 + az() * .018);
   if (k === 'tol') { u.dia = r3(mal ? 79.972 + az() * .018 : 80.006 + az() * .018); u.pla = r3(.006 + az() * .01); }
@@ -5826,7 +5837,7 @@ function decideAlmacen(c, op) {
   if (op.accion === 'repone') { const n = l.cant, pr = provDe(l.art, 0); mueve(l.art, -n, 'Baja por caducidad'); l.baja = n;
    const o = {id:'OC-' + String(S.oc.length + 1).padStart(4, '0'), art:l.art, cant:n, lanza:S.sem, llega:S.sem + pr.p, prevista:S.sem + pr.p, estado:'Confirmada', urgente:false, precio:ART[l.art].precio * pr.k, recibida:0, prov:pr.id, fiab:pr.f}; S.oc.push(o);
    anota(S.sem, 'Baja de ' + ud(n) + ' ud. de ' + l.art + ' próximas a caducar. Se compran ' + ud(n) + ' ud. con ' + o.id + ', llegan en la semana ' + o.llega + '.', 'bien'); return 'El lote se retira y ' + o.id + ' trae adhesivo con toda su vida útil. Las existencias del sistema vuelven a ser utilizables.'; }
-  if (op.accion === 'usa') { l.cad = 99; S.riesgo.push({k, art:l.art, sem:S.sem}); return 'El adhesivo sigue en almacén con la fecha superada. Una unión hecha con adhesivo caducado puede ceder en el ensayo de vibración.'; }
+  if (op.accion === 'usa') { l.cad = 99; S.riesgo.push({k, art:l.art, sem:S.sem, m:S.mov.length}); return 'El adhesivo sigue en almacén con la fecha superada. Una unión hecha con adhesivo caducado puede ceder en el ensayo de vibración.'; }
   return 'El MRP seguirá contando con el adhesivo hasta que se dé de baja. Después habrá que lanzarlo de nuevo y el primer montaje puede quedarse sin material.'; }
  if (k === 'recuento') { const i = S.inc.find(q => q.tipo === 'recuento'); if (op.accion === 'regulariza' && i) ajustaRecuento(i);
   return op.accion === 'regulariza' ? 'Las existencias del sistema vuelven a coincidir con las reales. El próximo MRP propondrá la cantidad correcta.' : 'El sistema sigue contando con unidades que no existen. La falta aparecerá cuando se necesiten.'; }
@@ -5846,7 +5857,7 @@ const fallaEns = (of, p) => S.riesgo.filter(r => r.of ? r.of === of.id && r.pas 
 /* true si el conjunto no supera el ensayo. Lo llama cierraOf() */
 function noSupera(of) {
  if (!esEns(of) || S.caso) return false; const R = fallaEns(of); if (!R.length) return false;
- const p = pasaDe(of), ver = esVer(of), mas = ver ? SEM_REALINEAR : SEM_REPETIR; R.forEach(r => { r.of = of.id; r.pas = p; });
+ const p = pasaDe(of), ver = esVer(of), mas = ver ? SEM_REALINEAR : SEM_REPETIR; R.forEach(r => { r.of = of.id; r.pas = p; r.nm = S.mov.length; });
  of.llega = S.sem + mas; of.dur = (of.dur || 0) + mas; of.pasadas = p + 1; if (N_().taller) S.maq[of.maq].libre = Math.max(S.maq[of.maq].libre, of.llega);
  const d = R.map(r => r.art + ' (' + titR(r.k).toLowerCase() + ')').join(' y '), v = ensayoDe(of, p);
  if (ver) { llega(GENTE.calidad, 'Verificación no superada - ' + of.id, 'El interferómetro mide en el telescopio un error de <b>' + n1(v.rms) + ' nm RMS</b>. El máximo admitido es ' + n1(v.max) + ' nm RMS.<br><br>El origen es <b>' + d + '</b>: ' + R.map(r => VISTO_OPT[r.k]).join('; ') + '.<br><br>Hay que desmontar, sustituir el elemento y volver a calibrar. ' + of.id + ' estará disponible en la <b>semana ' + of.llega + '</b>, ' + mas + ' semanas más tarde, y la mesa ' + of.maq + ' sigue ocupada.', 'aviso');
@@ -6014,6 +6025,145 @@ function voz_(h) {
  if (typeof h !== 'string' || !S || S.gm || !EMP || !EMP.soloMontaje) return h;
  return h.split(/(<[^>]*>)/).map(q => q[0] === '<' ? q.replace(/\b(title|aria-label)="([^"]*)"/g, (_, a, v) => a + '="' + aMontaje(v) + '"') : /^\s*\d\.\d\s/.test(q) ? q : aMontaje(q)).join('');
 }
+/* ==============  trazabilidad por numero de serie y dossier (EuskoSat)  ==============
+   Todo se deduce de S.mov, el registro de movimientos: no se guarda nada nuevo y el
+   ejercicio no cambia. traza() vuelve a recorrer entradas y consumos y asigna a cada
+   unidad su numero:
+   - comprada: referencia, orden de compra y unidad, EPR-0001-2. Coincide con el informe
+     de inspeccion. La pieza corregida por el proveedor conserva su numero.
+   - montada: referencia, orden de montaje y unidad, CAM-0012-1.
+   - el adhesivo y la tornilleria se siguen por lote, no por unidad.
+   Se consume primero lo que antes entro. Una unidad no conforme aceptada se monta en la
+   primera orden posterior a la decision, igual que supone el ensayo (fallaEns). */
+const hayTraza = () => !!(S && S.emp === 'eus' && S.riesgo && !S.caso);
+const POR_LOTE = ['ADH-20', 'CON-M3'];
+const serie = (art, doc, n) => art.slice(0, 3) + '-' + doc.slice(3) + '-' + n;
+const loteTodo = k => !INFORME[k];   /* imprevistos que afectan al lote entero */
+/* unidades de la orden de compra que no cumplen, segun el informe o el lote completo */
+function malasDe(o) {
+ if (!o.ret || !S.ret[o.ret]) return []; const r = S.ret[o.ret], c = RECEP[o.ret];
+ if (o.ret === 'faltan') return []; return INFORME[o.ret] ? mideLote(o.ret, o.id, o.cant).filter(u => u.mal).map(u => u.n) : Array.from({length:o.cant}, (_, i) => i + 1);
+}
+function traza() {
+ const Q = {}, L = {}, O = {}, U = [], oc = id => S.oc.find(o => o.id === id), tot = {};
+ S.mov.forEach(m => { tot[m.art] = (tot[m.art] || 0) + m.cant; });
+ POR_LOTE.forEach(a => { const n = (S.stock[a] || 0) - (tot[a] || 0); L[a] = n > 0 ? [{id:'Existencias iniciales', ent:0, cant:n, cad:ART[a].cad ? N_().caduca || ART[a].cad : 99}] : []; });
+ const rie = o => S.riesgo.find(r => r.k === o.ret && o.ret);
+ /* no conforme y todavia sin descubrir en el movimiento i */
+ const activa = (u, i) => (u.riesgo && (u.riesgo.nm === undefined ? !u.riesgo.of : i < u.riesgo.nm) ? u.riesgo : null) || u.comp.reduce((r, x) => r || activa(x, i), null);
+ const toma = (a, n, i, sem) => {
+  const q = Q[a] || (Q[a] = []), v = u => { const r = activa(u, i); return !r ? 1 : r.sem < sem ? 0 : 2; };
+  return q.map((u, j) => [v(u), j, u]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).slice(0, n).map(x => { q.splice(q.indexOf(x[2]), 1); return x[2]; });
+ };
+ const tomaL = (a, n, i) => { const r = S.riesgo.find(x => x.k === 'caduca'), cad = l => r && l.ent === 0 && a === 'ADH-20' && i >= (r.m === undefined ? 0 : r.m) ? 99 : l.cad, S_ = [];
+  L[a].filter(l => l.cant > 0).sort((x, y) => cad(x) - cad(y) || x.ent - y.ent).forEach(l => { const k = Math.min(n, l.cant); if (k > 0) { l.cant -= k; n -= k; S_.push({l, n:k}); } }); return S_; };
+ S.mov.forEach((m, i) => {
+  const [que, doc] = [m.concepto.split(' ')[0], m.concepto.split(' ').pop()], a = m.art;
+  if (POR_LOTE.includes(a)) {
+   if (m.cant > 0) { const o = oc(doc); L[a].push({id:doc, ent:m.sem, cant:m.cant, cad:ART[a].cad ? m.sem + ART[a].cad : 99, prov:o && o.prov}); return; }
+   const S_ = tomaL(a, -m.cant, i); if (que === 'Consumo') { const d = O[doc] || (O[doc] = {comp:[], lotes:[]}); S_.forEach(x => d.lotes.push({art:a, id:x.l.id, n:x.n, prov:x.l.prov, cad:x.l.cad, sem:m.sem})); } return;
+  }
+  if (que === 'Recepción' && m.cant > 0) {
+   const o = oc(doc), pa = o && o.repone ? oc(o.repone) : null, rp = pa && pa.ret && S.ret[pa.ret], corr = rp && rp.op === 'par', base = corr ? pa : o || {id:doc, cant:m.cant}, mal = o ? malasDe(base) : [];
+   let N = Array.from({length:base.cant}, (_, k) => k + 1); if (corr) N = mal.slice(); else if (o && o.ret && S.ret[o.ret].op === 'par') N = N.filter(n => !mal.includes(n));
+   if (N.length < m.cant) N = Array.from({length:m.cant}, (_, k) => k + 1); const r = o && rie(o);
+   N.slice(0, m.cant).forEach(n => { const nc = mal.includes(n) ? base.ret : null, u = {art:a, ns:serie(a, base.id, n), n, oc:base.id, cor:corr ? doc : '', prov:base.prov, sem:m.sem, nc, comp:[], riesgo:nc && !corr && r || null}; (Q[a] = Q[a] || []).push(u); U.push(u); }); return;
+  }
+  if (que === 'Consumo') {
+   const of = S.of.find(x => x.id === doc), d = O[doc] || (O[doc] = {comp:[], lotes:[]}), c = -m.cant / of.cant, T = toma(a, -m.cant, i, m.sem);
+   if (!d.uds) { d.uds = Array.from({length:of.cant}, (_, k) => ({art:of.art, ns:serie(of.art, doc, k + 1), n:k + 1, of:doc, sem:m.sem, comp:[], lotes:[], riesgo:null})); U.push(...d.uds); }
+   T.forEach((u, k) => { const p = d.uds[Math.floor(k / c)]; u.padre = p; p.comp.push(u); }); return;
+  }
+  if (que === 'Parte') { (Q[a] = Q[a] || []).push(...((O[doc] || {}).uds || [])); ((O[doc] || {}).uds || []).forEach(u => { u.fin = m.sem; }); return; }
+  if (que === 'Albarán') { toma(a, -m.cant, i, m.sem).forEach(u => { u.ped = doc; u.pi = i; }); return; }
+  if (m.cant < 0) toma(a, -m.cant, i, m.sem).forEach(u => { u.baja = m.concepto; });
+ });
+ /* los lotes de cada orden se reparten entre sus unidades, en el orden de salida */
+ Object.keys(O).forEach(id => { const d = O[id], N = (d.uds || []).length; [...new Set(d.lotes.map(l => l.art))].forEach(a => { const q = d.lotes.filter(l => l.art === a).map(l => ({...l})), c = q.reduce((t, l) => t + l.n, 0) / N;
+  d.uds.forEach(u => { let f = c; while (f > 0 && q.length) { const k = Math.min(f, q[0].n); u.lotes.push({...q[0], n:k}); q[0].n -= k; f -= k; if (!q[0].n) q.shift(); } }); }); });
+ /* al descubrir el defecto se sustituyen las unidades no conformes que siguen en la empresa */
+ U.forEach(u => { const r = u.riesgo, c = cimaU(u); u.sust = !!(r && r.of && !(c.ped && r.nm !== undefined && c.pi < r.nm)); if (u.sust) u.ns += 'R'; });
+ return {U, Q, L, O, ns:n => U.find(u => u.ns === n)};
+}
+const arbolU = u => [u].concat(u.comp.flatMap(arbolU)), cimaU = u => u.padre ? cimaU(u.padre) : u;
+/* donde esta ahora una unidad suelta o el conjunto que la lleva */
+function dondeU(u) {
+ const c = cimaU(u), p = c.ped && S.peds.find(x => x.num === c.ped); if (p) return ['Entregado a ' + p.cli + ', ' + p.num, 'verde'];
+ if (c.baja) return ['Retirado de almacén', 'gris']; if (c.of && !c.fin) return ['En montaje, ' + c.of, 'mora']; return ['En almacén', 'azul'];
+}
+/* que paso con una unidad que no cumplia */
+function estadoNC(u) {
+ if (!u.nc) return null; const r = S.ret[u.oc && S.oc.find(o => o.id === u.oc).ret], op = r && RECEP[u.nc].ops.find(q => q.id === r.op);
+ if (u.cor) return ['Corregido por el proveedor', 'verde', 'Devuelto al proveedor, que lo entrega corregido con ' + u.cor + '.'];
+ if (u.riesgo) return u.sust ? ['Sustituido', 'nara', 'Se aceptó sin cumplir. ' + u.riesgo.of + ' no superó la comprobación y se sustituyeron todas las unidades no conformes del lote. El elemento sustituto lleva el mismo número, terminado en R.'] : ['Aceptado sin cumplir', 'rojo', u.riesgo.of ? 'Se aceptó sin cumplir y se entregó antes de descubrir el defecto en ' + u.riesgo.of + '. Hay que informar al cliente.' : 'Se aceptó sin cumplir y sigue sin corregirse.'];
+ return op && op.bien ? ['Resuelto antes de entrar', 'verde', op.res] : ['Comprobado', 'verde', op ? op.res : ''];
+}
+/* medidas de la unidad tal como queda montada */
+function medidasU(u) {
+ const o = S.oc.find(x => x.id === u.oc), K = u.art === 'EPR-30' ? ['wfe'] : u.art === 'OPM-30' ? ['tol', 'heli'] : []; if (!o) return [];
+ return K.map(k => { const mal = u.nc === k && u.riesgo && !u.sust, m = mideLote(k, u.oc, o.cant, !mal)[u.n - 1]; return {k, mal:m.mal, txt:k === 'wfe' ? n1(m.frac * ONDA) + ' nm RMS' : k === 'tol' ? 'Ø ' + c3(m.dia) + ' mm, planitud ' + c3(m.pla) + ' mm' : 'Helicoils a ' + m.hun.toFixed(2).replace('.', ',').replace('-', '−') + ' mm', lim:k === 'wfe' ? n1(.05 * ONDA) + ' nm RMS como máximo' : k === 'tol' ? 'Ø 80,000 a 80,030 mm; planitud, 0,020 mm como máximo' : 'De 0,13 a 0,38 mm'}; });
+}
+const paisDe = (art, id) => ((PROV[art] || []).find(p => p.id === id) || {}).pais || '';
+const origenU = u => u.of ? 'Montado con ' + u.of + ', sem. ' + u.sem : (u.prov || '') + (paisDe(u.art, u.prov) ? ' (' + paisDe(u.art, u.prov) + ')' : '') + ', ' + u.oc + (u.cor ? ', corregido con ' + u.cor : '');
+const listaNS = L => L.map(u => '<span class="nw">' + u.ns + '</span>').join(', ');
+const btNS = u => '<button type="button" class="nsb cod" data-ac="tns" data-id="' + u.ns + '">' + u.ns + '</button>';
+const LOTE_TX = l => l.id + (l.prov ? ', ' + l.prov : '') + (l.cad < 99 ? ', uso hasta la sem. ' + l.cad : '');
+function ramaU(u, sel) {
+ const e = estadoNC(u); return '<li><div class="nsu' + (sel === u.ns ? ' on' : '') + '">' + btNS(u) + '<span>' + ART[u.art].nom + '<small>' + origenU(u) + '</small></span>' + (e ? chip(e[0], e[1]) : '') + '</div>'
+  + (u.comp.length || (u.lotes || []).length ? '<ul>' + u.comp.map(x => ramaU(x, sel)).join('') + (u.lotes || []).map(l => '<li><div class="nsu"><b class="cod">' + l.art + '</b><span>' + ART[l.art].nom + '<small>' + ud(l.n) + (l.id === 'Existencias iniciales' ? ' ud. de las existencias iniciales' + LOTE_TX(l).slice(l.id.length) : ' ud. del lote ' + LOTE_TX(l)) + '</small></span></div></li>').join('') + '</ul>' : '') + '</li>';
+}
+let trzNS = null, trzOC = '', trzPed = null;
+/* ------------------------------------------------ dossier de entrega */
+function dosierDatos(p) {
+ const T = traza(), uds = T.U.filter(u => u.ped === p.num), todo = uds.flatMap(arbolU), ofs = [...new Set(todo.filter(u => u.of).map(u => u.of))], E = ensayos().filter(e => ofs.includes(e.of.id) && !e.abierto);
+ const nc = todo.filter(u => u.nc), med = todo.flatMap(u => medidasU(u).map(m => ({u, m}))), abre = nc.filter(u => u.riesgo && !u.sust), malL = [...new Set(todo.flatMap(u => (u.lotes || []).filter(l => l.cad < l.sem && !S.riesgo.some(r => r.k === 'caduca' && ofs.includes(r.of)))))];
+ return {uds, todo, ofs, E, nc, med, abre, malL, ok:!abre.length && !malL.length && !med.some(x => x.m.mal)};
+}
+function dosier(p) {
+ const d = dosierDatos(p), sec = (n, t) => '<h5>' + n + '. ' + t + '</h5>', ult = e => e.p === pasaDe(e.of);
+ const comp = d.todo.filter(u => !d.uds.includes(u)), ver = d.E.filter(e => esVer(e.of)), vib = d.E.filter(e => !esVer(e.of)), fila = (...c) => '<tr>' + c.join('') + '</tr>', td = (x, k) => '<td' + (k ? ' class="' + k + '"' : '') + '>' + x + '</td>';
+ const NC = [...new Set(d.nc.map(u => u.oc))].map(oc => { const o = S.oc.find(x => x.id === oc), r = S.ret[o.ret], c = RECEP[o.ret], q = c.ops.find(x => x.id === r.op), L = d.nc.filter(u => u.oc === oc), e = estadoNC(L[0]); return fila(td(oc, 'cod'), td(c.tit), td(listaNS(L)), td(q ? q.txt : ''), td(chip(e[0], e[1]) + '<small class="peq">' + e[2] + '</small>')); });
+ const rep = d.E.filter(e => ensayoDe(e.of, e.p).mal).map(e => fila(td(e.of.id, 'cod'), td(esVer(e.of) ? 'Verificación óptica no superada' : 'Ensayo de vibración no superado'), td(listaNS(d.todo.filter(u => u.of === e.of.id))), td(esVer(e.of) ? 'Desmontar, sustituir el elemento y calibrar de nuevo' : 'Desmontar, sustituir el elemento y repetir los tres ejes'), td(chip('Repetido y superado', 'verde'))));
+ return '<section class="ensa dosier" id="ensa"><h4>' + EMPRESA.nom + '. Dossier de entrega DE-' + p.num.slice(3) + '<button type="button" class="cierra" data-ac="doscierra">Cerrar</button></h4>'
+  + '<p class="nota">Reúne lo que el cliente necesita para aceptar el producto: qué piezas lleva, cómo se inspeccionaron, qué ensayos ha superado y qué incidencias hubo. Documento de ejemplo con datos ficticios.</p>'
+  + '<div class="barrabot noimp"><button type="button" class="sec2" data-ac="dosimp">Imprimir o guardar en PDF</button><button type="button" class="sec2" data-ac="dosalb" data-id="' + p.num + '">Ver el albarán</button></div>'
+  + sec(1, 'Identificación') + '<dl class="dfic">' + [['Contrato', p.num], ['Cliente', p.cli], ['Producto', p.art + ', ' + ART[p.art].nom], ['Unidades', ud(p.cant)], ['Números de serie', listaNS(d.uds)], ['Albarán', p.alb.id + ', semana ' + p.alb.sem], ['Fecha comprometida', 'Semana ' + p.sem + (p.alb.retraso ? ', entregado con ' + p.alb.retraso + (p.alb.retraso === 1 ? ' semana' : ' semanas') + ' de retraso' : ', cumplida')]].map(x => '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>').join('') + '</dl>'
+  + sec(2, 'Configuración entregada') + '<p class="nota">Composición real de cada unidad, con el número de serie de cada elemento.</p>' + d.uds.map((u, i) => '<details class="pliega" data-k="du-' + u.ns + '"' + (i ? '' : ' open') + '><summary>' + u.ns + '</summary><ul class="nsa">' + ramaU(u) + '</ul></details>').join('')
+  + sec(3, 'Inspección en recepción') + tabla([['Número de serie'], ['Medida'], ['Límite'], ['Resultado', 'c']], d.med.map(({u, m}) => fila(td(u.ns + (u.sust ? '<small class="puesto">Elemento sustituto</small>' : ''), 'cod'), td(m.txt), td(m.lim), td(chip(m.mal ? 'No conforme' : 'Conforme', m.mal ? 'rojo' : 'verde'), 'c'))))
+  + sec(4, 'Ensayos') + tabla([['Orden'], ['Ensayo'], ['Números de serie'], ['Resultado'], ['Valoración', 'c']], ver.concat(vib).filter(ult).map(e => { const x = ensayoDe(e.of, e.p), v = esVer(e.of); return fila(td(e.of.id, 'cod'), td(v ? 'Verificación con interferómetro' : 'Vibración aleatoria, perfil ' + EMP.perfiles[EMP.vibra[e.of.art].perfil].nom), td(listaNS(d.todo.filter(u => u.of === e.of.id))), td(v ? n1(x.rms) + ' nm RMS, máximo ' + n1(x.max) : 'Ejes X, Y y Z ensayados'), td(chip(x.mal ? 'No supera' : 'Supera', x.mal ? 'rojo' : 'verde'), 'c')); }))
+  + sec(5, 'No conformidades y su cierre') + (NC.length || rep.length ? tabla([['Documento'], ['Descripción'], ['Números de serie'], ['Decisión'], ['Estado']], NC.concat(rep)) : '<p class="nota">Ningún elemento de esta entrega tuvo no conformidades.</p>')
+  + sec(6, 'Conclusión') + (d.ok ? av('ok', 'Expediente completo', 'Todos los elementos están identificados, las medidas cumplen lo especificado y los ensayos se han superado.' + (NC.length + rep.length ? ' Las no conformidades están cerradas.' : ''))
+   : av('ojo', 'Expediente con observaciones', [d.abre.length ? 'Hay elementos aceptados sin cumplir y sin corregir: <b>' + listaNS(d.abre) + '</b>.' : '', d.malL.length ? 'Se utilizó adhesivo con la fecha de uso superada: <b>' + [...new Set(d.malL.map(l => l.id))].join(', ') + '</b>.' : ''].filter(x => x).join(' ') + ' En un caso real, el cliente podría rechazar la entrega.')) + '</section>';
+}
+/* ------------------------------------------------ pantalla */
+const pantTraza = () => {
+ const T = traza(), F = T.U.filter(u => !u.padre && finales().includes(u.art)), serv = S.peds.filter(p => p.servido), pd = trzPed && serv.find(p => p.num === trzPed), sel = trzNS && T.ns(trzNS);
+ let h = '<p class="nota">Cada unidad tiene su <b>número de serie</b>. La trazabilidad permite recorrer la cadena en los dos sentidos: <b>hacia atrás</b>, de un satélite a las piezas que lleva y a sus proveedores, y <b>hacia delante</b>, de un lote de compra a los clientes que lo han recibido. El adhesivo y la tornillería se siguen por lote.</p>';
+ if (pd) h += dosier(pd);
+ if (sel) { const c = cimaU(sel), q = dondeU(sel); h += '<section class="ensa" id="' + (pd ? 'ensb' : 'ensa') + '"><h4>' + sel.ns + ', ' + ART[sel.art].nom + '<button type="button" class="cierra" data-ac="tnscierra">Cerrar</button></h4><p class="ecri">' + chip(q[0], q[1]) + (c !== sel ? ' Montado en <b>' + c.ns + '</b>.' : '') + '</p>' + (estadoNC(sel) ? '<p class="nota"><b>' + RECEP[sel.nc].tit + '.</b> ' + estadoNC(sel)[2] + '</p>' : '') + '<ul class="nsa">' + ramaU(c, sel.ns) + '</ul></section>'; }
+ h += '<h3 class="sec">Entregas y dossieres</h3>' + tabla([['Contrato'], ['Cliente'], ['Ref.'], ['Números de serie'], ['Entrega', 'c'], ['', 'c']], serv.map(p => '<tr><td class="cod">' + p.num + '</td><td>' + p.cli + '</td><td class="cod">' + p.art + '</td><td>' + T.U.filter(u => u.ped === p.num).map(btNS).join(' ') + '</td><td class="c">Sem. ' + p.servido + '</td><td class="c"><button type="button" class="sec2 mini" data-ac="dos" data-id="' + p.num + '">' + (trzPed === p.num ? 'Ocultar' : 'Ver dossier') + '</button></td></tr>'), 'El dossier de cada contrato se genera al expedirlo.');
+ const V = F.filter(u => !u.ped);
+ h += '<h3 class="sec">Productos sin entregar</h3>' + tabla([['Número de serie'], ['Ref.'], ['Orden'], ['Situación', 'c']], V.map(u => { const q = dondeU(u); return '<tr><td>' + btNS(u) + '</td><td class="cod">' + u.art + '</td><td class="cod">' + u.of + '</td><td class="c">' + chip(q[0], q[1]) + '</td></tr>'; }), 'Ninguna cámara ni satélite está todavía en ensayo o en almacén.');
+ /* hacia delante: de un lote a los clientes */
+ const C = S.oc.filter(o => T.U.some(u => u.oc === o.id) || Object.values(T.O).some(x => x.lotes.some(l => l.id === o.id))), o = C.find(x => x.id === trzOC);
+ h += '<h3 class="sec">Seguimiento de un lote de compra</h3><p class="nota">Si un proveedor comunica un defecto, hay que saber en qué productos está su lote y quién los tiene.</p>'
+  + (C.length ? '<label class="trz"><span>Orden de compra</span><select class="selp" data-ac="trzoc"><option value="">Elegir una orden</option>' + C.map(x => '<option value="' + x.id + '"' + (x === o ? ' selected' : '') + '>' + x.id + ', ' + x.art + ', ' + x.prov + '</option>').join('') + '</select></label>' : '<p class="nota">Todavía no ha entrado en almacén ningún lote.</p>');
+ if (o) { const A = T.U.filter(u => u.oc === o.id), B = POR_LOTE.includes(o.art) ? T.U.filter(u => u.of && u.lotes.some(l => l.id === o.id)) : [], R = A.concat(B), cl = [...new Set(R.map(cimaU).filter(u => u.ped).map(u => S.peds.find(p => p.num === u.ped).cli))], caj = [...new Set(R.filter(u => cimaU(u).ped).map(cimaU))].length;
+  h += av(cl.length ? 'ojo' : 'inf', cl.length ? 'El lote ha llegado a ' + (cl.length === 1 ? 'un cliente' : cl.length + ' clientes') + ': ' + cl.join(', ') : 'El lote no ha salido de la empresa', cl.length ? 'Hay que informar a ' + (cl.length === 1 ? 'este cliente' : 'estos clientes') + ' sobre <b>' + ud(caj) + '</b> ' + (caj === 1 ? 'producto entregado' : 'productos entregados') + '.' : 'Basta con retener las unidades que siguen en la empresa.')
+   + tabla([[B.length ? 'Conjunto con este lote' : 'Número de serie'], ['Montado en'], ['Situación', 'c'], ['Inspección', 'c']], R.map(u => { const q = dondeU(u), e = estadoNC(u); return '<tr><td>' + btNS(u) + '</td><td class="cod">' + (cimaU(u) === u ? '-' : cimaU(u).ns) + '</td><td class="c">' + chip(q[0], q[1]) + '</td><td class="c">' + (e ? chip(e[0], e[1]) : B.length ? '-' : chip('Conforme', 'verde')) + '</td></tr>'; })); }
+ return h;
+};
+/* true si la accion es de esta pantalla */
+function accionTraza(ac, id) {
+ const baja = q => { const e = $(q); if (e) e.scrollIntoView({block:'start'}); };
+ if (ac === 'tns') { trzNS = id; vista = 'traza'; pinta(); baja(trzPed ? '#ensb' : '#ensa'); return true; }
+ if (ac === 'tnscierra') { trzNS = null; pinta(); return true; }
+ if (ac === 'dos') { trzPed = trzPed === id && vista === 'traza' ? null : id; trzNS = null; vista = 'traza'; pinta(); if (trzPed) baja('#ensa'); return true; }
+ if (ac === 'doscierra') { trzPed = null; pinta(); return true; }
+ if (ac === 'dosalb') { S.verAlb = id; vista = 'pedidos'; pinta(); return true; }
+ if (ac === 'dosimp') { const D = [...document.querySelectorAll('.dosier details')], a = D.map(x => x.open); D.forEach(x => { x.open = true; }); document.body.classList.add('impd'); window.print(); document.body.classList.remove('impd'); D.forEach((x, i) => { x.open = a[i]; }); return true; }
+ return false;
+}
 /* ======================================  vinculo entre ordenes y pedidos  */
 /* A que pedidos sirve cada orden. Se reparte nivel a nivel, de arriba abajo y por
    fecha, primero las existencias y despues lo que viene, igual que la prevision. */
@@ -6152,7 +6302,7 @@ function tono(p, v) {
 /* las areas agrupan los modulos sin cambiar su orden: las teclas 1 a 0 y la
    demostracion dependen de el */
 const AREAS = [['Inicio', ['panel', 'correo', 'planta']], ['Datos maestros', ['articulos', 'bom']], ['Ventas y planificación', ['pedidos', 'mrp', 'alter']],
- ['Compras y producción', ['compras', 'fabricacion', 'taller']], ['Calidad y almacén', ['calidad', 'ensayo', 'almacen', 'modelos']], ['Evaluación', ['informe']]];
+ ['Compras y producción', ['compras', 'fabricacion', 'taller']], ['Calidad y almacén', ['calidad', 'ensayo', 'traza', 'almacen', 'modelos']], ['Evaluación', ['informe']]];
 const areaDe = id => (AREAS.find(a => a[1].includes(id)) || [''])[0];
 function menuAreas(M, area_ = x => areaDe(x[0]), cont_ = contador) {
  let area = null;
@@ -7334,6 +7484,7 @@ const ICO_MOD = {
  parada:     sv('<path d="M4 6h7M8 12h8M13 18h7"/><path d="M4 3v18"/>'),
  indica:     sv('<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/>'),
  alter:      sv('<path d="M12 4v16M5 20h14"/><path d="M4 8h16"/><path d="m4 8-2 6h4zM20 8l-2 6h4z"/>'),
+ traza:      sv('<rect x="3" y="9" width="6" height="6" rx="1.2"/><rect x="15" y="3.500" width="6" height="6" rx="1.2"/><rect x="15" y="14.500" width="6" height="6" rx="1.2"/><path d="M9 12h3M12 6.500v11M12 6.500h3M12 17.500h3"/>'),
  ensayo:     sv('<rect x="8" y="3" width="8" height="8" rx="1.2"/><path d="M5 14.500h14M12 11v3.500"/><path d="M2.500 19.500h2l1.500-2.500 2 5 2-5 2 5 2-5 2 5 1.500-2.500h2"/>'),
  panel:      sv('<rect x="3" y="3" width="8" height="8" rx="1.6"/><rect x="13" y="3" width="8" height="5" rx="1.6"/><rect x="13" y="10" width="8" height="11" rx="1.6"/><rect x="3" y="13" width="8" height="8" rx="1.6"/>'),
  correo:     sv('<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 6.5 9-6.5"/>'),
@@ -7366,6 +7517,7 @@ function menu() {
  if (N_().taller) m.push(['taller',EMP.sinMant ? 'Mesas y ocupación' : 'Máquinas y mantenimiento','Producción']);
  if (N_().calidad) m.push(['calidad','Control de recepción','Calidad']);
  if (N_().recep) m.push(['ensayo','Recepción y ensayos','Calidad']);
+ if (hayTraza()) m.push(['traza','Trazabilidad','Calidad']);
  m.push(['almacen','Movimientos','Almacén'],
   ['modelos','Modelos de documento','Almacén'],
   ['informe','Informe','Evaluación']);
@@ -7604,6 +7756,7 @@ document.addEventListener('click', e => {
  const ac = b.dataset.ac, id = b.dataset.id;
  if (ac === 'fuera') { salEmpresa(); return; }
  if (accionMovil(ac, id)) return;
+ if (accionTraza(ac, id)) return;
  if (S && S.gm && accionGM(ac, id, b)) return;
  if (accionNueva(ac, id)) return;
  if (ac === 'empresa') { empSel = id; cargaEmpresa(id); }
@@ -7729,6 +7882,7 @@ function seleccion(t) {
 }
 document.addEventListener('change', e => {
  const sv = e.target.closest('select[data-ac="resv"]'); if (sv) { reservaSV(sv.dataset.id, +sv.value); guarda(); pinta(); return; }
+ const tz = e.target.closest('select[data-ac="trzoc"]'); if (tz) { trzOC = tz.value; pinta(); return; }
  const sm = e.target.closest('select[data-ac="mesa"]'); if (sm) { cambiaMesa(sm.dataset.id, sm.value); guarda(); pinta(); return; }
  const sel = e.target.closest('select[data-ac="prov"]');
  if (!sel || !S || !S.prop) return;
